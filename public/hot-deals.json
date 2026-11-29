@@ -1,7 +1,1409 @@
 {
-  "updatedAt": "2026-11-29T02:34:41.791Z",
+  "updatedAt": "2026-11-29T10:55:33.223Z",
   "marker": "748397",
   "deals": [
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Таиланд",
+        "code": "BKK",
+        "country": {
+          "ru": "Таиланд",
+          "en": "Thailand"
+        },
+        "kind": "country"
+      },
+      "price": 56512,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2026-12-09",
+      "returnDate": "2026-12-16",
+      "date": "2026-11-29T10:48:48+00:00",
+      "source": "toursmsk",
+      "link": "https://level.tpx.gr/2uVg3bW8?erid=2VtzqwsMKs9",
+      "text": "Туры Москва - Таиланд от 56 512₽/чел. на 7 ночей (было от 62 206₽, цена упала на 9%)\n👉 Ссылка на туры:",
+      "originalLink": "https://level.tpx.lu/jHrWfPlg?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
+      "isAffiliate": true,
+      "affiliateBrand": "Level.Travel",
+      "affiliateProgram": "leveltravel",
+      "affiliateErid": "2VtzqwsMKs9"
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Сеул",
+        "code": "SEL",
+        "country": {
+          "ru": "Южная Корея",
+          "en": "South Korea"
+        },
+        "kind": "city"
+      },
+      "price": 20300,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": true,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": "2027-01-13",
+      "returnDate": null,
+      "date": "2026-11-29T10:40:08+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/MOW1301SEL1?marker=748397&currency=rub",
+      "text": "Москва — Сеул за 20300₽ в одну сторону.\n✓ 13.01 • 20400₽\n✓ 14.01 • 20300₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Екатеринбург",
+        "code": "SVX",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Санкт-Петербург",
+        "code": "LED",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "price": 2100,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-11-29T10:38:52+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/SVX2912LED1?marker=748397&currency=rub",
+      "text": "из Екатеринбурга в Петербург 🇷🇺 за 2 100 р. OW (декабрь)\nПобеда, прямой рейс -",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Екатеринбург",
+        "code": "SVX",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Санья",
+        "code": "SYX",
+        "country": {
+          "ru": "Китай",
+          "en": "China"
+        },
+        "kind": "city"
+      },
+      "price": 47300,
+      "oldPrice": 47324,
+      "savings": 24,
+      "discount": 0,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": "2026-12-09",
+      "returnDate": "2026-12-25",
+      "date": "2026-11-29T10:23:55+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/SVX0912SYX1?marker=748397&currency=rub",
+      "text": "Екатеринбург — Санья за 47300₽ туда-обратно.\nБилеты → 09.12-25.12 • 47300₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Хургада",
+        "code": "HRG",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "city"
+      },
+      "price": 41700,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 10,
+      "departDate": "2026-12-18",
+      "returnDate": "2026-12-28",
+      "date": "2026-11-29T10:22:18+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/KzQa",
+      "text": "Хургада, 10 ночей\nВылет из: #Москва\nДаты: 18.12.26 - 28.12.26\nЦена: 41700P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max.ru/pirat"
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Бангкок",
+        "code": "BKK",
+        "country": {
+          "ru": "Таиланд",
+          "en": "Thailand"
+        },
+        "kind": "city"
+      },
+      "price": 19500,
+      "oldPrice": 39950,
+      "savings": 20450,
+      "discount": 0.51,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-11-29T09:49:02+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/MOW2912BKK1?marker=748397&currency=rub",
+      "text": "из Москвы в Бангкок 🇹🇭 за 19 500 р. OW (завтра вечером)\nАэрофлот, прямой рейс - \n🗓 Все даты:",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Пермь",
+        "code": "PEE",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Пхукет",
+        "code": "HKT",
+        "country": {
+          "ru": "Таиланд",
+          "en": "Thailand"
+        },
+        "kind": "city"
+      },
+      "price": 38500,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-11-29T09:49:02+00:00",
+      "source": "samokatus",
+      "link": "https://l.samokatus.ru/fbIU",
+      "text": "из Перми на Пхукет 🇹🇭 за 38 500 р. RT (ноябрь-декабрь)\nNordwind, прямые рейсы с багажом - \n🗓 Все даты: \n📌 Путеводитель по Бангкоку: \n🏨 Отели в Таиланде:"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Таиланд",
+        "code": "BKK",
+        "country": {
+          "ru": "Таиланд",
+          "en": "Thailand"
+        },
+        "kind": "country"
+      },
+      "price": 59302,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 11,
+      "departDate": "2026-12-13",
+      "returnDate": "2026-12-24",
+      "date": "2026-11-29T09:14:33+00:00",
+      "source": "toursmsk",
+      "link": "https://level.tpx.gr/TLvNPZ1Z?erid=2VtzqwsMKs9",
+      "text": "Туры Москва - Таиланд от 59 302₽/чел. на 11 ночей (было от 64 305₽, цена упала на 8%)\n👉 Ссылка на туры:",
+      "originalLink": "https://level.tpx.lu/EU0d1i0m?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
+      "isAffiliate": true,
+      "affiliateBrand": "Level.Travel",
+      "affiliateProgram": "leveltravel",
+      "affiliateErid": "2VtzqwsMKs9"
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Тюмень",
+        "code": "TJM",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Шри-Ланка",
+        "code": "CMB",
+        "country": {
+          "ru": "Шри-Ланка",
+          "en": "Sri Lanka"
+        },
+        "kind": "country"
+      },
+      "price": 18400,
+      "oldPrice": 66664,
+      "savings": 48264,
+      "discount": 0.72,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-11-29T08:18:52+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/TJM2912CMB1?marker=748397&currency=rub",
+      "text": "из Тюмени на Шри-Ланку 🇱🇰 за 18 400 р. OW (декабрь)\nAzur Air, прямой рейс с багажом -",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Екатеринбург",
+        "code": "SVX",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Шри-Ланка",
+        "code": "CMB",
+        "country": {
+          "ru": "Шри-Ланка",
+          "en": "Sri Lanka"
+        },
+        "kind": "country"
+      },
+      "price": 20200,
+      "oldPrice": 52541,
+      "savings": 32341,
+      "discount": 0.62,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-11-29T08:18:52+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/SVX2912CMB1?marker=748397&currency=rub",
+      "text": "из Екатеринбурга на Шри-Ланку 🇱🇰 за 20 200 р. OW (декабрь)\nAzur Air, прямой рейс с багажом -",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Шри-Ланка",
+        "code": "CMB",
+        "country": {
+          "ru": "Шри-Ланка",
+          "en": "Sri Lanka"
+        },
+        "kind": "country"
+      },
+      "price": 22500,
+      "oldPrice": 53722,
+      "savings": 31222,
+      "discount": 0.58,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-11-29T08:18:52+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/MOW2912CMB1?marker=748397&currency=rub",
+      "text": "из Москвы на Шри-Ланку 🇱🇰 за 22 500 р. OW (на следующей неделе)\nAzur Air, прямой рейс с багажом -",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Нячанг",
+        "code": "CXR",
+        "country": {
+          "ru": "Вьетнам",
+          "en": "Vietnam"
+        },
+        "kind": "city"
+      },
+      "price": 236000,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 9,
+      "departDate": "2026-12-20",
+      "returnDate": "2026-12-29",
+      "date": "2026-11-29T08:15:55+00:00",
+      "source": "toursmsk",
+      "link": "https://onlinetours.tpx.gr/DkodaFVg?erid=2VtzqwtqK9V",
+      "text": "🇻🇳 Нячанг, InterContinental Residences Nha Trang by IHG 5★ из Москвы\nСтоимость за двоих: ~236.000₽\nВылет: 20.12.2026\nВ цену включено:\n• проживание — 9 ночей, люкс-студио 80м² с балконом и панорамным",
+      "originalLink": "https://tp.media/r?campaign_id=43&erid=2VtzqxTRdh6&marker=776228&p=1094&sub_id=sniper_VN_msk_20261129_intercontinentalresidenc&trs=572709&u=https%3A%2F%2Fwww.onlinetours.ru%2Fdeeplinks%3Fadults%3D2%26depart_city_id%3D20001%26destination_id%3D482064%26destination_type%3DHotel%26direct_flights%3Dtrue%26duration_from%3D9%26duration_to%3D9%26kids%3D0%26meal_type_ids%255B%255D%3D730%26operator_ids%255B%255D%3D302%26start_from%3D2026-12-20%26start_to%3D2026-12-20%26ticket_strategy%3Dinclude",
+      "isAffiliate": true,
+      "affiliateBrand": "OnlineTours",
+      "affiliateProgram": "onlinetours",
+      "affiliateErid": "2VtzqwtqK9V"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Таиланд",
+        "code": "BKK",
+        "country": {
+          "ru": "Таиланд",
+          "en": "Thailand"
+        },
+        "kind": "country"
+      },
+      "price": 60828,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 14,
+      "departDate": "2026-12-07",
+      "returnDate": "2026-12-21",
+      "date": "2026-11-29T08:04:52+00:00",
+      "source": "toursmsk",
+      "link": "https://level.tpx.gr/BKKyvKzY?erid=2VtzqwsMKs9",
+      "text": "Туры Москва - Таиланд от 60 828₽/чел. на 14 ночей (было от 66 054₽, цена упала на 8%)\n👉 Ссылка на туры:",
+      "originalLink": "https://level.tpx.lu/lrL7H9JN?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
+      "isAffiliate": true,
+      "affiliateBrand": "Level.Travel",
+      "affiliateProgram": "leveltravel",
+      "affiliateErid": "2VtzqwsMKs9"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Санкт-Петербург",
+        "code": "LED",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Киргизия",
+        "code": "FRU",
+        "country": {
+          "ru": "Киргизия",
+          "en": "Kyrgyzstan"
+        },
+        "kind": "country"
+      },
+      "price": 49458,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 3,
+      "departDate": "2027-02-04",
+      "returnDate": "2027-02-07",
+      "date": "2026-11-29T07:00:36+00:00",
+      "source": "toursspb",
+      "link": "https://level.tpx.gr/4HbRuHLH?erid=2VtzqwsMKs9",
+      "text": "Туры Санкт-Петербург - Киргизия от 49 458₽/чел. на 3 ночи (было от 53 316₽, цена упала на 7%)\n👉 Ссылка на туры:",
+      "originalLink": "https://level.tpx.lu/nvzOgCFk?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
+      "isAffiliate": true,
+      "affiliateBrand": "Level.Travel",
+      "affiliateProgram": "leveltravel",
+      "affiliateErid": "2VtzqwsMKs9"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Черногория",
+        "code": "TIV",
+        "country": {
+          "ru": "Черногория",
+          "en": "Montenegro"
+        },
+        "kind": "country"
+      },
+      "price": 80344,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 14,
+      "departDate": "2027-02-01",
+      "returnDate": "2027-02-15",
+      "date": "2026-11-29T06:56:36+00:00",
+      "source": "toursmsk",
+      "link": "https://level.tpx.gr/22Wl1cu9?erid=2VtzqwsMKs9",
+      "text": "Туры Москва - Черногория от 80 344₽/чел. на 14 ночей (было от 103 716₽, цена упала на 23%)\n👉 Ссылка на туры:",
+      "originalLink": "https://level.tpx.lu/XPPcIoPp?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
+      "isAffiliate": true,
+      "affiliateBrand": "Level.Travel",
+      "affiliateProgram": "leveltravel",
+      "affiliateErid": "2VtzqwsMKs9"
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Сингапур",
+        "code": "SIN",
+        "country": {
+          "ru": "Сингапур",
+          "en": "Singapore"
+        },
+        "kind": "country"
+      },
+      "price": 51000,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": "2026-12-09",
+      "returnDate": "2026-12-25",
+      "date": "2026-11-29T06:53:30+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/MOW0912SIN1?marker=748397&currency=rub",
+      "text": "Москва — Сингапур за 51000₽ туда-обратно.\n✓ 09.12-25.12 • 51000₽\n✓ 23.12-2.01 • 59000₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Санкт-Петербург",
+        "code": "LED",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Абхазия",
+        "code": "SUI",
+        "country": {
+          "ru": "Абхазия",
+          "en": "Abkhazia"
+        },
+        "kind": "country"
+      },
+      "price": 10116,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 3,
+      "departDate": "2026-12-08",
+      "returnDate": "2026-12-11",
+      "date": "2026-11-29T06:48:28+00:00",
+      "source": "toursspb",
+      "link": "https://level.tpx.gr/XeKFLEfa?erid=2VtzqwsMKs9",
+      "text": "Туры Санкт-Петербург - Абхазия от 10 116₽/чел. на 3 ночи (было от 13 743₽, цена упала на 26%)\n👉 Ссылка на туры:",
+      "originalLink": "https://level.tpx.lu/EWsbon6s?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
+      "isAffiliate": true,
+      "affiliateBrand": "Level.Travel",
+      "affiliateProgram": "leveltravel",
+      "affiliateErid": "2VtzqwsMKs9"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Санкт-Петербург",
+        "code": "LED",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Черногория",
+        "code": "TIV",
+        "country": {
+          "ru": "Черногория",
+          "en": "Montenegro"
+        },
+        "kind": "country"
+      },
+      "price": 106804,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 14,
+      "departDate": "2026-12-03",
+      "returnDate": "2026-12-17",
+      "date": "2026-11-29T06:44:29+00:00",
+      "source": "toursspb",
+      "link": "https://level.tpx.gr/ihm5xvBh?erid=2VtzqwsMKs9",
+      "text": "Туры Санкт-Петербург - Черногория от 106 804₽/чел. на 14 ночей (было от 118 806₽, цена упала на 10%)\n👉 Ссылка на туры:",
+      "originalLink": "https://level.tpx.lu/tFaxEw8e?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
+      "isAffiliate": true,
+      "affiliateBrand": "Level.Travel",
+      "affiliateProgram": "leveltravel",
+      "affiliateErid": "2VtzqwsMKs9"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Санкт-Петербург",
+        "code": "LED",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Черногория",
+        "code": "TIV",
+        "country": {
+          "ru": "Черногория",
+          "en": "Montenegro"
+        },
+        "kind": "country"
+      },
+      "price": 88319,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 11,
+      "departDate": "2026-12-02",
+      "returnDate": "2026-12-13",
+      "date": "2026-11-29T06:42:32+00:00",
+      "source": "toursspb",
+      "link": "https://level.tpx.gr/SQlv81l3?erid=2VtzqwsMKs9",
+      "text": "Туры Санкт-Петербург - Черногория от 88 319₽/чел. на 11 ночей (было от 97 193₽, цена упала на 9%)\n👉 Ссылка на туры:",
+      "originalLink": "https://level.tpx.lu/Bs1mnmQU?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
+      "isAffiliate": true,
+      "affiliateBrand": "Level.Travel",
+      "affiliateProgram": "leveltravel",
+      "affiliateErid": "2VtzqwsMKs9"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Египет",
+        "code": "HRG",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "country"
+      },
+      "price": 36781,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2026-12-07",
+      "returnDate": "2026-12-14",
+      "date": "2026-11-29T06:38:53+00:00",
+      "source": "gorashietury",
+      "link": "https://tour.checkintime.ru/search/Moscow-RU-to-Hurghada-EG-departure-07.12.2026-for-7-nights-2-adults-0-kids-1..5-stars-package-type?filter_rating=8&sort_by=price,asc&aflt=CheckInTime",
+      "text": "🔥 Туры в Египет 🇪🇬 из Москвы на 7 ночей от 36781 руб. на человека.\n✈️ Вылет 7 декабря - от 36781 руб/чел\n✈️ Вылет 7 декабря - от 37087 руб/чел\n✈️ Вылет 12 декабря - от 67405 руб/чел"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Санкт-Петербург",
+        "code": "LED",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Индия",
+        "code": "DEL",
+        "country": {
+          "ru": "Индия",
+          "en": "India"
+        },
+        "kind": "country"
+      },
+      "price": 94174,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 11,
+      "departDate": "2027-01-13",
+      "returnDate": "2027-01-24",
+      "date": "2026-11-29T06:38:44+00:00",
+      "source": "toursspb",
+      "link": "https://level.tpx.gr/OOO5gEKd?erid=2VtzqwsMKs9",
+      "text": "Туры Санкт-Петербург - Индия от 94 174₽/чел. на 11 ночей (было от 108 252₽, цена упала на 13%)\n👉 Ссылка на туры:",
+      "originalLink": "https://level.tpx.lu/wEYPNI2Y?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
+      "isAffiliate": true,
+      "affiliateBrand": "Level.Travel",
+      "affiliateProgram": "leveltravel",
+      "affiliateErid": "2VtzqwsMKs9"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Санкт-Петербург",
+        "code": "LED",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Хургада",
+        "code": "HRG",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "city"
+      },
+      "price": 47900,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2026-12-22",
+      "returnDate": "2026-12-29",
+      "date": "2026-11-29T06:21:42+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/ETOl",
+      "text": "Хургада, 7 ночей\nВылет из: #СПб\nДаты: 22.12.26 - 29.12.26\nЦена: 47900P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max.ru/piratesru"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Санкт-Петербург",
+        "code": "LED",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Узбекистан",
+        "code": "TAS",
+        "country": {
+          "ru": "Узбекистан",
+          "en": "Uzbekistan"
+        },
+        "kind": "country"
+      },
+      "price": 46934,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 11,
+      "departDate": "2026-12-14",
+      "returnDate": "2026-12-25",
+      "date": "2026-11-29T06:20:40+00:00",
+      "source": "toursspb",
+      "link": "https://level.tpx.gr/tlimU6DJ?erid=2VtzqwsMKs9",
+      "text": "Туры Санкт-Петербург - Узбекистан от 46 934₽/чел. на 11 ночей (было от 53 535₽, цена упала на 12%)\n👉 Ссылка на туры:",
+      "originalLink": "https://level.tpx.lu/LkO2DSHU?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
+      "isAffiliate": true,
+      "affiliateBrand": "Level.Travel",
+      "affiliateProgram": "leveltravel",
+      "affiliateErid": "2VtzqwsMKs9"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Санкт-Петербург",
+        "code": "LED",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Египет",
+        "code": "HRG",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "country"
+      },
+      "price": 35647,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2027-02-09",
+      "returnDate": "2027-02-16",
+      "date": "2026-11-29T06:16:41+00:00",
+      "source": "toursspb",
+      "link": "https://level.tpx.gr/fsEHqU4e?erid=2VtzqwsMKs9",
+      "text": "Туры Санкт-Петербург - Египет от 35 647₽/чел. на 7 ночей (было от 40 421₽, цена упала на 12%)\n👉 Ссылка на туры:",
+      "originalLink": "https://level.tpx.lu/5LYCIHrA?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
+      "isAffiliate": true,
+      "affiliateBrand": "Level.Travel",
+      "affiliateProgram": "leveltravel",
+      "affiliateErid": "2VtzqwsMKs9"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Турция",
+        "code": "IST",
+        "country": {
+          "ru": "Турция",
+          "en": "Turkey"
+        },
+        "kind": "country"
+      },
+      "price": 23210,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2026-12-01",
+      "returnDate": "2026-12-08",
+      "date": "2026-11-29T06:14:41+00:00",
+      "source": "toursmsk",
+      "link": "https://level.tpx.gr/Irm9Upw0?erid=2VtzqwsMKs9",
+      "text": "Туры Москва - Турция от 23 210₽/чел. на 7 ночей (было от 25 197₽, цена упала на 8%)\n👉 Ссылка на туры:",
+      "originalLink": "https://level.tpx.lu/INfgtDpr?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
+      "isAffiliate": true,
+      "affiliateBrand": "Level.Travel",
+      "affiliateProgram": "leveltravel",
+      "affiliateErid": "2VtzqwsMKs9"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Казахстан",
+        "code": "ALA",
+        "country": {
+          "ru": "Казахстан",
+          "en": "Kazakhstan"
+        },
+        "kind": "country"
+      },
+      "price": 43384,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 14,
+      "departDate": "2027-01-17",
+      "returnDate": "2027-01-31",
+      "date": "2026-11-29T06:08:35+00:00",
+      "source": "toursmsk",
+      "link": "https://level.tpx.gr/hnO3QPwD?erid=2VtzqwsMKs9",
+      "text": "Туры Москва - Казахстан от 43 384₽/чел. на 14 ночей (было от 48 871₽, цена упала на 11%)\n👉 Ссылка на туры:",
+      "originalLink": "https://level.tpx.lu/aSkB3n4b?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
+      "isAffiliate": true,
+      "affiliateBrand": "Level.Travel",
+      "affiliateProgram": "leveltravel",
+      "affiliateErid": "2VtzqwsMKs9"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Санкт-Петербург",
+        "code": "LED",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Турция",
+        "code": "IST",
+        "country": {
+          "ru": "Турция",
+          "en": "Turkey"
+        },
+        "kind": "country"
+      },
+      "price": 28619,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2026-12-02",
+      "returnDate": "2026-12-09",
+      "date": "2026-11-29T05:52:49+00:00",
+      "source": "toursspb",
+      "link": "https://level.tpx.gr/iwrnKURK?erid=2VtzqwsMKs9",
+      "text": "Туры Санкт-Петербург - Турция от 28 619₽/чел. на 7 ночей (было от 30 573₽, цена упала на 6%)\n👉 Ссылка на туры:",
+      "originalLink": "https://level.tpx.lu/vgIV6FQC?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
+      "isAffiliate": true,
+      "affiliateBrand": "Level.Travel",
+      "affiliateProgram": "leveltravel",
+      "affiliateErid": "2VtzqwsMKs9"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Египет",
+        "code": "HRG",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "country"
+      },
+      "price": 43594,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 14,
+      "departDate": "2026-12-13",
+      "returnDate": "2026-12-27",
+      "date": "2026-11-29T05:48:37+00:00",
+      "source": "toursmsk",
+      "link": "https://level.tpx.gr/WQpgCO5L?erid=2VtzqwsMKs9",
+      "text": "Туры Москва - Египет от 43 594₽/чел. на 14 ночей (было от 47 052₽, цена упала на 7%)\n👉 Ссылка на туры:",
+      "originalLink": "https://level.tpx.lu/Vg9daN7A?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
+      "isAffiliate": true,
+      "affiliateBrand": "Level.Travel",
+      "affiliateProgram": "leveltravel",
+      "affiliateErid": "2VtzqwsMKs9"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Санкт-Петербург",
+        "code": "LED",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Марокко",
+        "code": "CMN",
+        "country": {
+          "ru": "Марокко",
+          "en": "Morocco"
+        },
+        "kind": "country"
+      },
+      "price": 46836,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2026-12-13",
+      "returnDate": "2026-12-20",
+      "date": "2026-11-29T05:48:26+00:00",
+      "source": "toursspb",
+      "link": "https://level.tpx.gr/LHYuu3c4?erid=2VtzqwsMKs9",
+      "text": "Туры Санкт-Петербург - Марокко от 46 836₽/чел. на 7 ночей (было от 55 297₽, цена упала на 15%)\n👉 Ссылка на туры:",
+      "originalLink": "https://level.tpx.lu/mxz1JCJI?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
+      "isAffiliate": true,
+      "affiliateBrand": "Level.Travel",
+      "affiliateProgram": "leveltravel",
+      "affiliateErid": "2VtzqwsMKs9"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Санкт-Петербург",
+        "code": "LED",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Марокко",
+        "code": "CMN",
+        "country": {
+          "ru": "Марокко",
+          "en": "Morocco"
+        },
+        "kind": "country"
+      },
+      "price": 87921,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 14,
+      "departDate": "2026-12-04",
+      "returnDate": "2026-12-18",
+      "date": "2026-11-29T05:34:29+00:00",
+      "source": "toursspb",
+      "link": "https://level.tpx.gr/57Kp7ykz?erid=2VtzqwsMKs9",
+      "text": "Туры Санкт-Петербург - Марокко от 87 921₽/чел. на 14 ночей (было от 110 684₽, цена упала на 21%)\n👉 Ссылка на туры:",
+      "originalLink": "https://level.tpx.lu/GYijCcOL?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
+      "isAffiliate": true,
+      "affiliateBrand": "Level.Travel",
+      "affiliateProgram": "leveltravel",
+      "affiliateErid": "2VtzqwsMKs9"
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Екатеринбург",
+        "code": "SVX",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Тюмень",
+        "code": "TJM",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "price": 18400,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": "2026-12-07",
+      "returnDate": null,
+      "date": "2026-11-29T05:00:25+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/SVX0712TJM1?marker=748397&currency=rub",
+      "text": "✓ Тюмень 07.12 • 18400₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Екатеринбург",
+        "code": "SVX",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Тюмень",
+        "code": "TJM",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "price": 22500,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": true,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": "2026-12-01",
+      "returnDate": null,
+      "date": "2026-11-29T05:00:25+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/SVX0112TJM1?marker=748397&currency=rub",
+      "text": "Москва — Хамбантота (Шри-Ланка) за 22500₽ в одну сторону (или 49500 в обе). Еще из Екатеринбурга и Тюмени.",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Екатеринбург",
+        "code": "SVX",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "price": 22500,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": "2026-12-01",
+      "returnDate": null,
+      "date": "2026-11-29T05:00:25+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/MOW0112SVX1?marker=748397&currency=rub",
+      "text": "✓ из Москвы 01.12 • 22500₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Екатеринбург",
+        "code": "SVX",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "price": 27000,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": "2026-12-09",
+      "returnDate": null,
+      "date": "2026-11-29T05:00:25+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/SVX0912MOW1?marker=748397&currency=rub",
+      "text": "✓ в Москву 09.12 • 27000₽\n✓ Екат 07.12 • 20300₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Пхукет",
+        "code": "HKT",
+        "country": {
+          "ru": "Таиланд",
+          "en": "Thailand"
+        },
+        "kind": "city"
+      },
+      "price": 19500,
+      "oldPrice": 41279,
+      "savings": 21779,
+      "discount": 0.53,
+      "oneway": true,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": "2026-11-29",
+      "returnDate": null,
+      "date": "2026-11-29T04:49:56+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/MOW2911HKT1?marker=748397&currency=rub",
+      "text": "Москва — Пхукет/Бангкок за 19500₽ в одну сторону.\n✓ 29.11 • 19500₽\n✓ 30.11 • 19500₽\n✓ 29.11 • 19500₽\n✓ 30.11 • 19500₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Город вылета уточняется",
+        "code": "ANY",
+        "country": {
+          "ru": "Город вылета уточняется",
+          "en": "Город вылета уточняется"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Китай",
+        "code": "PEK",
+        "country": {
+          "ru": "Китай",
+          "en": "China"
+        },
+        "kind": "country"
+      },
+      "price": 71992,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2026-12-14",
+      "returnDate": "2026-12-21",
+      "date": "2026-11-29T04:38:43+00:00",
+      "source": "gorashietury",
+      "link": "https://tour.checkintime.ru/search/St.Petersburg-RU-to-Sanya.Bay-CN-departure-14.12.2026-for-7-nights-2-adults-1(6)-kids-1..5-stars-package-type?filter_rating=8&sort_by=price,asc&aflt=CheckInTime",
+      "text": "🔥 Туры с детьми в Китай 🇨🇳 из Санкт-Петербурга на 7 ночей от 71992 руб. на человека.\n✈️ Вылет 14 декабря - от 71992 руб/чел\n✈️ Вылет 14 декабря - от 76701 руб/чел\n✈️ Вылет 9 декабря - от 79361 руб/"
+    },
     {
       "type": "tour",
       "from": {
@@ -428,9 +1830,9 @@
         "kind": "city"
       },
       "price": 32700,
-      "oldPrice": 49649,
-      "savings": 16949,
-      "discount": 0.34,
+      "oldPrice": 47499,
+      "savings": 14799,
+      "discount": 0.31,
       "oneway": false,
       "roundTrip": false,
       "connections": [],
@@ -741,9 +2143,9 @@
         "kind": "city"
       },
       "price": 19300,
-      "oldPrice": 47792,
-      "savings": 28492,
-      "discount": 0.6,
+      "oldPrice": 47595,
+      "savings": 28295,
+      "discount": 0.59,
       "oneway": true,
       "roundTrip": false,
       "connections": [],
@@ -860,8 +2262,8 @@
         "kind": "city"
       },
       "price": 5600,
-      "oldPrice": 21202,
-      "savings": 15602,
+      "oldPrice": 21432,
+      "savings": 15832,
       "discount": 0.74,
       "oneway": false,
       "roundTrip": false,
@@ -899,8 +2301,8 @@
         "kind": "city"
       },
       "price": 8500,
-      "oldPrice": 16352,
-      "savings": 7852,
+      "oldPrice": 16356,
+      "savings": 7856,
       "discount": 0.48,
       "oneway": false,
       "roundTrip": false,
@@ -1631,41 +3033,6 @@
       "text": "Шарджа, 10 ночей\nВылет из: #Москва\nДаты: 01.12.26 - 11.12.26\nЦена: 44000P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max.ru/pirate"
     },
     {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Шарджа",
-        "code": "SHJ",
-        "country": {
-          "ru": "ОАЭ",
-          "en": "UAE"
-        },
-        "kind": "city"
-      },
-      "price": 31600,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 6,
-      "departDate": "2026-12-03",
-      "returnDate": "2026-12-09",
-      "date": "2026-11-28T12:09:47+00:00",
-      "source": "turs_sale",
-      "link": "https://p.irat.es/vwi3",
-      "text": "Шарджа, 6 ночей\nВылет из: #Москва\nДаты: 03.12.26 - 09.12.26\nЦена: 31600P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max.ru/pirates"
-    },
-    {
       "type": "flight",
       "from": {
         "name": "Санкт-Петербург",
@@ -1703,76 +3070,6 @@
       "affiliateBrand": "Aviasales",
       "affiliateProgram": "aviasales",
       "affiliateErid": null
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Шанхай",
-        "code": "PVG",
-        "country": {
-          "ru": "Китай",
-          "en": "China"
-        },
-        "kind": "city"
-      },
-      "price": 54300,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 6,
-      "departDate": "2026-12-11",
-      "returnDate": "2026-12-17",
-      "date": "2026-11-28T12:06:29+00:00",
-      "source": "turs_sale",
-      "link": "https://p.irat.es/qYua",
-      "text": "Шанхай, 6 ночей\nВылет из: #Москва\nДаты: 11.12.26 - 17.12.26\nЦена: 54300P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max.ru/pirates"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Нячанг",
-        "code": "CXR",
-        "country": {
-          "ru": "Вьетнам",
-          "en": "Vietnam"
-        },
-        "kind": "city"
-      },
-      "price": 67400,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 14,
-      "departDate": "2026-12-01",
-      "returnDate": "2026-12-15",
-      "date": "2026-11-28T12:04:34+00:00",
-      "source": "turs_sale",
-      "link": "https://p.irat.es/aJoq",
-      "text": "Нячанг, 14 ночей\nВылет из: #Москва\nДаты: 01.12.26 - 15.12.26\nЦена: 67400P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max.ru/pirate"
     },
     {
       "type": "flight",
@@ -2371,9 +3668,9 @@
         "kind": "city"
       },
       "price": 5650,
-      "oldPrice": 21202,
-      "savings": 15552,
-      "discount": 0.73,
+      "oldPrice": 21432,
+      "savings": 15782,
+      "discount": 0.74,
       "oneway": false,
       "roundTrip": false,
       "connections": [],
@@ -2490,8 +3787,8 @@
         "kind": "city"
       },
       "price": 19400,
-      "oldPrice": 41289,
-      "savings": 21889,
+      "oldPrice": 41279,
+      "savings": 21879,
       "discount": 0.53,
       "oneway": false,
       "roundTrip": false,
@@ -2564,9 +3861,9 @@
         "kind": "city"
       },
       "price": 19300,
-      "oldPrice": 57142,
-      "savings": 37842,
-      "discount": 0.66,
+      "oldPrice": 54159,
+      "savings": 34859,
+      "discount": 0.64,
       "oneway": false,
       "roundTrip": false,
       "connections": [],
@@ -3114,9 +4411,9 @@
         "kind": "city"
       },
       "price": 14100,
-      "oldPrice": 47374,
-      "savings": 33274,
-      "discount": 0.7,
+      "oldPrice": 48496,
+      "savings": 34396,
+      "discount": 0.71,
       "oneway": true,
       "roundTrip": false,
       "connections": [],
@@ -3127,84 +4424,6 @@
       "source": "travelradar",
       "link": "https://www.aviasales.ru/search/SVX2911BKK1?marker=748397&currency=rub",
       "text": "Екатеринбург — Бангкок за 14100₽ в одну сторону или 36800 в обе.",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Пхукет",
-        "code": "HKT",
-        "country": {
-          "ru": "Таиланд",
-          "en": "Thailand"
-        },
-        "kind": "city"
-      },
-      "price": 19500,
-      "oldPrice": 41289,
-      "savings": 21789,
-      "discount": 0.53,
-      "oneway": true,
-      "roundTrip": false,
-      "connections": [],
-      "nights": null,
-      "departDate": "2026-11-29",
-      "returnDate": "2026-12-25",
-      "date": "2026-11-28T05:38:46+00:00",
-      "source": "travelradar",
-      "link": "https://www.aviasales.ru/search/MOW2911HKT1?marker=748397&currency=rub",
-      "text": "Москва — Пхукет/Бангкок за 19500₽ в одну сторону.",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Бангкок",
-        "code": "BKK",
-        "country": {
-          "ru": "Таиланд",
-          "en": "Thailand"
-        },
-        "kind": "city"
-      },
-      "price": 19500,
-      "oldPrice": 41135,
-      "savings": 21635,
-      "discount": 0.53,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [],
-      "nights": null,
-      "departDate": "2026-11-29",
-      "returnDate": "2026-12-25",
-      "date": "2026-11-28T05:38:46+00:00",
-      "source": "travelradar",
-      "link": "https://www.aviasales.ru/search/MOW2911BKK1?marker=748397&currency=rub",
-      "text": "✓ Бангкок 29.11 • 19500₽",
       "isAffiliate": true,
       "affiliateBrand": "Aviasales",
       "affiliateProgram": "aviasales",
@@ -3287,406 +4506,6 @@
       "affiliateBrand": "Aviasales",
       "affiliateProgram": "aviasales",
       "affiliateErid": null
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Марокко",
-        "code": "CMN",
-        "country": {
-          "ru": "Марокко",
-          "en": "Morocco"
-        },
-        "kind": "country"
-      },
-      "price": 80886,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 14,
-      "departDate": "2026-12-02",
-      "returnDate": "2026-12-16",
-      "date": "2026-11-28T05:32:29+00:00",
-      "source": "toursmsk",
-      "link": "https://level.tpx.gr/WjPEOplY?erid=2VtzqwsMKs9",
-      "text": "Туры Москва - Марокко от 80 886₽/чел. на 14 ночей (было от 88 941₽, цена упала на 9%)\n👉 Ссылка на туры:",
-      "originalLink": "https://level.tpx.lu/Afhu9cej?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Грузия",
-        "code": "TBS",
-        "country": {
-          "ru": "Грузия",
-          "en": "Georgia"
-        },
-        "kind": "country"
-      },
-      "price": 27797,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 14,
-      "departDate": "2026-12-02",
-      "returnDate": "2026-12-16",
-      "date": "2026-11-28T05:30:47+00:00",
-      "source": "toursmsk",
-      "link": "https://level.tpx.gr/YPzr6PVw?erid=2VtzqwsMKs9",
-      "text": "Туры Москва - Грузия от 27 797₽/чел. на 14 ночей (было от 33 221₽, цена упала на 16%)\n👉 Ссылка на туры:",
-      "originalLink": "https://level.tpx.lu/GIsPZ2eX?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Грузия",
-        "code": "TBS",
-        "country": {
-          "ru": "Грузия",
-          "en": "Georgia"
-        },
-        "kind": "country"
-      },
-      "price": 25952,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 11,
-      "departDate": "2026-12-02",
-      "returnDate": "2026-12-13",
-      "date": "2026-11-28T05:28:34+00:00",
-      "source": "toursmsk",
-      "link": "https://level.tpx.gr/9MTnGaT1?erid=2VtzqwsMKs9",
-      "text": "Туры Москва - Грузия от 25 952₽/чел. на 11 ночей (было от 32 365₽, цена упала на 20%)\n👉 Ссылка на туры:",
-      "originalLink": "https://level.tpx.lu/IYrswDQ9?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Вьетнам",
-        "code": "SGN",
-        "country": {
-          "ru": "Вьетнам",
-          "en": "Vietnam"
-        },
-        "kind": "country"
-      },
-      "price": 60438,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 11,
-      "departDate": "2026-12-09",
-      "returnDate": "2026-12-20",
-      "date": "2026-11-28T04:20:42+00:00",
-      "source": "toursmsk",
-      "link": "https://level.tpx.gr/15qwMBBN?erid=2VtzqwsMKs9",
-      "text": "Туры Москва - Вьетнам от 60 438₽/чел. на 11 ночей (было от 71 382₽, цена упала на 15%)\n👉 Ссылка на туры:",
-      "originalLink": "https://level.tpx.lu/6Pmg3cOE?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Санкт-Петербург",
-        "code": "LED",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Китай",
-        "code": "PEK",
-        "country": {
-          "ru": "Китай",
-          "en": "China"
-        },
-        "kind": "country"
-      },
-      "price": 53738,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 14,
-      "departDate": "2026-12-17",
-      "returnDate": "2026-12-31",
-      "date": "2026-11-28T01:56:38+00:00",
-      "source": "toursspb",
-      "link": "https://level.tpx.gr/gCfmCkys?erid=2VtzqwsMKs9",
-      "text": "Туры Санкт-Петербург - Китай от 53 738₽/чел. на 14 ночей (было от 59 501₽, цена упала на 10%)\n👉 Ссылка на туры:",
-      "originalLink": "https://level.tpx.lu/oPChwgjR?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Санкт-Петербург",
-        "code": "LED",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Турция",
-        "code": "IST",
-        "country": {
-          "ru": "Турция",
-          "en": "Turkey"
-        },
-        "kind": "country"
-      },
-      "price": 33613,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 14,
-      "departDate": "2026-11-30",
-      "returnDate": "2026-12-14",
-      "date": "2026-11-27T21:12:39+00:00",
-      "source": "toursspb",
-      "link": "https://level.tpx.gr/20eGdblI?erid=2VtzqwsMKs9",
-      "text": "Туры Санкт-Петербург - Турция от 33 613₽/чел. на 14 ночей (было от 36 187₽, цена упала на 7%)\n👉 Ссылка на туры:",
-      "originalLink": "https://level.tpx.lu/JtPHun1u?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Санкт-Петербург",
-        "code": "LED",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Грузия",
-        "code": "TBS",
-        "country": {
-          "ru": "Грузия",
-          "en": "Georgia"
-        },
-        "kind": "country"
-      },
-      "price": 36984,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 3,
-      "departDate": "2026-12-04",
-      "returnDate": "2026-12-07",
-      "date": "2026-11-27T20:56:37+00:00",
-      "source": "toursspb",
-      "link": "https://level.tpx.gr/nEcsSSYU?erid=2VtzqwsMKs9",
-      "text": "Туры Санкт-Петербург - Грузия от 36 984₽/чел. на 3 ночи (было от 40 373₽, цена упала на 8%)\n👉 Ссылка на туры:",
-      "originalLink": "https://level.tpx.lu/oy26rfnm?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Марокко",
-        "code": "CMN",
-        "country": {
-          "ru": "Марокко",
-          "en": "Morocco"
-        },
-        "kind": "country"
-      },
-      "price": 91259,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 14,
-      "departDate": "2026-12-13",
-      "returnDate": "2026-12-27",
-      "date": "2026-11-27T19:14:31+00:00",
-      "source": "toursmsk",
-      "link": "https://level.tpx.gr/3xhOnEUW?erid=2VtzqwsMKs9",
-      "text": "Туры Москва - Марокко от 91 259₽/чел. на 14 ночей (было от 99 620₽, цена упала на 8%)\n👉 Ссылка на туры:",
-      "originalLink": "https://level.tpx.lu/ShVm0dnp?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Иордания",
-        "code": "AMM",
-        "country": {
-          "ru": "Иордания",
-          "en": "Jordan"
-        },
-        "kind": "country"
-      },
-      "price": 33951,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 3,
-      "departDate": "2026-12-24",
-      "returnDate": "2026-12-27",
-      "date": "2026-11-27T19:12:28+00:00",
-      "source": "toursmsk",
-      "link": "https://level.tpx.gr/aYwzqZUG?erid=2VtzqwsMKs9",
-      "text": "Туры Москва - Иордания от 33 951₽/чел. на 3 ночи (было от 47 764₽, цена упала на 29%)\n👉 Ссылка на туры:",
-      "originalLink": "https://level.tpx.lu/NDjOSl1v?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Санкт-Петербург",
-        "code": "LED",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Азербайджан",
-        "code": "GYD",
-        "country": {
-          "ru": "Азербайджан",
-          "en": "Azerbaijan"
-        },
-        "kind": "country"
-      },
-      "price": 24283,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 3,
-      "departDate": "2027-02-23",
-      "returnDate": "2027-02-26",
-      "date": "2026-11-27T18:48:48+00:00",
-      "source": "toursspb",
-      "link": "https://level.tpx.gr/DAB9o2N3?erid=2VtzqwsMKs9",
-      "text": "Туры Санкт-Петербург - Азербайджан от 24 283₽/чел. на 3 ночи (было от 30 295₽, цена упала на 20%)\n👉 Ссылка на туры:",
-      "originalLink": "https://level.tpx.lu/qGWgu2CL?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
     },
     {
       "type": "tour",
@@ -3794,204 +4613,6 @@
       "text": "🔥 на Бали (Индонезия) на неделю и дольше в декабре от 75 400/чел  (прямые рейсы, скидка по промокоду 3500Lucky) или 🎄 на Новый год  (туда 22-го, обратно 3 января; скидка по промокоду 4500Lucky)\n🔥 в"
     },
     {
-      "type": "flight",
-      "from": {
-        "name": "Санкт-Петербург",
-        "code": "LED",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Иркутск",
-        "code": "IKT",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "price": 9000,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": true,
-      "roundTrip": false,
-      "connections": [],
-      "nights": null,
-      "departDate": "2026-11-29",
-      "returnDate": null,
-      "date": "2026-11-27T18:07:18+00:00",
-      "source": "travelradar",
-      "link": "https://www.aviasales.ru/search/LED2911IKT1?marker=748397&currency=rub",
-      "text": "Санкт-Петербург — Иркутск за 9000₽ в одну сторону.\nБилеты → 29.11 • 9000₽",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Оман",
-        "code": "MCT",
-        "country": {
-          "ru": "Оман",
-          "en": "Oman"
-        },
-        "kind": "country"
-      },
-      "price": 68443,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 11,
-      "departDate": "2027-02-02",
-      "returnDate": "2027-02-13",
-      "date": "2026-11-27T18:04:32+00:00",
-      "source": "toursmsk",
-      "link": "https://level.tpx.gr/NXtmfkyL?erid=2VtzqwsMKs9",
-      "text": "Туры Москва - Оман от 68 443₽/чел. на 11 ночей (было от 73 183₽, цена упала на 6%)\n👉 Ссылка на туры:",
-      "originalLink": "https://level.tpx.lu/1UPmFZeg?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Санкт-Петербург",
-        "code": "LED",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Марокко",
-        "code": "CMN",
-        "country": {
-          "ru": "Марокко",
-          "en": "Morocco"
-        },
-        "kind": "country"
-      },
-      "price": 51074,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2026-12-11",
-      "returnDate": "2026-12-18",
-      "date": "2026-11-27T16:48:25+00:00",
-      "source": "toursspb",
-      "link": "https://level.tpx.gr/YjKjXZnz?erid=2VtzqwsMKs9",
-      "text": "Туры Санкт-Петербург - Марокко от 51 074₽/чел. на 7 ночей (было от 59 908₽, цена упала на 15%)\n👉 Ссылка на туры:",
-      "originalLink": "https://level.tpx.lu/slYGSPW0?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Казань",
-        "code": "KZN",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Фукуок",
-        "code": "PQC",
-        "country": {
-          "ru": "Вьетнам",
-          "en": "Vietnam"
-        },
-        "kind": "city"
-      },
-      "price": 45100,
-      "oldPrice": 46778,
-      "savings": 1678,
-      "discount": 0.04,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [],
-      "nights": null,
-      "departDate": "2026-11-30",
-      "returnDate": "2026-12-10",
-      "date": "2026-11-27T16:37:57+00:00",
-      "source": "travelradar",
-      "link": "https://www.aviasales.ru/search/KZN3011PQC1?marker=748397&currency=rub",
-      "text": "Казань — Фукуок за 45100₽ туда-обратно.\nБилеты → 30.11-10.12 • 45100₽",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Санкт-Петербург",
-        "code": "LED",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Малайзия",
-        "code": "KUL",
-        "country": {
-          "ru": "Малайзия",
-          "en": "Malaysia"
-        },
-        "kind": "country"
-      },
-      "price": 78011,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2027-02-19",
-      "returnDate": "2027-02-26",
-      "date": "2026-11-27T16:28:35+00:00",
-      "source": "toursspb",
-      "link": "https://level.tpx.gr/dECpRI13?erid=2VtzqwsMKs9",
-      "text": "Туры Санкт-Петербург - Малайзия от 78 011₽/чел. на 7 ночей (было от 83 219₽, цена упала на 6%)\n👉 Ссылка на туры:",
-      "originalLink": "https://level.tpx.lu/YnDGRBSJ?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
-    },
-    {
       "type": "tour",
       "from": {
         "name": "Город вылета уточняется",
@@ -4029,86 +4650,6 @@
     {
       "type": "tour",
       "from": {
-        "name": "Санкт-Петербург",
-        "code": "LED",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Индия",
-        "code": "DEL",
-        "country": {
-          "ru": "Индия",
-          "en": "India"
-        },
-        "kind": "country"
-      },
-      "price": 110586,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 11,
-      "departDate": "2027-01-11",
-      "returnDate": "2027-01-22",
-      "date": "2026-11-27T16:06:31+00:00",
-      "source": "toursspb",
-      "link": "https://level.tpx.gr/gcJmSy3l?erid=2VtzqwsMKs9",
-      "text": "Туры Санкт-Петербург - Индия от 110 586₽/чел. на 11 ночей (было от 126 787₽, цена упала на 13%)\n👉 Ссылка на туры:",
-      "originalLink": "https://level.tpx.lu/IhE6Atac?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Санкт-Петербург",
-        "code": "LED",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Абхазия",
-        "code": "SUI",
-        "country": {
-          "ru": "Абхазия",
-          "en": "Abkhazia"
-        },
-        "kind": "country"
-      },
-      "price": 10867,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2026-12-02",
-      "returnDate": "2026-12-09",
-      "date": "2026-11-27T16:04:26+00:00",
-      "source": "toursspb",
-      "link": "https://level.tpx.gr/VKYOxglf?erid=2VtzqwsMKs9",
-      "text": "Туры Санкт-Петербург - Абхазия от 10 867₽/чел. на 7 ночей (было от 11 633₽, цена упала на 7%)\n👉 Ссылка на туры:",
-      "originalLink": "https://level.tpx.lu/AC7vm0OV?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
-    },
-    {
-      "type": "tour",
-      "from": {
         "name": "Москва",
         "code": "MOW",
         "country": {
@@ -4140,46 +4681,6 @@
       "source": "luckywings",
       "link": "https://www.turscanner.ru/-/4p37B1",
       "text": "🔥 на Фукуок (Вьетнам) на 6-7 ночей с 1 декабря от 58 600/чел  (скидка по промокоду 2500Lucky)"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Египет",
-        "code": "HRG",
-        "country": {
-          "ru": "Египет",
-          "en": "Egypt"
-        },
-        "kind": "country"
-      },
-      "price": 32131,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 3,
-      "departDate": "2026-12-11",
-      "returnDate": "2026-12-14",
-      "date": "2026-11-27T15:48:43+00:00",
-      "source": "toursmsk",
-      "link": "https://level.tpx.gr/rkUSdsta?erid=2VtzqwsMKs9",
-      "text": "Туры Москва - Египет от 32 131₽/чел. на 3 ночи (было от 37 365₽, цена упала на 14%)\n👉 Ссылка на туры:",
-      "originalLink": "https://level.tpx.lu/bTRBztcc?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
     },
     {
       "type": "tour",
@@ -4285,85 +4786,6 @@
       "source": "luckywings",
       "link": "https://www.turscanner.ru/-/s0D8kx",
       "text": "🔥 из Петербурга в Таиланд (Пхукет) на 11 ночей с 10 декабря от 74 400/чел"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Санкт-Петербург",
-        "code": "LED",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Турция",
-        "code": "IST",
-        "country": {
-          "ru": "Турция",
-          "en": "Turkey"
-        },
-        "kind": "country"
-      },
-      "price": 27495,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2026-11-30",
-      "returnDate": "2026-12-07",
-      "date": "2026-11-27T14:32:38+00:00",
-      "source": "toursspb",
-      "link": "https://level.tpx.gr/U1c5j4s5?erid=2VtzqwsMKs9",
-      "text": "Туры Санкт-Петербург - Турция от 27 495₽/чел. на 7 ночей (было от 29 721₽, цена упала на 7%)\n👉 Ссылка на туры:",
-      "originalLink": "https://level.tpx.lu/DpkuvfqC?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Екатеринбург",
-        "code": "SVX",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "price": 3800,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [],
-      "nights": null,
-      "departDate": "2026-11-29",
-      "returnDate": "2026-12-01",
-      "date": "2026-11-27T14:23:42+00:00",
-      "source": "travelradar",
-      "link": "https://www.aviasales.ru/search/SVX2911MOW1?marker=748397&currency=rub",
-      "text": "Екатеринбург — Москва за 3800₽ туда-обратно.\nБилеты → 29.11-01.12 • 3800₽",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
     },
     {
       "type": "tour",
@@ -4804,680 +5226,43 @@
       "source": "gorashietury",
       "link": "https://tour.checkintime.ru/search/St.Petersburg-RU-to-Nha.Trang-VN-departure-01.12.2026-for-7-nights-2-adults-0-kids-1..5-stars-package-type?filter_rating=8&sort_by=price,asc&aflt=CheckInTime",
       "text": "🔥 Туры во Вьетнам 🇻🇳 из Санкт-Петербурга на 7 ночей от 87746 руб. на человека.\n✈️ Вылет 1 декабря - от 87746 руб/чел\n✈️ Вылет 30 ноября - от 87862 руб/чел\n✈️ Вылет 4 декабря - от 94454 руб/чел"
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Алматы",
-        "code": "ALA",
-        "country": {
-          "ru": "Казахстан",
-          "en": "Kazakhstan"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Мальдивы",
-        "code": "MLE",
-        "country": {
-          "ru": "Мальдивы",
-          "en": "Maldives"
-        },
-        "kind": "country"
-      },
-      "price": 25100,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [],
-      "nights": null,
-      "departDate": "2026-11-30",
-      "returnDate": "2026-12-07",
-      "date": "2026-11-27T12:08:52+00:00",
-      "source": "travelradar",
-      "link": "https://www.aviasales.ru/search/ALA3011MLE1?marker=748397&currency=rub",
-      "text": "Алматы — Мальдивы за 25100₽ туда-обратно.\nБилеты → 30.11-07.12 • 25100₽",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Самара",
-        "code": "KUF",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Сочи",
-        "code": "AER",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "price": 2700,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [],
-      "nights": null,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-11-27T10:24:56+00:00",
-      "source": "vandroukiru",
-      "link": "https://www.aviasales.ru/search/KUF2912AER1?marker=748397&currency=rub",
-      "text": "Вот это халява: из Самары в Сочи в начале зимы всего от 2700 рублей туда-обратно!",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Санкт-Петербург",
-        "code": "LED",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Вьетнам",
-        "code": "SGN",
-        "country": {
-          "ru": "Вьетнам",
-          "en": "Vietnam"
-        },
-        "kind": "country"
-      },
-      "price": 69688,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2027-02-04",
-      "returnDate": "2027-02-11",
-      "date": "2026-11-27T10:20:35+00:00",
-      "source": "toursspb",
-      "link": "https://level.tpx.gr/tqNgtl2d?erid=2VtzqwsMKs9",
-      "text": "Туры Санкт-Петербург - Вьетнам от 69 688₽/чел. на 7 ночей (было от 74 664₽, цена упала на 7%)\n👉 Ссылка на туры:",
-      "originalLink": "https://level.tpx.lu/KzW9xkK1?erid=2VtzqwgjJHU?erid=2VtzqwgjJHU",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Нячанг",
-        "code": "CXR",
-        "country": {
-          "ru": "Вьетнам",
-          "en": "Vietnam"
-        },
-        "kind": "city"
-      },
-      "price": 132000,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 9,
-      "departDate": "2026-12-06",
-      "returnDate": "2026-12-15",
-      "date": "2026-11-27T10:11:47+00:00",
-      "source": "travelradar",
-      "link": "https://level.tpo.lv/BpuyPSwW?erid=2VtzqxXsbY8",
-      "text": "🇻🇳 Нячанг, Atlantic Nha Trang Hotel 4★ из Москвы\nСтоимость за двоих: ~132.000₽\nВылет: 06.12.2026\nВ цену включено:\n• проживание — 9 ночей\n• питание — завтраки\n• перелёт: VietjetAir, прямой, багаж 15 "
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Город вылета уточняется",
-        "code": "ANY",
-        "country": {
-          "ru": "Город вылета уточняется",
-          "en": "Город вылета уточняется"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Египет",
-        "code": "HRG",
-        "country": {
-          "ru": "Египет",
-          "en": "Egypt"
-        },
-        "kind": "country"
-      },
-      "price": 48246,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 9,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-11-27T10:01:46+00:00",
-      "source": "travelata",
-      "link": "https://travelata.tpx.gr/8yKZj7Ll?erid=2VtzqusZCjx",
-      "text": "⚡️Выгодный тур в ЕГИПЕТ, целых 9 ночей в отеле «всё включено» на 1-й линии от 48 246 ₽/чел.! Также в туре перелёт и медицинская страховка✅",
-      "originalLink": "https://go.travelata.ru/EcQZx",
-      "isAffiliate": true,
-      "affiliateBrand": "Travelata",
-      "affiliateProgram": "travelata",
-      "affiliateErid": "2VtzqusZCjx"
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Анталия",
-        "code": "AYT",
-        "country": {
-          "ru": "Турция",
-          "en": "Turkey"
-        },
-        "kind": "city"
-      },
-      "price": 10230,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": null,
-      "departDate": "2026-11-29",
-      "returnDate": null,
-      "date": "2026-11-27T09:10:29+00:00",
-      "source": "gorashietury",
-      "link": "https://www.aviasales.ru/search/MOW2911AYT1?marker=748397&currency=rub",
-      "text": "✈️ Москва - Анталия, от 10230 рублей",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Иордания",
-        "code": "AMM",
-        "country": {
-          "ru": "Иордания",
-          "en": "Jordan"
-        },
-        "kind": "country"
-      },
-      "to": {
-        "name": "Город вылета уточняется",
-        "code": "ANY",
-        "country": {
-          "ru": "Город вылета уточняется",
-          "en": "Город вылета уточняется"
-        },
-        "kind": "city"
-      },
-      "price": 91058,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2026-12-20",
-      "returnDate": "2026-12-27",
-      "date": "2026-11-27T08:56:26+00:00",
-      "source": "leveltravel",
-      "link": "https://lvtv.me/0HXcSRY",
-      "text": "🐥Если вы всегда хотели отправиться на другую планету, начните с Иордании! Там есть вполне марсианские пейзажи.\n✈️ Туры туда стоят от 91 058 ₽ на двоих за тур на 7 ночей с 20 декабря, завтраки включен"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Санкт-Петербург",
-        "code": "LED",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "price": 9600,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2026-11-30",
-      "returnDate": "2026-12-07",
-      "date": "2026-11-27T08:52:58+00:00",
-      "source": "luckywings",
-      "link": "https://www.turscanner.ru/-/Jk07H7",
-      "text": "🔥 из Петербурга в Ессентуки или Пятигорск на 4-5-7 ночей в ноябре / декабре от 9 600/чел, сейчас выгоднее вылеты с 30 ноября, 2, 3 или 4 декабря (на выходные!)  (скидка по промокоду 350Lucky, туры бе"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Египет",
-        "code": "HRG",
-        "country": {
-          "ru": "Египет",
-          "en": "Egypt"
-        },
-        "kind": "country"
-      },
-      "price": 36800,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": null,
-      "departDate": "2026-12",
-      "returnDate": null,
-      "date": "2026-11-27T08:52:58+00:00",
-      "source": "luckywings",
-      "link": "https://www.turscanner.ru/-/AkTmV5",
-      "text": "🔥 из Москвы в Египет на неделю и дольше в декабре от 36 800/чел, все включено"
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Омск",
-        "code": "OMS",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Пхукет",
-        "code": "HKT",
-        "country": {
-          "ru": "Таиланд",
-          "en": "Thailand"
-        },
-        "kind": "city"
-      },
-      "price": 30600,
-      "oldPrice": 45102,
-      "savings": 14502,
-      "discount": 0.32,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [],
-      "nights": null,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-11-27T08:37:14+00:00",
-      "source": "vandroukiru",
-      "link": "https://www.aviasales.ru/search/OMS2912HKT1?marker=748397&currency=rub",
-      "text": "Если да, то вот: прямые рейсы на Пхукет за 30600 рублей туда-обратно!",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Ереван",
-        "code": "EVN",
-        "country": {
-          "ru": "Армения",
-          "en": "Armenia"
-        },
-        "kind": "city"
-      },
-      "price": 11900,
-      "oldPrice": 12864,
-      "savings": 964,
-      "discount": 0.07,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [],
-      "nights": null,
-      "departDate": "2026-11-30",
-      "returnDate": "2026-12-04",
-      "date": "2026-11-27T08:29:21+00:00",
-      "source": "travelradar",
-      "link": "https://www.aviasales.ru/search/MOW3011EVN1?marker=748397&currency=rub",
-      "text": "Москва — Ереван за 11900₽ туда-обратно.\nБилеты → 30.11-04.12 • 11900₽",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Фукуок",
-        "code": "PQC",
-        "country": {
-          "ru": "Вьетнам",
-          "en": "Vietnam"
-        },
-        "kind": "city"
-      },
-      "price": 45800,
-      "oldPrice": 52049,
-      "savings": 6249,
-      "discount": 0.12,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [],
-      "nights": null,
-      "departDate": "2026-11-29",
-      "returnDate": "2026-12-04",
-      "date": "2026-11-27T08:05:51+00:00",
-      "source": "travelradar",
-      "link": "https://www.aviasales.ru/search/MOW2911PQC1?marker=748397&currency=rub",
-      "text": "Москва — Фукуок за 45800₽ туда-обратно.\nБилеты → 29.11-04.12 • 45800₽",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Казань",
-        "code": "KZN",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Стамбул",
-        "code": "IST",
-        "country": {
-          "ru": "Турция",
-          "en": "Turkey"
-        },
-        "kind": "city"
-      },
-      "price": 10000,
-      "oldPrice": 12394,
-      "savings": 2394,
-      "discount": 0.19,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [],
-      "nights": null,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-11-27T07:39:02+00:00",
-      "source": "vandroukiru",
-      "link": "https://www.aviasales.ru/search/KZN2912IST1?marker=748397&currency=rub",
-      "text": "Прямые рейсы из Казани в Стамбул за 10000 рублей туда-обратно!",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Казань",
-        "code": "KZN",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Египет",
-        "code": "HRG",
-        "country": {
-          "ru": "Египет",
-          "en": "Egypt"
-        },
-        "kind": "country"
-      },
-      "price": 5500,
-      "oldPrice": 22528,
-      "savings": 17028,
-      "discount": 0.76,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": null,
-      "departDate": "2026-12-06",
-      "returnDate": null,
-      "date": "2026-11-27T07:00:22+00:00",
-      "source": "vandroukiru",
-      "link": "https://www.aviasales.ru/search/KZN0612HRG1?marker=748397&currency=rub",
-      "text": "Прямые рейсы из Казани и Екатеринбурга в Египет за 5500 рублей!",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Город вылета уточняется",
-        "code": "ANY",
-        "country": {
-          "ru": "Город вылета уточняется",
-          "en": "Город вылета уточняется"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Хайнань",
-        "code": "SYX",
-        "country": {
-          "ru": "Китай",
-          "en": "China"
-        },
-        "kind": "city"
-      },
-      "price": 249671,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2026-12-13",
-      "returnDate": "2026-12-20",
-      "date": "2026-11-27T06:43:52+00:00",
-      "source": "leveltravel",
-      "link": "https://lvtv.me/JiSfJIb",
-      "text": "🐥Это храм отдыха! \n📍В китайском Sheraton Sanya Resort 5* на Хайнане все устроено гармонично и удобно: территория большая, рядом есть где погулять, такси до достопримечательностей стоит недорого. И в"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Абхазия",
-        "code": "SUI",
-        "country": {
-          "ru": "Абхазия",
-          "en": "Abkhazia"
-        },
-        "kind": "country"
-      },
-      "price": 8918,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2026-12-09",
-      "returnDate": "2026-12-16",
-      "date": "2026-11-27T06:38:53+00:00",
-      "source": "gorashietury",
-      "link": "https://tour.checkintime.ru/search/Moscow-RU-to-Gagra-AB-departure-09.12.2026-for-7-nights-2-adults-0-kids-1..5-stars-package-type?filter_rating=8&sort_by=price,asc&aflt=CheckInTime",
-      "text": "🔥 Туры в Абхазию 🇦🇧 из Москвы на 7 ночей от 8918 руб. на человека.\n✈️ Вылет 9 декабря - от 8918 руб/чел\n✈️ Вылет 9 декабря - от 9311 руб/чел\n✈️ Вылет 14 декабря - от 25599 руб/чел"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Город вылета уточняется",
-        "code": "ANY",
-        "country": {
-          "ru": "Город вылета уточняется",
-          "en": "Город вылета уточняется"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Египет",
-        "code": "HRG",
-        "country": {
-          "ru": "Египет",
-          "en": "Egypt"
-        },
-        "kind": "country"
-      },
-      "price": 75227,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2026-12-04",
-      "returnDate": "2026-12-11",
-      "date": "2026-11-27T04:39:20+00:00",
-      "source": "gorashietury",
-      "link": "https://tour.checkintime.ru/search/St.Petersburg-RU-to-Hurghada-EG-departure-04.12.2026-for-7-nights-2-adults-1(6)-kids-1..5-stars-package-type?filter_rating=8&sort_by=price,asc&aflt=CheckInTime",
-      "text": "🔥 Туры с детьми в Египет 🇪🇬 из Санкт-Петербурга на 7 ночей от 75227 руб. на человека.\n✈️ Вылет 4 декабря - от 75227 руб/чел\n✈️ Вылет 11 декабря - от 76447 руб/чел\n✈️ Вылет 11 декабря - от 97795 руб"
     }
   ],
   "health": [
     {
       "channel": "vandroukiru",
       "status": "ok",
-      "checkedAt": "2026-11-29T02:34:40.074Z",
+      "checkedAt": "2026-11-29T10:55:29.959Z",
       "fetchedPosts": 20,
-      "freshPosts": 11,
-      "latestPostAt": "2026-11-28T17:19:33+00:00",
+      "freshPosts": 5,
+      "latestPostAt": "2026-11-29T08:35:30+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "samokatus",
       "status": "ok",
-      "checkedAt": "2026-11-29T02:34:40.074Z",
-      "fetchedPosts": 11,
-      "freshPosts": 11,
-      "latestPostAt": "2026-11-28T15:02:48+00:00",
+      "checkedAt": "2026-11-29T10:55:29.959Z",
+      "fetchedPosts": 15,
+      "freshPosts": 15,
+      "latestPostAt": "2026-11-29T10:38:52+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "travelradar",
       "status": "ok",
-      "checkedAt": "2026-11-29T02:34:40.074Z",
+      "checkedAt": "2026-11-29T10:55:29.959Z",
       "fetchedPosts": 20,
       "freshPosts": 20,
-      "latestPostAt": "2026-11-28T15:42:29+00:00",
+      "latestPostAt": "2026-11-29T10:50:09+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "nachemodanahspb",
       "status": "ok",
-      "checkedAt": "2026-11-29T02:34:40.074Z",
+      "checkedAt": "2026-11-29T10:55:29.959Z",
       "fetchedPosts": 20,
       "freshPosts": 11,
       "latestPostAt": "2026-11-28T17:07:23+00:00",
@@ -5487,29 +5272,29 @@
     {
       "channel": "toursmsk",
       "status": "ok",
-      "checkedAt": "2026-11-29T02:34:40.074Z",
+      "checkedAt": "2026-11-29T10:55:29.959Z",
       "fetchedPosts": 20,
       "freshPosts": 20,
-      "latestPostAt": "2026-11-28T15:48:31+00:00",
+      "latestPostAt": "2026-11-29T10:48:48+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "toursspb",
       "status": "ok",
-      "checkedAt": "2026-11-29T02:34:40.074Z",
+      "checkedAt": "2026-11-29T10:55:29.959Z",
       "fetchedPosts": 20,
       "freshPosts": 20,
-      "latestPostAt": "2026-11-28T15:50:39+00:00",
+      "latestPostAt": "2026-11-29T08:28:30+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "luckywings",
       "status": "ok",
-      "checkedAt": "2026-11-29T02:34:40.074Z",
+      "checkedAt": "2026-11-29T10:55:29.959Z",
       "fetchedPosts": 20,
-      "freshPosts": 8,
+      "freshPosts": 6,
       "latestPostAt": "2026-11-28T20:04:19+00:00",
       "reusedPrevious": false,
       "error": null
@@ -5517,7 +5302,7 @@
     {
       "channel": "onlinetours",
       "status": "ok",
-      "checkedAt": "2026-11-29T02:34:40.074Z",
+      "checkedAt": "2026-11-29T10:55:29.959Z",
       "fetchedPosts": 5,
       "freshPosts": 1,
       "latestPostAt": "2026-11-27T13:30:03+00:00",
@@ -5527,19 +5312,19 @@
     {
       "channel": "travelata",
       "status": "ok",
-      "checkedAt": "2026-11-29T02:34:40.074Z",
-      "fetchedPosts": 8,
-      "freshPosts": 8,
-      "latestPostAt": "2026-11-28T10:18:17+00:00",
+      "checkedAt": "2026-11-29T10:55:29.959Z",
+      "fetchedPosts": 10,
+      "freshPosts": 7,
+      "latestPostAt": "2026-11-29T10:01:03+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "leveltravel",
       "status": "ok",
-      "checkedAt": "2026-11-29T02:34:40.074Z",
+      "checkedAt": "2026-11-29T10:55:29.959Z",
       "fetchedPosts": 12,
-      "freshPosts": 8,
+      "freshPosts": 6,
       "latestPostAt": "2026-11-28T11:25:34+00:00",
       "reusedPrevious": false,
       "error": null
@@ -5547,17 +5332,17 @@
     {
       "channel": "gorashietury",
       "status": "ok",
-      "checkedAt": "2026-11-29T02:34:40.074Z",
+      "checkedAt": "2026-11-29T10:55:29.959Z",
       "fetchedPosts": 20,
       "freshPosts": 14,
-      "latestPostAt": "2026-11-28T18:12:44+00:00",
+      "latestPostAt": "2026-11-29T09:10:27+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "tg_otpuskpro",
       "status": "ok",
-      "checkedAt": "2026-11-29T02:34:40.074Z",
+      "checkedAt": "2026-11-29T10:55:29.959Z",
       "fetchedPosts": 19,
       "freshPosts": 3,
       "latestPostAt": "2026-11-28T14:02:07+00:00",
@@ -5567,10 +5352,10 @@
     {
       "channel": "turs_sale",
       "status": "ok",
-      "checkedAt": "2026-11-29T02:34:40.074Z",
+      "checkedAt": "2026-11-29T10:55:29.959Z",
       "fetchedPosts": 20,
       "freshPosts": 20,
-      "latestPostAt": "2026-11-28T17:39:56+00:00",
+      "latestPostAt": "2026-11-29T10:22:18+00:00",
       "reusedPrevious": false,
       "error": null
     }

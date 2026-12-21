@@ -558,6 +558,30 @@ function requireAuth(res) {
     : 'Админка не настроена: задайте переменную окружения ADMIN_PASSWORD');
 }
 
+const compressBrotli = promisify(brotliCompress);
+const encodedPages = new Map();
+
+function acceptsBrotli(req) {
+  return (req.headers['accept-encoding'] || '').split(',').some(item =>
+    /^\s*br(?:\s*;\s*q=1(?:\.0{0,3})?)?\s*$/i.test(item));
+}
+
+// Only small static documents are shared. Key on the actual file, never
+// the request URL, so aliases, queries and SPA fallback share one entry.
+function encodedPage(path, etag) {
+  const cached = encodedPages.get(path);
+  if (cached?.etag === etag) return cached.body;
+  const body = readFile(path)
+    .then(bytes => compressBrotli(bytes, { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 10 } }))
+    .catch(error => {
+      if (encodedPages.get(path)?.body === body) encodedPages.delete(path);
+      throw error;
+    });
+  if (!cached && encodedPages.size >= 24) encodedPages.delete(encodedPages.keys().next().value);
+  encodedPages.set(path, { etag, body });
+  return body;
+}
+
 async function sendFile(res, path, status = 200, info) {
   info ??= await stat(path);
   const ext = extname(path).toLowerCase();
@@ -574,6 +598,8 @@ async function sendFile(res, path, status = 200, info) {
     'X-Content-Type-Options': 'nosniff',
   };
   const req = res.req;
+  const canCompress = status === 200 && ext === '.html' && info.size >= 1024 && info.size <= 64 * 1024;
+  if (canCompress) headers.Vary = 'Accept-Encoding';
   const conditional = req.headers['if-none-match'];
   const modifiedSince = Date.parse(req.headers['if-modified-since']);
   const same = conditional
@@ -600,6 +626,16 @@ async function sendFile(res, path, status = 200, info) {
     }
     status = 206;
     headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + info.size;
+  }
+
+  if (canCompress && !req.headers.range && acceptsBrotli(req)) {
+    const encoded = await encodedPage(path, etag).catch(() => null);
+    if (res.destroyed || res.writableEnded) return;
+    if (encoded && encoded.length < info.size) {
+      delete headers['Accept-Ranges'];
+      res.writeHead(200, { ...headers, 'Content-Encoding': 'br', 'Content-Length': encoded.length });
+      return res.end(req.method === 'HEAD' ? undefined : encoded);
+    }
   }
 
   // Read small responses before committing headers so failures can still be
@@ -756,20 +792,18 @@ const TRAVEL_ERROR_STATUS = {
   INVALID_TELEGRAM_SECRET: 403,
 };
 
-const compressFeed = promisify(brotliCompress);
 let latestFeedEncoding;
 
 // Keep this cache limited to a single public feed. Compare normalized content,
 // since dates may expire while the source's updatedAt stays the same.
 async function sendTravelFeed(req, res, feed) {
   const headers = { 'Cache-Control': 'public, max-age=60, stale-while-revalidate=300', Vary: 'Accept-Encoding' };
-  const acceptsBr = (req.headers['accept-encoding'] || '').split(',').some(item =>
-    /^\s*br(?:\s*;\s*q=1(?:\.0{0,3})?)?\s*$/i.test(item));
-  if (!acceptsBr) return sendJson(res, 200, feed, headers);
+  if (!acceptsBrotli(req)) return sendJson(res, 200, feed, headers);
   const json = JSON.stringify(feed);
   if (json.length < 1024) return sendJson(res, 200, Buffer.from(json), headers);
   if (latestFeedEncoding?.json !== json) {
-    const encoded = compressFeed(json, { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 6 } });
+    const quality = Buffer.byteLength(json) <= 128 * 1024 ? 10 : 6;
+    const encoded = compressBrotli(json, { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: quality } });
     latestFeedEncoding = { json, encoded };
   }
   const pending = latestFeedEncoding;

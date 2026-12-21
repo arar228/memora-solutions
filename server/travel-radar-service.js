@@ -100,6 +100,7 @@ function sanitizeSubscription(subscription) {
     id: subscription.id,
     status: subscription.status,
     telegramConnected: Boolean(subscription.telegramChatId),
+    telegramBotUsername: travelCapabilities().telegramUsername,
     telegramUrl: pairingUrl(subscription),
     filters: subscription.filters,
     autoRenew: subscription.autoRenew,

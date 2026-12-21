@@ -126,8 +126,11 @@ ${boot}
         transformed = transformed.replace(BOOT_GUARD_RE, () => `<script data-memora-boot-guard>${guard}</script>`);
         transformed = transformed.replace(MODULE_PRELOAD_RE, '');
         for (const match of stylesheetTags) transformed = transformed.replace(match[0], '');
-        // Relative Vite bases must also work on /wallet/ and nested aliases.
-        transformed = transformed.replace(/(["'])\.\/(logo(?:-loader\.webp|\.png))/g, '$1/$2');
+        // Keep the first same-origin connection free for API requests. The
+        // favicon and the loader use the same public asset as the CDN build.
+        transformed = transformed.replace(/((?:href|src)=["'])(?:\.\/|\/)logo-loader\.webp/g,
+          '$1https://arar228.github.io/memora-solutions/logo-loader.webp');
+        transformed = transformed.replace(/(["'])\.\/logo\.png/g, '$1/logo.png');
         return withPageMetadata(transformed, '/');
       },
     },

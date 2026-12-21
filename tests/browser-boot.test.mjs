@@ -246,7 +246,8 @@ test('relative production base embeds the watchdog and nested routes load icons 
   const scripts = documentScripts(root);
   assert.ok(scripts.every(({ attributes }) => !Object.hasOwn(attributes, 'src')));
   assert.equal((root.match(/data-memora-boot-guard/g) || []).length, 1);
-  assert.equal((root.match(/(?:href|src)="\/logo-loader\.webp/g) || []).length, 2);
+  const logo = 'https://arar228.github.io/memora-solutions/logo-loader.webp?v=2';
+  assert.ok(root.includes('href="' + logo + '"') && root.includes('src="' + logo + '"'));
   assert.equal(scripts.length, 2);
   const sitemap = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
   const listed = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), m => new URL(m[1]).pathname);

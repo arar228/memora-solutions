@@ -44,6 +44,31 @@ async function fixture(t) {
   return { base, errors, setMode(value) { mode = value; } };
 }
 
+test('only public deals use Brotli, the encoding varies and expired rows leave the cached result', async t => {
+  const updatedAt = new Date().toISOString();
+  const deals = [{ price: 600, text: 'Тур '.repeat(400) }, { price: 3200 }];
+  const { base } = await startTestServer(t, { mocks: {
+    './server/travel-radar-service.js': {
+      getTravelFeed: async () => ({ updatedAt, deals }),
+      travelCapabilities: () => ({ subscriptionsAvailable: true }),
+    },
+  } });
+  const read = async (encodings, expected, path = 'deals') => {
+    const res = await fetch(base + '/api/travel/' + path, { headers: { 'Accept-Encoding': encodings } });
+    assert.equal(res.headers.get('content-encoding'), expected);
+    if (path === 'deals') assert.equal(res.headers.get('vary'), 'Accept-Encoding');
+    return res.json();
+  };
+  const [a, b] = await Promise.all([read('gzip, br, zstd', 'br'), read('br', 'br')]);
+  assert.deepEqual(a, { updatedAt, deals });
+  assert.deepEqual(a, b);
+  assert.deepEqual(await read('gzip, br;q=0', null), a);
+  assert.deepEqual(await read('identity', null), a);
+  assert.deepEqual(await read('br', null, 'capabilities'), { subscriptionsAvailable: true });
+  deals.pop();
+  assert.deepEqual(await read('br', 'br'), { updatedAt, deals });
+});
+
 test('travel API distinguishes a fresh empty feed from an unavailable feed', async t => {
   const { base, setMode } = await fixture(t);
   const url = base + '/api/travel/deals';

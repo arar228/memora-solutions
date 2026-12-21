@@ -133,8 +133,8 @@ const COPY = {
         editAlerts: 'Изменить фильтры',
         saveAlerts: 'Сохранить фильтры',
         cancellationScheduled: 'Доступ действует до конца периода · продление вручную',
-        capabilitiesLoading: 'Проверяем подключение оплаты…',
-        alertsUnavailable: 'Подключение оплаты требует проверки. Обновите страницу через минуту.',
+        statusLoading: 'Проверяем статус подписки…',
+        alertsUnavailable: 'Подключение уведомлений временно недоступно. Повторите попытку позже.',
         storageRequired: 'Для возврата с оплаты нужен доступ к хранилищу браузера. Разрешите сохранение данных сайта и повторите.',
         sessionOnly: 'Доступ к подписке сохранён в этой вкладке. Для управления через Telegram используйте /status и /cancel.',
         checkPayment: 'Проверить статус',
@@ -244,8 +244,8 @@ const COPY = {
         editAlerts: 'Edit filters',
         saveAlerts: 'Save filters',
         cancellationScheduled: 'Access remains active until the period ends · manual renewal',
-        capabilitiesLoading: 'Checking payment connection…',
-        alertsUnavailable: 'The payment connection needs verification. Refresh the page in a minute.',
+        statusLoading: 'Checking your subscription…',
+        alertsUnavailable: 'New subscriptions are temporarily unavailable. Please try again later.',
         storageRequired: 'Allow site storage in this browser to keep subscription access after payment, then try again.',
         sessionOnly: 'Access is saved in this tab. You can also use /status and /cancel in Telegram.',
         checkPayment: 'Check status',
@@ -896,12 +896,10 @@ function TravelAlerts({ copy, lang, originOptions, destinationOptions, defaultOr
     const [reviewRequested] = useState(() => new URLSearchParams(window.location.search).get('autopay-review') === '1');
     const [reviewAutoRenew, setReviewAutoRenew] = useState(true);
     const [reviewPeriodEnd] = useState(() => new Date(Date.now() + (30 * 24 * 60 * 60 * 1_000)).toISOString());
-    const [capabilities, setCapabilities] = useState(null);
     const [session, setSession] = useState(() => readBrowserEntry(TOKEN_KEY));
     const token = session?.value || '';
     const sessionOnly = session?.area === 'sessionStorage';
     const reviewMode = reviewRequested && !token && !paymentReturn;
-    const [capabilityAttempt, setCapabilityAttempt] = useState(0);
     const [returning, setReturning] = useState(paymentReturn);
     const [subscription, setSubscription] = useState(null);
     const [form, setForm] = useState({
@@ -931,42 +929,8 @@ function TravelAlerts({ copy, lang, originOptions, destinationOptions, defaultOr
         setForm(current => ({ ...current, origin: defaultOrigin, destination: defaultDestination, dealType }));
     }, [token, touchedRoute, defaultOrigin, defaultDestination, dealType]);
 
-    useEffect(() => {
-        let cancelled = false;
-        setCapabilities(null);
-        let retryTimer;
-        let controller;
-        const loadCapabilities = async (attempt = 0) => {
-            controller = new AbortController();
-            const timeout = window.setTimeout(() => controller.abort(), 8_000);
-            try {
-                const response = await fetch('/api/travel/capabilities', {
-                    cache: 'no-store',
-                    signal: controller.signal,
-                });
-                if (!response.ok) throw new Error('CAPABILITIES_UNAVAILABLE');
-                const data = await response.json();
-                if (typeof data?.subscriptionsAvailable !== 'boolean') throw new Error('CAPABILITIES_UNAVAILABLE');
-                if (!cancelled) setCapabilities(data);
-            } catch {
-                if (cancelled) return;
-                if (attempt < 2) {
-                    retryTimer = window.setTimeout(() => loadCapabilities(attempt + 1), 1_000 * (attempt + 1));
-                    return;
-                }
-                setCapabilities({ subscriptionsAvailable: false, connectionFailed: true });
-            } finally {
-                window.clearTimeout(timeout);
-            }
-        };
-        loadCapabilities();
-        return () => {
-            cancelled = true;
-            controller?.abort();
-            window.clearTimeout(retryTimer);
-        };
-    }, [capabilityAttempt]);
-
+    // A visitor can enter a route immediately. Signup verifies service availability
+    // on the server and returns the bot identity alongside the short-lived link.
     const refreshSubscription = useCallback(async ({ silent = false } = {}) => {
         if (!token || reviewMode) return null;
         statusRequest.current?.abort();
@@ -1082,7 +1046,8 @@ function TravelAlerts({ copy, lang, originOptions, destinationOptions, defaultOr
             setSession({ value: data.token, area: storage });
             setSubscription(data.subscription);
         } catch (err) {
-            setError(lang === 'ru' && err.code ? err.message : copy.createFailed);
+            setError(err.code === 'SUBSCRIPTIONS_NOT_CONFIGURED' ? copy.alertsUnavailable
+                : lang === 'ru' && err.code ? err.message : copy.createFailed);
         } finally {
             setBusy(false);
         }
@@ -1214,7 +1179,7 @@ function TravelAlerts({ copy, lang, originOptions, destinationOptions, defaultOr
             node.scrollIntoView({ block: 'start', behavior: 'instant' });
         }
     }, [step]);
-    const connectTelegramUrl = telegramPairingUrl(subscription, capabilities?.telegramUsername);
+    const connectTelegramUrl = telegramPairingUrl(subscription);
     return (
         <AnimatedSection delay={0.07} direction="fade">
             <section id="personal-radar" data-anchor-pending={feedLoading} className={paymentReturn ? 'travel-alerts is-return' : 'travel-alerts'} aria-labelledby="travel-alerts-title">
@@ -1252,13 +1217,8 @@ function TravelAlerts({ copy, lang, originOptions, destinationOptions, defaultOr
                     <div className="travel-alerts__unavailable" role="alert">{copy.reviewRequired}</div>
                 ) : returning && !token ? (
                     <div className="travel-alerts__unavailable" role="alert">{copy.paymentUnknown}</div>
-                ) : capabilities === null || (token && !subscription && !statusError) ? (
-                    <div className="travel-alerts__unavailable" role="status">{copy.capabilitiesLoading}</div>
-                ) : !capabilities.subscriptionsAvailable ? (
-                    <div className="travel-alerts__unavailable" role="alert">
-                        <p>{copy.alertsUnavailable}</p>
-                        <button className="travel-alerts__secondary" type="button" onClick={() => setCapabilityAttempt(n => n + 1)}>{copy.retry}</button>
-                    </div>
+                ) : token && !subscription && !statusError ? (
+                    <div className="travel-alerts__unavailable" role="status">{copy.statusLoading}</div>
                 ) : token && !subscription ? (
                     <div className="travel-alerts__unavailable">
                         <button className="travel-alerts__secondary" type="button" disabled={statusChecking} onClick={() => refreshSubscription()}>{copy.checkPayment}</button>

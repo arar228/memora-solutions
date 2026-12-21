@@ -153,6 +153,17 @@ test('one-time payment works without recurring consent, and private Telegram lin
   assert.equal(f.read()[0].consentAt, null);
 });
 
+test('signup checks shop and bot configuration before writing even without a browser preflight', async () => {
+  for (const env of [{}, { ...botEnv, YOOKASSA_SECRET_KEY: '' }, { ...botEnv, YOOKASSA_SHOP_ID: 'test-other' }]) {
+    const f = await fixture([], {}, env);
+    await assert.rejects(f.api.createTravelSubscription({
+      email: 'demo@example.invalid', privacyConsent: true,
+    }), /SUBSCRIPTIONS_NOT_CONFIGURED/);
+    assert.equal(f.read().length, 0);
+    assert.equal(f.calls.length, 0);
+  }
+});
+
 test('HTTP signup, reload, private Telegram webhook and one-time checkout use the same subscription', async t => {
   const f = await fixture([], {}, botEnv);
   const { base } = await startTestServer(t, { mocks: {
@@ -161,14 +172,14 @@ test('HTTP signup, reload, private Telegram webhook and one-time checkout use th
   const browser = () => isolatedModule('src/pages/TravelRadar3/travelApi.js', {}, {
     globals: { fetch: (path, options) => fetch(base + path, options) },
   });
-  const { telegramUsername } = await (await fetch(base + '/api/travel/capabilities')).json();
   const first = await browser();
   const signup = await first.subscriptionRequest('', { email: 'user@example.invalid', privacyConsent: true });
   const restored = await browser();
   const { token } = signup;
   const { subscription: pending } = await restored.subscriptionRequest('/status', { token });
-  const link = restored.telegramPairingUrl(pending, telegramUsername);
-  assert.ok(link && link === first.telegramPairingUrl(signup.subscription, telegramUsername));
+  assert.equal(pending.telegramBotUsername, botEnv.RADAR_TELEGRAM_BOT_USERNAME);
+  const link = restored.telegramPairingUrl(pending);
+  assert.ok(link && link === first.telegramPairingUrl(signup.subscription));
   const start = new URL(link).searchParams.get('start');
   const notify = await fetch(base + '/api/travel/telegram/webhook', {
     method: 'POST',

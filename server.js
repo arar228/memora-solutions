@@ -18,6 +18,8 @@ import { createReadStream, readFileSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { join, extname, normalize } from 'node:path';
 import { pipeline } from 'node:stream/promises';
+import { promisify } from 'node:util';
+import { brotliCompress, constants as zlibConstants } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { dirname } from 'node:path';
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
@@ -159,7 +161,7 @@ function applySecurityHeaders(res) {
 }
 
 function sendJson(res, status, body, extraHeaders = {}) {
-  const payload = Buffer.from(JSON.stringify(body));
+  const payload = Buffer.isBuffer(body) ? body : Buffer.from(JSON.stringify(body));
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Content-Length': payload.byteLength,
@@ -754,11 +756,37 @@ const TRAVEL_ERROR_STATUS = {
   INVALID_TELEGRAM_SECRET: 403,
 };
 
+const compressFeed = promisify(brotliCompress);
+let latestFeedEncoding;
+
+// Keep this cache limited to a single public feed. Compare normalized content,
+// since dates may expire while the source's updatedAt stays the same.
+async function sendTravelFeed(req, res, feed) {
+  const headers = { 'Cache-Control': 'public, max-age=60, stale-while-revalidate=300', Vary: 'Accept-Encoding' };
+  const acceptsBr = (req.headers['accept-encoding'] || '').split(',').some(item =>
+    /^\s*br(?:\s*;\s*q=1(?:\.0{0,3})?)?\s*$/i.test(item));
+  if (!acceptsBr) return sendJson(res, 200, feed, headers);
+  const json = JSON.stringify(feed);
+  if (json.length < 1024) return sendJson(res, 200, Buffer.from(json), headers);
+  if (latestFeedEncoding?.json !== json) {
+    const encoded = compressFeed(json, { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 6 } });
+    latestFeedEncoding = { json, encoded };
+  }
+  const pending = latestFeedEncoding;
+  const compressed = await pending.encoded.catch(() => {
+    if (pending === latestFeedEncoding) latestFeedEncoding = undefined;
+    return null;
+  });
+  if (res.destroyed || res.writableEnded) return;
+  if (!compressed) return sendJson(res, 200, Buffer.from(json), headers);
+  return sendJson(res, 200, compressed, { ...headers, 'Content-Encoding': 'br' });
+}
+
 async function handlePublicTravelApi(req, res, pathname) {
   if (pathname === '/api/travel/deals' && req.method === 'GET') {
     const feed = await getTravelFeed();
     if (!feed) return sendJson(res, 503, { code: 'FEED_UNAVAILABLE' }, { 'Retry-After': '60' });
-    return sendJson(res, 200, feed, { 'Cache-Control': 'public, max-age=60, stale-while-revalidate=300' });
+    return sendTravelFeed(req, res, feed);
   }
   if (pathname === '/api/travel/capabilities' && req.method === 'GET') {
     return sendJson(res, 200, travelCapabilities(), { 'Cache-Control': 'public, max-age=60' });

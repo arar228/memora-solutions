@@ -33,8 +33,10 @@ export async function subscriptionRequest(action, payload, { signal, timeoutMs =
 
 // Only use a server-issued, narrowly scoped link for this bot. Never rebuild a
 // link from the browser's subscription key, including after a page reload.
-export function telegramPairingUrl(subscription, username) {
-    if (!username || subscription?.telegramConnected || !subscription?.telegramUrl) return '';
+export function telegramPairingUrl(subscription) {
+    const username = subscription?.telegramBotUsername;
+    if (!username || !/^[a-zA-Z0-9_]{5,32}$/.test(username)
+        || subscription.telegramConnected || !subscription.telegramUrl) return '';
     const prefix = 'https://t.me/' + username + '?start=connect_';
     const url = subscription.telegramUrl;
     return typeof url === 'string' && url.startsWith(prefix) && /^[A-Za-z0-9_-]{32}$/.test(url.slice(prefix.length))

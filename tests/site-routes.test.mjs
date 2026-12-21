@@ -123,11 +123,13 @@ test('the public feed falls back to fresh JSON, and canceled requests stop befor
 test('the Telegram button only opens a scoped link for the configured bot', () => {
   const user = 'example_test_bot';
   const telegramUrl = 'https://t.me/' + user + '?start=connect_' + 't'.repeat(32);
-  assert.equal(telegramPairingUrl({ telegramUrl }, user), telegramUrl);
-  assert.equal(telegramPairingUrl({}, user), '');
-  assert.equal(telegramPairingUrl({ telegramUrl }, 'other_bot'), '');
-  assert.equal(telegramPairingUrl({ telegramUrl: telegramUrl.replace('connect_', 'radar_') }, user), '');
-  assert.equal(telegramPairingUrl({ telegramUrl, telegramConnected: true }, user), '');
+  const pending = { telegramUrl, telegramBotUsername: user };
+  assert.equal(telegramPairingUrl(pending), telegramUrl);
+  assert.equal(telegramPairingUrl({ telegramUrl }), '');
+  assert.equal(telegramPairingUrl({ ...pending, telegramBotUsername: 'other_bot' }), '');
+  assert.equal(telegramPairingUrl({ ...pending, telegramUrl: telegramUrl.replace('connect_', 'radar_') }), '');
+  assert.equal(telegramPairingUrl({ ...pending, telegramConnected: true }), '');
+  assert.equal(telegramPairingUrl({ telegramBotUsername: 'bad/path', telegramUrl: telegramUrl.replace(user, 'bad/path') }), '');
 });
 
 test('status polling backs off after failures, respects paid access, and checkout is never replayed on timeout', async () => {

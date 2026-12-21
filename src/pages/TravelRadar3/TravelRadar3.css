@@ -443,7 +443,7 @@
 .travel-feed__table th:nth-child(7) { width: 86px; }
 .travel-feed__table th:nth-child(8) { width: 92px; }
 .travel-feed__table th:nth-child(9) { width: 150px; }
-.travel-feed__table th:nth-child(10) { width: 98px; }
+.travel-feed__table th:nth-child(10) { width: 139px; }
 .travel-feed__table th:nth-child(11) { width: 116px; }
 
 .travel-feed__column-sort {
@@ -739,7 +739,10 @@
 }
 
 .travel-feed__route span {
-    min-width: 0;
+    min-width: min-content;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    hyphens: auto;
 }
 
 .travel-feed__route svg {
@@ -888,6 +891,14 @@
     box-shadow: 0 28px 80px rgba(0, 0, 0, 0.22);
 }
 
+.travel-alerts.is-return {
+    margin: 0 0 2.5rem;
+}
+
+.travel-alerts.is-return .travel-alerts__intro > p {
+    display: none;
+}
+
 .travel-alerts__intro h2 {
     margin: 0;
     color: var(--text-primary);
@@ -902,17 +913,24 @@
     line-height: 1.65;
 }
 
-.travel-alerts__price {
+.travel-alerts__tariff {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.65rem;
+    line-height: 1.12;
     margin-top: 1.3rem;
+}
+
+.travel-alerts__price {
     color: #f3b758;
-    font-size: 2rem;
     font-weight: 800;
     letter-spacing: -0.04em;
 }
 
-.travel-alerts__price span {
+.travel-alerts__tariff span {
+    white-space: nowrap;
     color: var(--text-muted);
-    font-size: 18px;
     font-weight: 500;
     letter-spacing: 0;
 }
@@ -944,6 +962,7 @@
 .travel-alerts__form select,
 .travel-alerts__form input:not([type='checkbox']) {
     width: 100%;
+    min-width: 0;
     min-height: 46px;
     padding: 0 0.75rem;
     border: 1px solid rgba(255, 255, 255, 0.09);
@@ -976,6 +995,7 @@
 }
 
 .travel-alerts__consent input {
+    flex-shrink: 0;
     width: 17px;
     height: 17px;
     margin-top: 0.12rem;
@@ -1015,6 +1035,7 @@
 
 .travel-alerts__payment-actions {
     display: grid;
+    margin-top: 1rem;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.75rem;
 }
@@ -1047,6 +1068,7 @@
 .travel-alerts__steps,
 .travel-alerts__status,
 .travel-alerts__unavailable {
+    scroll-margin-top: calc(var(--header-height) + 22px);
     align-self: center;
     padding: 1.25rem;
     border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1097,6 +1119,12 @@
     background: rgba(255, 255, 255, 0.07);
 }
 
+.travel-alerts__storage {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.travel-alerts > * { min-width: 0; overflow-wrap: anywhere; }
 .travel-alerts__error {
     grid-column: 1 / -1;
     margin: 0;
@@ -1292,7 +1320,17 @@
     }
 
     .travel-alerts__form {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .travel-alerts__steps,
+    .travel-alerts__status,
+    .travel-alerts__unavailable {
+        padding: 1rem;
+    }
+
+    .travel-alerts {
+        padding: 1rem;
     }
 
     .travel-feed__filters,
@@ -1474,6 +1512,7 @@
 
     .travel-feed__route {
         gap: 0.45rem;
+        flex-wrap: wrap;
         margin: 1rem 0 0.65rem;
     }
 

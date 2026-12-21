@@ -1,10 +1,9 @@
-import { CircleHelp, MessageCircle } from 'lucide-react';
+import { useLayoutEffect, useRef } from 'react';
+import { LockKeyhole, MessageCircle } from 'lucide-react';
 import './KanbanWorkspace.css';
 
-const formatMessageTime = (value, lang) => new Intl.DateTimeFormat(
-    lang === 'en' ? 'en-US' : 'ru-RU',
-    { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' },
-).format(new Date(value));
+const timeOptions = { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' };
+const time = { ru: new Intl.DateTimeFormat('ru-RU', timeOptions), en: new Intl.DateTimeFormat('en-US', timeOptions) };
 
 export default function KanbanChat({
     labels,
@@ -17,8 +16,20 @@ export default function KanbanChat({
     modeExtra,
     composer,
     renderMessageControls,
-    endRef,
+    disabled = false,
+    conversationId,
 }) {
+    const log = useRef(null);
+    const following = useRef(true);
+    const lastId = messages.at(-1)?.id;
+    useLayoutEffect(() => {
+        following.current = true;
+    }, [mode, conversationId]);
+    useLayoutEffect(() => {
+        const el = log.current;
+        if (el && following.current) el.scrollTop = el.scrollHeight;
+    }, [lastId, mode, conversationId]);
+
     return (
         <section className="memora-chat" aria-labelledby="memora-chat-title">
             <header className="memora-chat__header">
@@ -28,12 +39,12 @@ export default function KanbanChat({
                 </div>
             </header>
 
-            <div className="memora-chat__tabs" role="tablist" aria-label={labels.title}>
+            <div className="memora-chat__tabs" role="group" aria-label={labels.title}>
                 <button
                     className={mode === 'general' ? 'is-active' : ''}
                     type="button"
-                    role="tab"
-                    aria-selected={mode === 'general'}
+                    disabled={disabled}
+                    aria-pressed={mode === 'general'}
                     onClick={() => onModeChange('general')}
                 >
                     <MessageCircle size={13} /> {labels.general}
@@ -41,28 +52,30 @@ export default function KanbanChat({
                 <button
                     className={`memora-chat__personal-tab ${mode === 'personal' ? 'is-active' : ''}`}
                     type="button"
-                    role="tab"
-                    aria-selected={mode === 'personal'}
+                    disabled={disabled}
+                    aria-pressed={mode === 'personal'}
                     onClick={() => onModeChange('personal')}
                 >
-                    <span className="memora-chat__help" tabIndex={0} aria-label={labels.personalHelp}>
-                        <CircleHelp size={13} />
-                        <span className="memora-chat__help-text" role="tooltip">{labels.personalHelp}</span>
-                    </span>
+                    <LockKeyhole size={13} />
                     {labels.personal}
                     {Number.isFinite(personalCount) ? ` · ${personalCount}` : ''}
                 </button>
             </div>
 
+            {labels.generalHelp && <p className="memora-chat__hint">{mode === 'general' ? labels.generalHelp : labels.personalHelp}</p>}
             {modeExtra}
 
-            <div className="memora-chat__messages" aria-live="polite">
+            <div className="memora-chat__messages" role="log" ref={log} onScroll={event => {
+                const el = event.currentTarget;
+                following.current = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
+            }}>
                 {loading && <p className="memora-chat__empty">{labels.loading}</p>}
                 {!loading && messages.length === 0 && (
                     <p className="memora-chat__empty">{labels.empty}</p>
                 )}
                 {messages.map(message => {
                     const manager = message.author === 'manager';
+                    const timestamp = Date.parse(message.createdAt);
                     return (
                         <article
                             key={message.id}
@@ -71,8 +84,7 @@ export default function KanbanChat({
                             <div className="memora-chat__message-meta">
                                 <span>
                                     {manager ? labels.manager : message.name || labels.visitor}
-                                    {' · '}
-                                    {formatMessageTime(message.createdAt, lang)}
+                                    {Number.isFinite(timestamp) && ' · ' + time[lang].format(timestamp)}
                                 </span>
                                 {renderMessageControls?.(message)}
                             </div>
@@ -80,7 +92,6 @@ export default function KanbanChat({
                         </article>
                     );
                 })}
-                <div ref={endRef} />
             </div>
 
             <div className="memora-chat__composer">{composer}</div>

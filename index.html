@@ -91,6 +91,10 @@
       font: 700 18px/1 Arial, sans-serif;
       cursor: pointer;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loader-logo, .loader-circle { animation: none; }
+    }
   </style>
   <script src="/boot.js"></script>
 
@@ -126,8 +130,16 @@
 </head>
 
 <body>
+  <noscript>
+    <style>#global-loader { display: none; }</style>
+    <section class="global-loader__failure">
+      <strong>Мемора Солюшнс</strong>
+      <p>Включите JavaScript для просмотра сайта или напишите команде в Telegram.</p>
+      <a class="global-loader__retry" href="https://t.me/MemoraSolutions" rel="noreferrer">Обсудить проект</a>
+    </section>
+  </noscript>
   <!-- Site Loading Animation -->
-  <div id="global-loader" class="global-loader">
+  <div id="global-loader" class="global-loader" role="status" aria-label="Загрузка сайта">
     <div class="loader-circle"></div>
     <img src="/logo-loader.webp?v=2" alt="" class="loader-logo" width="64" height="64" />
   </div>

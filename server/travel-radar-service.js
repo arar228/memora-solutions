@@ -8,6 +8,7 @@ import {
 import { fetchAllChannels } from '../scripts/fetch-tours.js';
 import { buildDeals, loadRefPrices } from '../scripts/parse-deals.js';
 import { monetizeDeals } from '../scripts/travel-affiliate-links.js';
+import { normalizeFeed } from '../src/data/travelDeals.js';
 import {
   knownPayment, paymentBelongsToSubscription, requestAfterAdminOverride,
   requestIsTerminal, requestSummary, reviewRequest,
@@ -29,6 +30,7 @@ const YOOKASSA_SHOP_ID = process.env.YOOKASSA_SHOP_ID || '';
 const YOOKASSA_SECRET_KEY = process.env.YOOKASSA_SECRET_KEY || '';
 const YOOKASSA_EXPECTED_SHOP_ID = process.env.YOOKASSA_EXPECTED_SHOP_ID || '1442213';
 const PROVIDER_TIMEOUT_MS = 12_000;
+const PAIRING_TTL_MS = 15 * 60_000;
 
 let refreshTimer;
 let renewalTimer;
@@ -54,8 +56,10 @@ const dealKey = (deal) => createHash('sha256').update([
 ].join('|')).digest('hex').slice(0, 24);
 
 function cleanEmail(value) {
-  const email = String(value || '').trim().toLowerCase().slice(0, 254);
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : '';
+  if (typeof value !== 'string') return '';
+  const email = value.trim().toLowerCase();
+  return email.length <= 254 && !email.includes('..')
+    && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email) ? email : '';
 }
 
 function cleanFilter(value) {
@@ -65,18 +69,45 @@ function cleanFilter(value) {
   return kind === 'all' || !cleanValue ? { kind: 'all', value: '' } : { kind, value: cleanValue };
 }
 
+function hasTravelAccess(item) {
+  return ['active', 'canceling'].includes(item?.status) && Date.parse(item.currentPeriodEnd) > Date.now();
+}
+
+// A short-lived pairing code only connects a private chat. The subscription
+// credential stays in the browser and is never placed in a bot URL.
+function newPairing() {
+  return { code: randomBytes(24).toString('base64url'), expiresAt: Date.now() + PAIRING_TTL_MS };
+}
+
+function awaitingPairing(item) {
+  return item?.status === 'awaiting_telegram' && !item.telegramChatId;
+}
+
+function validPairing(item, code) {
+  return awaitingPairing(item) && item.telegramPairing?.expiresAt > Date.now()
+    && item.telegramPairing.code === code;
+}
+
+function pairingUrl(item) {
+  if (!TELEGRAM_USERNAME || !awaitingPairing(item) || !item.telegramPairing
+    || item.telegramPairing.expiresAt <= Date.now()) return null;
+  return `https://t.me/${TELEGRAM_USERNAME}?start=connect_${item.telegramPairing.code}`;
+}
+
 function sanitizeSubscription(subscription) {
   if (!subscription) return null;
   return {
     id: subscription.id,
     status: subscription.status,
     telegramConnected: Boolean(subscription.telegramChatId),
+    telegramUrl: pairingUrl(subscription),
     filters: subscription.filters,
     autoRenew: subscription.autoRenew,
     priceRub: PRICE_RUB,
     currentPeriodEnd: subscription.currentPeriodEnd || null,
     createdAt: subscription.createdAt,
     lastPaymentError: subscription.lastPaymentError || null,
+    paymentPending: Boolean(subscription.pendingPaymentId),
     paymentReviewRequired: Boolean(subscription.paymentReviewRequired),
   };
 }
@@ -125,8 +156,26 @@ export function travelCapabilities() {
   };
 }
 
+function currentOffers(feed) {
+  try {
+    return normalizeFeed(feed, Date.now());
+  } catch (error) {
+    if (['STALE_OR_INVALID_FEED', 'NO_CURRENT_OFFERS'].includes(error.message)) return null;
+    throw error;
+  }
+}
+
 export async function getTravelFeed() {
-  return getState(FEED_KEY, await readStaticFeed());
+  // Keep the parser's raw posts separate from the public feed. The static
+  // release may be newer than the last successful background import.
+  let source = await getState(FEED_KEY, null);
+  let offers = currentOffers(source);
+  if (!offers) {
+    source = await readStaticFeed();
+    offers = currentOffers(source);
+  }
+  if (!offers) return null;
+  return { ...offers, health: source.health || [], marker: source.marker };
 }
 
 export async function createTravelSubscription(input) {
@@ -135,7 +184,6 @@ export async function createTravelSubscription(input) {
   if (!travelCapabilities().subscriptionsAvailable) throw new Error('SUBSCRIPTIONS_NOT_CONFIGURED');
   const email = cleanEmail(input.email);
   if (!email) throw new Error('INVALID_EMAIL');
-  if (input.consent !== true) throw new Error('CONSENT_REQUIRED');
   if (input.privacyConsent !== true) throw new Error('PRIVACY_CONSENT_REQUIRED');
 
   const token = randomBytes(24).toString('base64url');
@@ -144,6 +192,7 @@ export async function createTravelSubscription(input) {
     id: randomUUID(),
     tokenHash: hashToken(token),
     email,
+    telegramPairing: newPairing(),
     telegramChatId: null,
     telegramUsername: null,
     status: 'awaiting_telegram',
@@ -154,8 +203,8 @@ export async function createTravelSubscription(input) {
       maxPrice: Math.max(0, Math.min(2_000_000, Number(input.filters?.maxPrice) || 0)),
       minDiscount: Math.max(0, Math.min(90, Number(input.filters?.minDiscount) || 0)),
     },
-    autoRenew: true,
-    consentAt: now,
+    autoRenew: false,
+    consentAt: null,
     privacyConsentAt: now,
     createdAt: now,
     updatedAt: now,
@@ -170,7 +219,7 @@ export async function createTravelSubscription(input) {
     renewalStartedAt: null,
     notifiedDealIds: [],
   };
-  await updateState(SUBSCRIPTIONS_KEY, [], (subscriptions) => {
+  await writeSubscriptions((subscriptions) => {
     if (subscriptions.length >= 10_000) throw new Error('SUBSCRIPTION_CAPACITY');
     subscriptions.push(subscription);
     return subscriptions;
@@ -178,7 +227,7 @@ export async function createTravelSubscription(input) {
   return {
     token,
     subscription: sanitizeSubscription(subscription),
-    telegramUrl: `https://t.me/${TELEGRAM_USERNAME}?start=radar_${token}`,
+    telegramUrl: pairingUrl(subscription),
   };
 }
 
@@ -189,7 +238,16 @@ async function findSubscription(token) {
 }
 
 export async function getTravelSubscription(token) {
-  return sanitizeSubscription(await findSubscription(token));
+  const found = await findSubscription(token);
+  if (!awaitingPairing(found) || pairingUrl(found) || !travelCapabilities().telegram) {
+    return sanitizeSubscription(found);
+  }
+  // Only an authenticated status read can replace an expired or legacy link.
+  // A concurrent refresh must reuse the winner's link, or see a linked chat.
+  const { value } = await writeSubscriptions(items => items.map(item =>
+    item.id === found.id && awaitingPairing(item) && !pairingUrl(item)
+      ? { ...item, telegramPairing: newPairing() } : item));
+  return sanitizeSubscription(value.find(item => item.id === found.id));
 }
 
 function paymentAuth() {
@@ -319,7 +377,7 @@ export function renewalStateForPayment(payment, subscription) {
   const saved = payment.payment_method?.saved === true;
   return {
     autoRenew: oneTime ? false : saved && Boolean(subscription.autoRenew),
-    paymentMethodId: oneTime || !saved ? null : payment.payment_method.id,
+    paymentMethodId: oneTime || !saved || !subscription.autoRenew ? null : payment.payment_method.id,
   };
 }
 
@@ -351,7 +409,7 @@ async function preparePaymentAttempt(subscription, paymentMethod) {
   // changed it while the provider request was in flight.
   const latest = (await getState(SUBSCRIPTIONS_KEY, [])).find(item => item.id === subscription.id);
   if (!latest) throw new Error('SUBSCRIPTION_NOT_FOUND');
-  if (latest.status === 'active' && Date.parse(latest.currentPeriodEnd) > Date.now()) {
+  if (hasTravelAccess(latest)) {
     throw new Error('ALREADY_ACTIVE');
   }
   if (latest.pendingPaymentId) throw new Error('PAYMENT_IN_PROGRESS');
@@ -381,19 +439,20 @@ const paymentJournal = createPaymentJournal({
     },
 });
 
-export async function createTravelCheckout(token, paymentMethod = 'recurring') {
+export async function createTravelCheckout(token, paymentMethod = 'recurring', consent = false) {
   if (!['recurring', 'sbp'].includes(paymentMethod)) throw new Error('INVALID_PAYMENT_METHOD');
+  if (paymentMethod === 'recurring' && consent !== true) throw new Error('CONSENT_REQUIRED');
   if (!(await getStoreStatus()).persistent) throw new Error('STORAGE_UNAVAILABLE');
   let subscription = await findSubscription(token);
   if (!subscription) throw new Error('SUBSCRIPTION_NOT_FOUND');
   if (subscription.paymentReviewRequired) throw new Error('PAYMENT_REVIEW_REQUIRED');
   if (!subscription.telegramChatId) throw new Error('TELEGRAM_NOT_CONNECTED');
-  if (subscription.status === 'active' && Date.parse(subscription.currentPeriodEnd) > Date.now()) {
+  if (hasTravelAccess(subscription)) {
     throw new Error('ALREADY_ACTIVE');
   }
   subscription = await preparePaymentAttempt(subscription, paymentMethod);
   if (subscription.confirmationUrl) return { confirmationUrl: subscription.confirmationUrl };
-  const request = await paymentJournal.prepare(subscription.id, { kind: 'initial', method: paymentMethod });
+  const request = await paymentJournal.prepare(subscription.id, { kind: 'initial', method: paymentMethod, consent });
   const current = await paymentJournal.submit(subscription.id, request.id);
   if (current.state === 'manual_review') throw new Error('PAYMENT_REVIEW_REQUIRED');
   if (current.state === 'succeeded') return { confirmationUrl: null };
@@ -545,7 +604,7 @@ export async function cancelTravelSubscription(token) {
       autoRenew: false,
       paymentMethodId: null,
       renewalStartedAt: null,
-      status: item.status === 'active' ? 'canceling' : 'canceled',
+      status: ['active', 'canceling'].includes(item.status) ? 'canceling' : 'canceled',
       updatedAt: new Date().toISOString(),
     };
     return result;
@@ -573,9 +632,7 @@ export async function updateTravelSubscription(token, input) {
     return result;
   }));
   if (!result) throw new Error('SUBSCRIPTION_NOT_FOUND');
-  if (result.status === 'active'
-    && result.telegramChatId
-    && Date.parse(result.currentPeriodEnd || '') > Date.now()) {
+  if (hasTravelAccess(result) && result.telegramChatId) {
     try {
       await sendSubscriptionSnapshot(result, { intro: '✅ Настройки маршрута сохранены.' });
     } catch (error) {
@@ -629,8 +686,7 @@ export async function getTravelAdminDashboard() {
     stats: {
       total: users.length,
       connected: users.filter((item) => item.telegramConnected).length,
-      active: users.filter((item) => item.status === 'active'
-        && Date.parse(item.currentPeriodEnd || '') > Date.now()).length,
+      active: users.filter(hasTravelAccess).length,
       awaitingPayment: users.filter((item) => item.status === 'awaiting_payment').length,
     },
     subscriptions: users,
@@ -742,7 +798,7 @@ export async function deleteTravelAdminSubscription(id) {
     if (item.paymentReviewRequired || item.pendingPaymentId || (item.paymentRequest && !requestIsTerminal(item.paymentRequest))) {
       throw new Error('PAYMENT_IN_PROGRESS');
     }
-    if (item.status === 'active' && Date.parse(item.currentPeriodEnd || '') > Date.now()) {
+    if (hasTravelAccess(item)) {
       throw new Error('SUBSCRIPTION_ACTIVE');
     }
     deleted = true;
@@ -757,19 +813,20 @@ export async function handleTravelTelegramUpdate(update, secretHeader) {
     throw new Error('INVALID_TELEGRAM_SECRET');
   }
   const message = update?.message;
+  if (message?.chat?.type !== 'private') return { accepted: true };
   const chatId = message?.chat?.id ? String(message.chat.id) : '';
   const command = String(message?.text || '').trim().split(/\s+/)[0].replace(/@\w+$/, '');
   if (chatId && command === '/cancel') {
     let changed = false;
     await updateState(SUBSCRIPTIONS_KEY, [], (subscriptions) => subscriptions.map((item) => {
-      if (item.telegramChatId !== chatId || !['active', 'canceling'].includes(item.status)) return item;
+      if (String(item.telegramChatId) !== chatId || !['active', 'canceling'].includes(item.status)) return item;
       changed = true;
       return {
         ...item,
         autoRenew: false,
         paymentMethodId: null,
         renewalStartedAt: null,
-        status: item.status === 'active' ? 'canceling' : item.status,
+        status: 'canceling',
         updatedAt: new Date().toISOString(),
       };
     }));
@@ -784,8 +841,9 @@ export async function handleTravelTelegramUpdate(update, secretHeader) {
   if (chatId && command === '/status') {
     const subscriptions = await getState(SUBSCRIPTIONS_KEY, []);
     const subscription = subscriptions
-      .filter((item) => item.telegramChatId === chatId)
-      .sort((a, b) => Date.parse(b.updatedAt || b.createdAt) - Date.parse(a.updatedAt || a.createdAt))[0];
+      .filter((item) => String(item.telegramChatId) === chatId)
+      .sort((a, b) => Number(hasTravelAccess(b)) - Number(hasTravelAccess(a))
+        || Date.parse(b.updatedAt || b.createdAt) - Date.parse(a.updatedAt || a.createdAt))[0];
     const statusText = {
       awaiting_payment: 'Радар подключён. Следующий шаг — активация доступа на сайте.',
       awaiting_telegram: 'Настройте радар на сайте и подключите этот Telegram-чат.',
@@ -794,9 +852,11 @@ export async function handleTravelTelegramUpdate(update, secretHeader) {
     };
     await telegramRequest('sendMessage', {
       chat_id: chatId,
-      text: subscription && ['active', 'canceling'].includes(subscription.status)
+      text: hasTravelAccess(subscription)
         ? `Подписка ${subscription.status === 'active' ? 'активна' : 'действует до конца периода'}. Доступ до ${new Date(subscription.currentPeriodEnd).toLocaleDateString('ru-RU')}.`
-        : statusText[subscription?.status] || 'Откройте персональный радар на сайте и подключите уведомления.',
+        : statusText[subscription?.status] || (subscription?.currentPeriodEnd
+          ? 'Оплаченный период завершён. Проверьте статус продления на сайте.'
+          : 'Откройте персональный радар на сайте и подключите уведомления.'),
       reply_markup: {
         inline_keyboard: [[{
           text: 'Открыть персональный радар',
@@ -806,7 +866,7 @@ export async function handleTravelTelegramUpdate(update, secretHeader) {
     });
     return { accepted: true };
   }
-  const match = String(message?.text || '').match(/^\/start(?:@\w+)?\s+radar_([A-Za-z0-9_-]{20,64})$/);
+  const match = String(message?.text || '').trim().match(/^\/start(?:@\w+)?\s+(radar|connect)_([A-Za-z0-9_-]{20,56})$/);
   if (chatId && ['/start', '/help'].includes(command) && !match) {
     await telegramRequest('sendMessage', {
       chat_id: chatId,
@@ -823,25 +883,38 @@ export async function handleTravelTelegramUpdate(update, secretHeader) {
     });
     return { accepted: true };
   }
-  if (!message?.chat?.id || !match) return { accepted: true };
-  const tokenHash = hashToken(match[1]);
-  let linked = false;
-  await updateState(SUBSCRIPTIONS_KEY, [], (subscriptions) => subscriptions.map((item) => {
-    if (item.tokenHash !== tokenHash) return item;
-    linked = true;
-    return {
-      ...item,
-      telegramChatId: String(message.chat.id),
-      telegramUsername: message.from?.username || null,
-      status: item.status === 'awaiting_telegram' ? 'awaiting_payment' : item.status,
-      updatedAt: new Date().toISOString(),
-    };
-  }));
+  if (!chatId || !match) return { accepted: true };
+  const [, prefix, code] = match;
+  const codeHash = hashToken(code);
+  const items = await getState(SUBSCRIPTIONS_KEY, []);
+  // Old links can acknowledge an existing binding in that same private chat.
+  // They never create new bindings. A repeated Start has no side effects.
+  const sameChat = item => String(item.telegramChatId) === chatId
+    && (prefix === 'radar' ? item.tokenHash === codeHash : item.telegramPairingHash === codeHash);
+  let linked = items.find(sameChat);
+  if (!linked && prefix === 'connect' && items.some(item => validPairing(item, code))) {
+    const saved = await writeSubscriptions(subscriptions => subscriptions.map(item => {
+      // Check again under the database lock in case of expiry or parallel Start.
+      if (!validPairing(item, code)) return item;
+      return {
+        ...item,
+        telegramPairing: null,
+        telegramPairingHash: codeHash,
+        telegramChatId: chatId,
+        telegramUsername: message.from?.username || null,
+        status: 'awaiting_payment',
+        updatedAt: new Date().toISOString(),
+      };
+    }));
+    linked = saved.value.find(sameChat);
+  }
   await telegramRequest('sendMessage', {
     chat_id: message.chat.id,
-    text: linked
-      ? 'Радар подключён. Вернитесь на сайт, оплатите подписку — и я начну присылать подходящие предложения.'
-      : 'Ссылка подключения устарела. Создайте подписку заново на сайте Радара путешествий.',
+    text: hasTravelAccess(linked)
+      ? `Радар уже подключён. Уведомления действуют до ${new Date(linked.currentPeriodEnd).toLocaleDateString('ru-RU')}.`
+      : linked
+        ? 'Радар подключён. Вернитесь на сайт, чтобы выбрать способ оплаты.'
+        : 'Ссылка подключения устарела или уже использована. Вернитесь на сайт в том же браузере, обновите страницу и нажмите «Подключить Telegram».',
   });
   return { accepted: true };
 }
@@ -898,8 +971,10 @@ async function sendSubscriptionSnapshot(subscription, { intro = '' } = {}) {
   const matches = (Array.isArray(feed?.deals) ? feed.deals : [])
     .filter((deal) => dealMatches(deal, subscription.filters));
   const shown = matches.slice(0, 5);
-  const countLine = `<b>На данный момент по вашим фильтрам доступно: ${matches.length}</b>`;
-  const offerList = shown.length
+  const countLine = feed
+    ? `<b>Подходящих предложений сейчас — ${matches.length}</b>`
+    : 'Лента обновляется. Пришлём подходящие предложения, когда получим свежие данные.';
+  const offerList = !feed ? '' : shown.length
     ? `\n\n${shown.map(telegramDealText).join('\n\n')}`
     : '\n\nСледующие подходящие предложения появятся в этом чате.';
   const moreLine = matches.length > shown.length
@@ -923,15 +998,16 @@ async function sendSubscriptionSnapshot(subscription, { intro = '' } = {}) {
   return true;
 }
 
-async function sendMatchingNotifications(deals) {
+export async function sendMatchingNotifications(deals, updatedAt = new Date().toISOString()) {
   if (!TELEGRAM_TOKEN) return;
+  const offers = currentOffers({ deals, updatedAt });
+  if (!offers?.deals.length) return;
   const subscriptions = await getState(SUBSCRIPTIONS_KEY, []);
   for (const subscription of subscriptions) {
-    if (subscription.status !== 'active' || !subscription.telegramChatId) continue;
-    if (Date.parse(subscription.currentPeriodEnd || '') <= Date.now()) continue;
+    if (!hasTravelAccess(subscription) || !subscription.telegramChatId) continue;
     const sent = new Set(subscription.notifiedDealIds || []);
     const activatedAt = Date.parse(subscription.activatedAt || subscription.createdAt || '') || 0;
-    const matches = deals.filter((deal) => {
+    const matches = offers.deals.filter((deal) => {
       const published = Date.parse(deal.date || '') || 0;
       return published >= activatedAt - 5 * 60 * 1000
         && !sent.has(dealKey(deal))
@@ -942,8 +1018,11 @@ async function sendMatchingNotifications(deals) {
     const reservedIds = [];
     await updateState(SUBSCRIPTIONS_KEY, [], (items) => items.map((item) => {
       if (item.id !== subscription.id) return item;
+      if (!['active', 'canceling'].includes(item.status) || !(Date.parse(item.currentPeriodEnd) > Date.now())
+          || item.telegramChatId !== subscription.telegramChatId) return item;
       const existing = new Set(item.notifiedDealIds || []);
       for (const deal of matches) {
+        if (!dealMatches(deal, item.filters)) continue;
         const key = dealKey(deal);
         if (!existing.has(key)) {
           existing.add(key);
@@ -977,8 +1056,9 @@ export async function refreshTravelRadar({ force = false } = {}) {
   if (refreshRunning) return { skipped: true, reason: 'already-running' };
   refreshRunning = true;
   try {
-    const previousFeed = await getTravelFeed();
-    if (!force && Date.now() - Date.parse(previousFeed.updatedAt || '') < 25 * 60 * 1000) {
+    // The parser can reuse raw posts even when the displayed offers expired.
+    const previousFeed = await getState(FEED_KEY, null) || await readStaticFeed();
+    if (!force && currentOffers(previousFeed) && Date.now() - Date.parse(previousFeed.updatedAt) < 25 * 60 * 1000) {
       return { skipped: true, reason: 'fresh' };
     }
     const previousRaw = previousFeed.rawItems || await readRawItems();
@@ -992,7 +1072,7 @@ export async function refreshTravelRadar({ force = false } = {}) {
       rawItems: raw.items,
     };
     await setState(FEED_KEY, feed);
-    await sendMatchingNotifications(deals);
+    await sendMatchingNotifications(deals, feed.updatedAt);
     console.log(`Travel Radar: ${deals.length} deals from ${raw.items.length} fresh posts`);
     return { skipped: false, deals: deals.length, health: raw.health };
   } finally {

@@ -5,33 +5,28 @@ import { initReactI18next } from 'react-i18next';
 import ruCommon from '../locales/ru/common.json';
 import ruHome from '../locales/ru/home.json';
 import ruProducts from '../locales/ru/products.json';
-import ruTravel from '../locales/ru/travel.json';
 import ruKanban from '../locales/ru/kanban.json';
 import ruAdmin from '../locales/ru/admin.json';
-import ruCreator from '../locales/ru/creator.json';
-import ruInternal from '../locales/ru/internal.json';
 import ruPomodoro from '../locales/ru/pomodoro.json';
 
 // English locale files
 import enCommon from '../locales/en/common.json';
 import enHome from '../locales/en/home.json';
 import enProducts from '../locales/en/products.json';
-import enTravel from '../locales/en/travel.json';
 import enKanban from '../locales/en/kanban.json';
 import enAdmin from '../locales/en/admin.json';
-import enCreator from '../locales/en/creator.json';
-import enInternal from '../locales/en/internal.json';
 import enPomodoro from '../locales/en/pomodoro.json';
 
 function readSavedLanguage() {
   try {
-    return localStorage.getItem('memora-lang') || 'ru';
+    return localStorage.getItem('memora-lang') === 'en' ? 'en' : 'ru';
   } catch {
     return 'ru';
   }
 }
 
 const savedLang = readSavedLanguage();
+document.documentElement.lang = savedLang;
 
 i18n.use(initReactI18next).init({
   resources: {
@@ -40,11 +35,8 @@ i18n.use(initReactI18next).init({
         ...ruCommon,
         home: ruHome,
         products: ruProducts,
-        travel: ruTravel,
         kanban: ruKanban,
-        admin: ruAdmin,
-        creator: ruCreator,
-        internal: ruInternal,
+        ...(import.meta.env.DEV && { admin: ruAdmin }),
         pomodoro: ruPomodoro,
       },
     },
@@ -53,11 +45,8 @@ i18n.use(initReactI18next).init({
         ...enCommon,
         home: enHome,
         products: enProducts,
-        travel: enTravel,
         kanban: enKanban,
-        admin: enAdmin,
-        creator: enCreator,
-        internal: enInternal,
+        ...(import.meta.env.DEV && { admin: enAdmin }),
         pomodoro: enPomodoro,
       },
     },

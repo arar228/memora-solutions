@@ -7,6 +7,7 @@
 @font-face {
   font-family: 'iA Writer Quattro';
   src: url('/fonts/quattro/iAWriterQuattroS-Regular.woff2') format('woff2');
+  font-display: swap;
   font-weight: 400;
   font-style: normal;
 }
@@ -14,6 +15,7 @@
 @font-face {
   font-family: 'iA Writer Quattro';
   src: url('/fonts/quattro/iAWriterQuattroS-Italic.woff2') format('woff2');
+  font-display: swap;
   font-weight: 400;
   font-style: italic;
 }
@@ -21,6 +23,7 @@
 @font-face {
   font-family: 'iA Writer Quattro';
   src: url('/fonts/quattro/iAWriterQuattroS-Bold.woff2') format('woff2');
+  font-display: swap;
   font-weight: 700;
   font-style: normal;
 }
@@ -28,9 +31,16 @@
 @font-face {
   font-family: 'iA Writer Quattro';
   src: url('/fonts/quattro/iAWriterQuattroS-BoldItalic.woff2') format('woff2');
+  font-display: swap;
   font-weight: 700;
   font-style: italic;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .route-spinner { animation: route-spin 0.8s linear infinite; }
+}
+
+@keyframes route-spin { to { transform: rotate(360deg); } }
 
 /* === CSS Custom Properties === */
 :root {

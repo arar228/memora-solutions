@@ -87,6 +87,8 @@
 }
 
 .memora-board__column-copy h3 {
+    overflow-wrap: anywhere;
+    hyphens: auto;
     margin: 0;
     color: var(--board-text);
     font-size: 14px;
@@ -484,6 +486,14 @@
     .memora-board__grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+}
+
+@media (max-width: 370px) {
+    .memora-board__column-header {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .memora-board__column-icon { display: none; }
 }
 
 @media (max-width: 620px) {

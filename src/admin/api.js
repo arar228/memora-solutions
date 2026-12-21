@@ -1,4 +1,24 @@
 async function request(path, options = {}) {
+  const { signal } = options;
+  const controller = new AbortController();
+  const abort = () => controller.abort();
+  if (signal?.aborted) abort();
+  signal?.addEventListener('abort', abort);
+  const timeout = setTimeout(abort, path.startsWith('/api/admin/kanban/') ? 20000 : 90000);
+  try {
+    return await performRequest(path, { ...options, signal: controller.signal });
+  } catch (error) {
+    if (controller.signal.aborted && !signal?.aborted) {
+      throw new Error('Время ожидания истекло. Проверьте результат перед повторной отправкой.', { cause: error });
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+    signal?.removeEventListener('abort', abort);
+  }
+}
+
+async function performRequest(path, options) {
   const response = await fetch(path, {
     cache: 'no-store',
     credentials: 'same-origin',
@@ -11,7 +31,10 @@ async function request(path, options = {}) {
   });
 
   let body = null;
-  try { body = await response.json(); } catch { /* response without JSON */ }
+  try { body = await response.json(); } catch (error) {
+    if (options.signal.aborted) throw error;
+    if (response.ok && response.status !== 204) throw new Error('Сервер не подтвердил операцию.', { cause: error });
+  }
   if (!response.ok) {
     throw new Error(body?.error || `Ошибка сервера (${response.status})`);
   }
@@ -20,10 +43,10 @@ async function request(path, options = {}) {
 
 export const adminApi = {
   getOverview: () => request('/api/admin/overview'),
-  getKanban: () => request('/api/admin/kanban'),
-  saveKanbanBoard: (board) => request('/api/admin/kanban/board', {
+  getKanbanBoard: (signal) => request('/api/admin/kanban/board', { signal }),
+  saveKanbanBoard: (board, revision) => request('/api/admin/kanban/board', {
     method: 'PUT',
-    body: JSON.stringify({ board }),
+    body: JSON.stringify({ board, revision }),
   }),
   replyKanban: (payload) => request('/api/admin/kanban/messages', {
     method: 'POST',

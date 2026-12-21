@@ -7,6 +7,7 @@
 
 .privacy-page__document {
     width: min(920px, 100%);
+    overflow-wrap: anywhere;
     margin: 0 auto;
     padding: clamp(28px, 5vw, 64px);
     border: 1px solid rgba(117, 223, 235, .22);
@@ -25,6 +26,7 @@
 
 .privacy-page__document h1 {
     max-width: 760px;
+    hyphens: auto;
     margin: 18px 0 14px;
     font-size: clamp(2.25rem, 6vw, 4.6rem);
     line-height: 1.02;
@@ -63,5 +65,14 @@
 
 @media (max-width: 640px) {
     .privacy-page { padding-inline: 12px; }
-    .privacy-page__document { border-radius: 20px; }
+    .privacy-page__document { border-radius: 20px; padding: 24px 16px; }
+}
+
+@media (max-width: 370px) {
+    .privacy-page__document {
+        padding-inline: 0;
+        background: none;
+        border: 0;
+        box-shadow: none;
+    }
 }

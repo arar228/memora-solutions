@@ -30,6 +30,8 @@
 }
 
 .pomodoro-hero__badge {
+    max-width: 100%;
+    overflow-wrap: anywhere;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -47,6 +49,10 @@
 }
 
 .pomodoro-hero__title {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    letter-spacing: -0.035em;
     font-family: var(--font-display);
     font-size: clamp(2.2rem, 6vw, 3.6rem);
     font-weight: 700;

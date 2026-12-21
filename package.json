@@ -20,6 +20,7 @@
         "test:deals": "node scripts/test-parse-deals.js",
         "test:payments": "node scripts/test-travel-payments.js",
         "test:reliability": "node scripts/test-reliability.mjs",
+        "test:build": "node --experimental-vm-modules --test tests/site-build.check.mjs",
         "validate-feeds": "node scripts/validate-feeds.js"
     },
     "dependencies": {
@@ -39,15 +40,16 @@
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
+        "@tailwindcss/vite": "^4.3.3",
         "@types/react": "^19.2.18",
         "@types/react-dom": "^19.2.7",
-        "@tailwindcss/vite": "^4.3.3",
         "@vitejs/plugin-react": "^5.2.0",
         "autoprefixer": "^10.5.5",
         "eslint": "^10.9.1",
         "eslint-plugin-react-hooks": "^7.1.1",
         "eslint-plugin-react-refresh": "^0.5.6",
         "globals": "^17.12.0",
+        "parse5": "8.1.1",
         "postcss": "^8.5.28",
         "sharp": "^0.35.4",
         "tailwindcss": "^4.3.3",

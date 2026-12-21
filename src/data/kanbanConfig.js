@@ -1,4 +1,5 @@
 import { kanbanData } from './mockData.js';
+export { formatInquiry, MAX_MESSAGE_LENGTH } from './projectInquiry.js';
 
 export const KANBAN_LIMITS = Object.freeze({
     potential: 7,

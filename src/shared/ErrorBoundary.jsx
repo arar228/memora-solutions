@@ -16,11 +16,18 @@ export default class ErrorBoundary extends Component {
         i18n.on('languageChanged', this.onLanguageChanged);
     }
 
+    componentDidUpdate(previous) {
+        if (this.state.hasError && previous.resetKey !== this.props.resetKey) {
+            this.setState({ hasError: false });
+        }
+    }
+
     componentWillUnmount() {
         i18n.off('languageChanged', this.onLanguageChanged);
     }
 
     componentDidCatch(error, errorInfo) {
+        window.__memoraReportBoot?.('route_error', error?.message || 'Page render failed', window.location.pathname);
         if (import.meta.env.DEV) {
             console.error('[ErrorBoundary]', error, errorInfo);
         }
@@ -39,7 +46,7 @@ export default class ErrorBoundary extends Component {
                     textAlign: 'center',
                     color: 'var(--color-text, #ccc)',
                 }}>
-                    <h2 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>
+                    <h2 style={{ marginBottom: '1rem' }}>
                         {i18n.t('errorBoundary.title')}
                     </h2>
                     <p style={{ opacity: 0.7, maxWidth: '400px', marginBottom: '1.5rem' }}>
@@ -54,7 +61,6 @@ export default class ErrorBoundary extends Component {
                             border: 'none',
                             borderRadius: '8px',
                             cursor: 'pointer',
-                            fontSize: '1rem',
                             fontWeight: 600,
                         }}
                     >

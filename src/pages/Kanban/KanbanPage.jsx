@@ -1,94 +1,69 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import {
-    MessageCircle, Send,
-} from 'lucide-react';
+import { MessageCircle, Send } from 'lucide-react';
 import AnimatedSection from '../../shared/AnimatedSection';
 import KanbanBoard from '../../shared/KanbanBoard';
 import KanbanChat from '../../shared/KanbanChat';
-import { cloneDefaultKanbanBoard } from '../../data/kanbanConfig';
+import { contactError, contactRequest, getChatSession, newId, sendContact, temporaryChatHint } from '../../shared/contactApi';
+import { readBrowserValue, saveBrowserValue } from '../../shared/browserStorage';
+import useMessageFeed from '../../shared/useMessageFeed';
+import { MAX_MESSAGE_LENGTH } from '../../data/projectInquiry';
 import './KanbanPage.css';
 
-const CLIENT_KEY = 'memora-question-client';
 const NAME_KEY = 'memora-question-name';
-
-function clientId() {
-    const stored = localStorage.getItem(CLIENT_KEY);
-    if (stored && /^[a-zA-Z0-9_-]{16,80}$/.test(stored)) return stored;
-    const created = crypto.randomUUID?.() || `visitor_${Date.now()}_${Math.random().toString(36).slice(2)}`;
-    localStorage.setItem(CLIENT_KEY, created);
-    return created;
-}
-
-async function jsonRequest(path, options) {
-    const response = await fetch(path, {
-        cache: 'no-store',
-        ...options,
-        headers: { 'Content-Type': 'application/json', ...options?.headers },
-    });
-    const body = await response.json().catch(() => ({}));
-    if (!response.ok) {
-        const error = new Error(body.error || `Ошибка сервера (${response.status})`);
-        error.retryAfterSeconds = body.retryAfterSeconds;
-        throw error;
-    }
-    return body;
-}
 
 export default function KanbanPage() {
     const { t, i18n } = useTranslation();
     const lang = i18n.language === 'en' ? 'en' : 'ru';
-    const [visitorId] = useState(clientId);
-    const [board, setBoard] = useState(cloneDefaultKanbanBoard());
-    const [chatMode, setChatMode] = useState('general');
-    const [messages, setMessages] = useState([]);
-    const [name, setName] = useState(() => localStorage.getItem(NAME_KEY) || '');
-    const [text, setText] = useState('');
+    const [{ value: visitorId, area: chatStorage }] = useState(getChatSession);
+    const [params, setParams] = useSearchParams();
+    const chatMode = params.get('mode') === 'personal' ? 'personal' : 'general';
+    const [board, setBoard] = useState(null);
+    const [boardFailed, setBoardFailed] = useState(false);
+    const [boardAttempt, setBoardAttempt] = useState(0);
+    // Older versions remembered one name for both audiences. Only reuse it
+    // privately. A public display name must have been chosen in public chat.
+    const [names, setNames] = useState(() => ({
+        personal: readBrowserValue(NAME_KEY) || '',
+        general: readBrowserValue(NAME_KEY + '-public') || '',
+    }));
+    const name = names[chatMode];
+    const [drafts, setDrafts] = useState({});
     const [website, setWebsite] = useState('');
     const [privacyConsent, setPrivacyConsent] = useState(false);
     const [sending, setSending] = useState(false);
-    const [chatLoading, setChatLoading] = useState(true);
     const [error, setError] = useState('');
     const [notice, setNotice] = useState('');
     const formStartedAt = useRef(0);
+    const attempt = useRef(null);
+    const text = drafts[chatMode] || '';
+    const feed = useMessageFeed(chatMode, visitorId, sending);
     useEffect(() => { formStartedAt.current = Date.now(); }, []);
-    const chatEnd = useRef(null);
 
     useEffect(() => {
-        jsonRequest('/api/kanban/board')
-            .then(({ board: nextBoard }) => setBoard(nextBoard || cloneDefaultKanbanBoard()))
-            .catch(() => setBoard(cloneDefaultKanbanBoard()));
-    }, []);
-
-    const loadMessages = useCallback((quiet = false) => {
-        if (!quiet) setChatLoading(true);
-        const query = new URLSearchParams({ mode: chatMode });
-        return jsonRequest(`/api/kanban/messages?${query}`, {
-            headers: chatMode === 'personal' ? { Authorization: `Bearer ${visitorId}` } : {},
-        })
-            .then(({ messages: nextMessages }) => {
-                setMessages(Array.isArray(nextMessages) ? nextMessages : []);
-                setError('');
+        const controller = new AbortController();
+        const { signal } = controller;
+        setBoardFailed(false);
+        contactRequest('/api/kanban/board', { signal })
+            .then(({ board: next }) => {
+                if (!['potential', 'inProgress', 'closed'].every(key => Array.isArray(next?.[key]))) {
+                    throw new Error('INVALID_BOARD');
+                }
+                if (!signal.aborted) setBoard(next);
             })
-            .catch(err => setError(err.message))
-            .finally(() => setChatLoading(false));
-    }, [chatMode, visitorId]);
-
-    useEffect(() => {
-        loadMessages();
-        const interval = setInterval(() => loadMessages(true), 15_000);
-        return () => clearInterval(interval);
-    }, [loadMessages]);
-
-    useEffect(() => {
-        chatEnd.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }, [messages]);
+            .catch(() => { if (!signal.aborted) setBoardFailed(true); });
+        return () => controller.abort();
+    }, [boardAttempt]);
 
     const selectMode = mode => {
-        setChatMode(mode);
+        if (sending || mode === chatMode) return;
+        const next = new URLSearchParams(params);
+        next.set('mode', mode);
+        setParams(next, { replace: true });
+        setPrivacyConsent(false);
         setError('');
         setNotice('');
-        formStartedAt.current = Date.now();
     };
 
     const sendMessage = async () => {
@@ -97,30 +72,21 @@ export default function KanbanPage() {
         setError('');
         setNotice('');
         try {
-            const { message, remaining } = await jsonRequest('/api/kanban/messages', {
-                method: 'POST',
-                body: JSON.stringify({
-                    mode: chatMode,
-                    clientId: visitorId,
-                    text,
-                    name,
-                    website,
-                    startedAt: formStartedAt.current,
-                    privacyConsent,
-                }),
+            const payload = { mode: chatMode, clientId: visitorId, text, name, website, privacyConsent };
+            const key = JSON.stringify(payload);
+            if (attempt.current?.key !== key) attempt.current = { key, id: newId() };
+            const { message } = await sendContact({
+                ...payload, startedAt: formStartedAt.current, submissionId: attempt.current.id,
             });
-            setMessages(current => [...current, message]);
-            setText('');
-            localStorage.setItem(NAME_KEY, name.trim().slice(0, 40));
+            attempt.current = null;
+            feed.append(message);
+            setDrafts(current => ({ ...current, [chatMode]: '' }));
+            saveBrowserValue(chatMode === 'general' ? NAME_KEY + '-public' : NAME_KEY, name.trim().slice(0, 40));
             formStartedAt.current = Date.now();
-            setNotice(lang === 'ru'
-                ? `Сообщение отправлено · доступно ещё ${remaining}`
-                : `Message sent · ${remaining} remaining`);
+            setNotice(lang === 'ru' ? 'Сообщение отправлено' : 'Message sent');
         } catch (err) {
-            const wait = err.retryAfterSeconds
-                ? (lang === 'ru' ? ` Повторите через ${err.retryAfterSeconds} сек.` : ` Try again in ${err.retryAfterSeconds}s.`)
-                : '';
-            setError(`${err.message}${wait}`);
+            if (err.message === 'FORM_TIME') formStartedAt.current = Date.now();
+            setError(contactError(err, lang));
         } finally {
             setSending(false);
         }
@@ -143,7 +109,8 @@ export default function KanbanPage() {
         title: t('kanban.chatTitle'),
         general: t('kanban.generalChat'),
         personal: t('kanban.personalChat'),
-        personalHelp: t('kanban.personalHelp'),
+        personalHelp: temporaryChatHint(chatStorage, lang) || t('kanban.personalHelp'),
+        generalHelp: t('kanban.generalHelp'),
         loading: t('kanban.loading'),
         empty: t('kanban.emptyChat'),
         manager: lang === 'ru' ? 'Команда Memora' : 'Memora team',
@@ -168,26 +135,36 @@ export default function KanbanPage() {
                             lang={lang}
                             mode={chatMode}
                             onModeChange={selectMode}
-                            messages={messages}
-                            loading={chatLoading}
-                            endRef={chatEnd}
+                            messages={feed.messages}
+                            loading={feed.loading}
+                            disabled={sending}
                             composer={(
                                 <>
                                     <input
+                                        key={chatMode}
                                         value={name}
+                                        autoComplete="off"
+                                        disabled={sending}
                                         maxLength={40}
                                         aria-label={t('kanban.nameLabel')}
                                         placeholder={t('kanban.namePlaceholder')}
-                                        onChange={event => setName(event.target.value)}
+                                        onChange={event => setNames({ ...names, [chatMode]: event.target.value })}
                                     />
                                     <textarea
                                         value={text}
-                                        maxLength={1200}
+                                        disabled={sending}
+                                        maxLength={MAX_MESSAGE_LENGTH}
                                         aria-label={t('kanban.messageLabel')}
                                         placeholder={t('kanban.messagePlaceholder')}
-                                        onChange={event => setText(event.target.value)}
+                                        onChange={event => {
+                                            const value = event.target.value;
+                                            setDrafts(current => ({ ...current, [chatMode]: value }));
+                                            setNotice('');
+                                            setError('');
+                                            if (Date.now() - formStartedAt.current > 90 * 60_000) formStartedAt.current = Date.now();
+                                        }}
                                         onKeyDown={event => {
-                                            if (event.key === 'Enter' && !event.shiftKey) {
+                                            if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
                                                 event.preventDefault();
                                                 sendMessage();
                                             }
@@ -198,33 +175,36 @@ export default function KanbanPage() {
                                             onChange={event => setWebsite(event.target.value)} />
                                     </label>
                                     <label className="memora-chat__consent">
-                                        <input type="checkbox" checked={privacyConsent} onChange={event => setPrivacyConsent(event.target.checked)} />
+                                        <input type="checkbox" disabled={sending} checked={privacyConsent} onChange={event => setPrivacyConsent(event.target.checked)} />
                                         <span>{lang === 'ru' ? 'Согласен на обработку данных' : 'I agree to data processing'} · <a href="/privacy" target="_blank" rel="noopener noreferrer">{lang === 'ru' ? 'политика' : 'policy'}</a></span>
                                     </label>
                                     <button type="button" onClick={sendMessage}
                                         disabled={sending || text.trim().length < 2 || !privacyConsent}>
                                         <Send size={14} /> {sending ? t('kanban.sending') : t('kanban.send')}
                                     </button>
-                                    <div className="memora-chat__status">
-                                        <span>{text.length}/1200</span>
+                                    <div className="memora-chat__status" role="status">
+                                        <span>{text.length}/{MAX_MESSAGE_LENGTH}</span>
                                         {error && <strong className="is-error">{error}</strong>}
-                                        {!error && notice && <strong>{notice}</strong>}
+                                        {!error && feed.failed && <strong className="is-error">{t('kanban.chatFailed')}</strong>}
+                                        {!error && !feed.failed && notice && <strong>{notice}</strong>}
                                     </div>
                                 </>
                             )}
                         />
-                        <KanbanBoard
+                        {boardFailed && <p role="alert">{t('kanban.boardFailed')}{' '}
+                            <button type="button" onClick={() => setBoardAttempt(n => n + 1)}>{t('kanban.retry')}</button></p>}
+                        {board && <KanbanBoard
                             board={board}
                             labels={boardLabels}
                             lang={lang}
                             visibleColumns={['potential', 'inProgress']}
                             showIntro={false}
                             variant="workspace"
-                        />
+                        />}
                     </div>
                 </AnimatedSection>
 
-                <AnimatedSection delay={0.1}>
+                {board && <AnimatedSection delay={0.1}>
                     <section className="question-archive" aria-labelledby="question-archive-title">
                         <div className="question-archive__header">
                             <h2 id="question-archive-title">{t('kanban.closedTitle')}</h2>
@@ -238,7 +218,7 @@ export default function KanbanPage() {
                             variant="archive"
                         />
                     </section>
-                </AnimatedSection>
+                </AnimatedSection>}
             </div>
         </div>
     );

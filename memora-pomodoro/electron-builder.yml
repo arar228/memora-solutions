@@ -2,8 +2,7 @@ appId: pro.armk.memora-pomodoro
 productName: Memora Pomodoro
 copyright: Copyright © 2026 Memora Solutions
 
-# Stable, version-less artifact name so the site can link a permanent
-# "latest/download/Memora-Pomodoro-Setup.exe" URL across releases.
+# The site pins this filename to a release tag and its SHA-256 digest.
 artifactName: Memora-Pomodoro-Setup.${ext}
 # Squeeze the installer harder (text/binaries compress well).
 compression: maximum

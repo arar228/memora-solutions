@@ -1,6 +1,6 @@
 # Attention Lab
 
-The Lab currently opens with a local-review scroll-through 3D tunnel. A single
+The Lab opens with a scroll-through 3D tunnel. A single
 native scroll journey moves the camera through an authored metallic lattice.
 Pointer movement changes the view; a collaboration invitation appears at
 the end. This replaces the previous five-step configurator. The homepage
@@ -10,7 +10,51 @@ copyable brief and installation snippets were removed from the Lab interface at
 the user's request. Its source modules remain archived locally; the page has no
 import or rendering path to them, including old `?example=` / `#playground` URLs.
 
-## Scroll-through tunnel prototype (October 6, 2026)
+## Adaptive rendering and startup (October 7, 2026; local changes)
+
+- Data saver, reduced motion and missing WebGL2 support select the built-in
+  SVG path before fetching the graphics module. It retains native scrolling
+  and the final link to the project form.
+- Phones (including wide/landscape mobile UAs), coarse pointers and low
+  memory/core hints start in `low`. Missing hints start balanced;
+  high requires both 8GB reported memory and at least 12 logical cores. These
+  hints choose the starting budget, rather than proving GPU performance.
+- High/balanced/low budgets are 3M/1.5M/650K pixels, DPR caps 1.75/1.25/1,
+  and offscreen MSAA 2/0/0. Native DPR is respected without forced supersampling.
+  Low renders directly: no bloom/composer/HDR frame targets or LTC-table import,
+  12-segment curved surfaces, lower-density smooth focal geometry, box struts,
+  zero allocated secondary strips and a 30fps ceiling. All four chapters remain.
+- Low/balanced/high generated reflection maps use 64/128/256 cube sizes. Without
+  half-float render support, low uses direct lighting and skips the HDR reflection
+  generator too. Physical material anisotropy is high-only; low drops clearcoat.
+- Two consecutive 30-frame slow windows lower quality (26ms high, 34ms balanced,
+  55ms low), eventually switching to the vector route. Idle intervals, hidden-tab
+  resumes and the first shader compile do not trigger quality changes. Quality
+  only steps down within a visit. No device fingerprint/vendor data is collected.
+- Surface positions and normals update only while the spiral/twist morph changes;
+  travel through a stable chapter updates lamp gain without rebuilding walls.
+  Touch pointer movement leaves camera parallax to mouse users.
+- A stalled graphics import/initialization gets a 15-second boundary. Graphics
+  error, context loss or sustained very slow low-tier frames dispose the instance
+  and reveal a local SVG tunnel. This keeps native reversible scrolling and the
+  invitation; it needs neither WebGL nor another asset download. Vector travel
+  is 500svh (240svh with reduced motion), and its status explicitly identifies
+  the lightweight scene. `tmp/attention-context-review.html` tests real context
+  loss via a local button on the actual page component.
+- Production HTML embeds the boot guard instead of waiting on a synchronous
+  `/boot.js` transfer from the origin before CDN recovery. Mobile cold starts
+  allow 18 seconds per source (desktop 8); a route import has a 20-second
+  deadline that reaches the existing error/reload UI. The root bootloader owns
+  its watchdog, and preserves finite source-recovery attempts.
+- The decorative particle layer yields on coarse-pointer/low-memory/data-saving
+  devices and guards failed 2D context creation. Error boundaries report through
+  the existing boot diagnostics and preserve the site's typography.
+- Read-only production delivery check still reports a stalled origin JavaScript
+  body with successful GitHub CDN fallback. These changes remove startup's
+  synchronous dependency on that origin; they do not repair the server transfer
+  fault itself. Physical-phone validation and a separate deployment remain.
+
+## Previous rendering baseline (October 6, 2026)
 
 - The prototype uses the existing Three.js dependency, procedural instanced
   architecture, physically lit materials, generated room environment and capped
@@ -171,8 +215,20 @@ Vite's dependency scan is restricted to the root `index.html`. Without this boun
 
 ## Validation
 
+- The entrance is a lightweight SVG portal with three orbiting light traces and
+  a metallic focal shape. It uses the existing 18px text scale and introduces no
+  graphics dependency, fabricated percentages or minimum-duration delay.
+- The loading curtain releases after the first successful composer frame, then
+  fades out over 900ms. The opening heading/scroll cue remain hidden during
+  preparation; a failed scene exposes the explicit existing fallback and contact
+  invitation. Ready curtains are aria-hidden and their orbit animations pause.
+- Reduced-motion preferences disable entrance movement and transitions. A
+  local-only fixture in `tmp/attention-loader-review.html` allows visual review
+  of loading/ready/error states (R/Enter/E), without delaying the real scene.
 - Root ESLint / typography validation and production build.
-- 105 automated reliability tests, including five library, five legacy journey/
+- 119 automated reliability tests, including six adaptive-performance tests,
+  two route-deadline tests and two additional boot-recovery tests; four entrance markup/lifecycle/
+  accessibility/style contracts, five library, five legacy journey/
   contact contracts and twenty-one tunnel geometry/clearance/choreography/mapping/camera/lifecycle/render-quality tests.
 - Browser review covers forward/reverse scroll, the text-free middle, the final
   invitation, keyboard Home/PageDown/End, Russian/English, stable idle frames,

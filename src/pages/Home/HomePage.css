@@ -141,6 +141,8 @@
 
 .product-card-large__content {
     flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
     padding: var(--space-2xl);
     display: flex;
     flex-direction: column;
@@ -182,6 +184,7 @@
 
 .product-card-large__header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: var(--space-md);
@@ -418,6 +421,10 @@
     .product-card-large__content {
         padding: var(--space-xl) var(--space-lg);
         border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    }
+
+    .product-card-large__header {
+        row-gap: var(--space-sm);
     }
 
     .product-card-large__icon {

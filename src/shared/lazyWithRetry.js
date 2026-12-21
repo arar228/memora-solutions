@@ -1,11 +1,8 @@
 import { lazy } from 'react';
+import { loadWithDeadline } from './loadWithDeadline';
 
-// After a deploy the user may still be running the previous SPA build whose
-// chunk hashes no longer exist on the server. The first dynamic import then
-// fails with a "Failed to fetch dynamically imported module" / "Loading chunk
-// failed" error. This wrapper retries once with a short delay; if the second
-// attempt also fails we force a full reload so the browser pulls the fresh
-// index.html and the new chunk hashes.
+// A rejected chunk can be retried once. A stalled import is still running,
+// so switch documents directly rather than running a second copy of the app.
 
 const isChunkLoadError = (err) => {
     if (!err) return false;
@@ -13,6 +10,7 @@ const isChunkLoadError = (err) => {
     return (
         err.name === 'ChunkLoadError' ||
         /Loading chunk \d+ failed/.test(msg) ||
+        /Unable to preload CSS/.test(msg) ||
         /Failed to fetch dynamically imported module/.test(msg) ||
         /Importing a module script failed/.test(msg)
     );
@@ -25,7 +23,10 @@ const storage = {
         try { return sessionStorage.getItem(RELOAD_FLAG); } catch { return null; }
     },
     set() {
-        try { sessionStorage.setItem(RELOAD_FLAG, '1'); } catch { /* storage unavailable */ }
+        try {
+            sessionStorage.setItem(RELOAD_FLAG, '1');
+            return sessionStorage.getItem(RELOAD_FLAG) === '1';
+        } catch { return false; }
     },
     clear() {
         try { sessionStorage.removeItem(RELOAD_FLAG); } catch { /* storage unavailable */ }
@@ -34,29 +35,30 @@ const storage = {
 
 export default function lazyWithRetry(importFn) {
     return lazy(async () => {
+        const path = window.location.pathname;
+        const recover = error => {
+            if (window.location.pathname !== path || storage.get() || !storage.set()) throw error;
+            if (!window.__memoraRetryRoute?.()) window.location.reload();
+            return new Promise(() => {});
+        };
         try {
-            const mod = await importFn();
+            const mod = await loadWithDeadline(importFn);
             // Successful load — clear any sticky flag from a previous reload.
             storage.clear();
             return mod;
         } catch (err) {
+            if (err?.name === 'RouteLoadTimeout') return recover(err);
             if (!isChunkLoadError(err)) throw err;
 
             // First retry after a short delay (often resolves transient network blips).
             try {
                 await new Promise((r) => setTimeout(r, 1200));
-                const mod = await importFn();
+                const mod = await loadWithDeadline(importFn);
                 storage.clear();
                 return mod;
             } catch (retryErr) {
-                if (!isChunkLoadError(retryErr)) throw retryErr;
-
-                // Avoid an infinite reload loop if the new build is also broken.
-                if (storage.get()) throw retryErr;
-                storage.set();
-                window.location.reload();
-                // The promise never resolves; reload will replace the page.
-                return new Promise(() => { });
+                if (!isChunkLoadError(retryErr) && retryErr?.name !== 'RouteLoadTimeout') throw retryErr;
+                return recover(retryErr);
             }
         }
     });

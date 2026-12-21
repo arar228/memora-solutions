@@ -49,7 +49,7 @@ export default function ProductPage({
                     </div>
                 </AnimatedSection>
 
-                <AnimatedSection delay={0.05}>
+                <AnimatedSection delay={0.05} direction="fade">
                     <ProductDemo
                         variant={pageVariant}
                         lang={lang}

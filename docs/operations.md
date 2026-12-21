@@ -45,10 +45,51 @@ Pomodoro uses one renderer source for desktop and web. After renderer changes,
 run `npm run build:web` inside `memora-pomodoro`; this updates
 `public/app/pomodoro` and `public/pomodoro-version.json`. A desktop release is
 built with `npm run dist:win` from the same directory.
+The website pins the Windows release separately in `src/data/pomodoroInstaller.js`.
+After publishing, compare the SHA-256 of the GitHub download with the build
+manifest. Update the pinned tag, date and digest and `public/Memora-Pomodoro-Setup.sha256`
+together. Run `npm run test:reliability` before publishing the site.
 
 ## Configuration and access
 
+### Project requests and the inbox
+
+The home form sends a personal message with a separate contact and submission ID.
+An accepted request is visible to the team in the private tab of the management
+inbox and to its author at `/kanban?mode=personal`. Staff can reply in that
+thread or contact the visitor manually. The form does not send an email,
+a Telegram notification or an SMS. Access to the visitor's thread belongs to
+the browser that created it. The page shows a notice for session-only or
+memory-only storage.
+
+Deploy the client and API together. Reload old management tabs before editing
+the board. The board PUT requires the revision returned by the latest board
+GET. A 409 means another editor saved changes first. Keep a copy of the pending
+edits, reload the board, and reapply them to the new revision. Production with
+no configured database returns an error rather than accepting a volatile request.
+
+Review private threads against the retention period on `/privacy` (up to
+12 months after final contact). Public chat rotation keeps 500 public messages.
+Private threads need separate retention handling. The system currently has
+no scheduled purge for them.
+
 ### Payment delivery and recovery
+
+Creating a Travel Radar subscription requires privacy consent. Auto-renewal
+starts disabled. A new card checkout at `/api/travel/subscriptions/checkout`
+requires `paymentMethod: "recurring"` and explicit `consent: true`. The client
+sends `paymentMethod: "sbp"` for a single payment. Active paid access continues
+through the paid period after renewal is canceled. Reload an old payment tab
+before starting a new checkout. A return URL alone does not confirm payment.
+
+Telegram Start links use a separate random pairing code valid for 15 minutes.
+The browser reads the pending link from `subscription.telegramUrl` on creation
+and on authenticated status refresh. Only the first private chat can bind it.
+Once linked, the server discards the code and remembers its digest for repeat
+Start messages from the same chat. For an expired link or an unfinished setup
+from an older client, refresh the Radar page in the original browser and open
+the current link. Existing linked chats retain access. Older links can still
+contain a management key, so keep them out of support tickets and logs.
 
 Before creating a payment, the server commits a request journal entry into the
 subscription's PostgreSQL record. The entry contains a UUID idempotence key and
@@ -173,10 +214,10 @@ updater is the recovery control plane: the workflow installs it atomically from 
 checked commit, and app rollback keeps that recovery engine. Changes to its
 transaction format require backward-compatible recovery.
 
-The four public feed JSON files still have an explicit data-only fast path for
-the scheduled `[skip ci]` bot commits. That allowlist permits no executable code
-change. It is separate from the checked code-release path; moving feeds off master
-and enabling mandatory branch CI/PR checks remain follow-up work.
+The scheduled jobs publish four JSON files to the `travel-data` branch through
+`scripts/travel-feed-branch.mjs`. The VPS updater copies validated data into
+the release, retaining the previous snapshot on refresh failure. The browser,
+API and Telegram filter expired offers and snapshots older than 24 hours.
 
 Run `bash deploy/vps/test-memora-update.sh` as a regular Linux user. The fixture uses
 real Git/directory moves and fake npm/network/systemd/Caddy commands. It covers
@@ -213,6 +254,15 @@ a secret scanner alone cannot establish that a repository is safe to publish.
 
 ## Pomodoro builds
 
+Use Node.js 22.12+ for Pomodoro. The configured Windows target is NSIS.
+`npm ci --omit=peer` skips the unused Squirrel.Windows tree in the current
+lockfile. A full `npm audit --audit-level=high` still checks the locked peers.
+The installed app-builder-lib declares Squirrel as a peer, so a full
+`npm ls --all` after this lean install reports that omitted peer. Recheck
+the list of omitted packages when updating electron-builder or changing targets.
+Publish a new tag for each new Windows binary. The release job preserves
+existing downloads to keep the SHA-256 on cached pages valid.
+
 Public audit builds use `npm run build:public` and `npm run build:web:public`
 inside `memora-pomodoro`. They explicitly select `MEMORA_PUBLIC_BUILD=true`,
 discard any scene key from the child process and replace Ninja with the procedural
@@ -228,7 +278,7 @@ From the repository root:
 
 ```bash
 cd memora-pomodoro
-npm ci
+npm ci --omit=peer
 npm run build
 npm run build:web
 ```

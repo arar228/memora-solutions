@@ -26,8 +26,7 @@ const ALL_FEEDS = [
     dependsOn: ['public/tours.json'],
   },
   {
-    // Zero qualifying flight deals is a legitimate result. Validate only the
-    // shape and timestamp, not a minimum item count.
+    // A fully checked batch can legitimately yield zero qualifying deals.
     path: 'public/flights.json',
     arrays: { items: 0 },
   },
@@ -87,7 +86,11 @@ function validateFeed(feed, current, previous) {
     }
 
     const previousValue = previous[field];
-    if (Array.isArray(previousValue)
+    const coverage = current.coverage;
+    const completeFlightScan = feed.path === 'public/flights.json'
+      && Number.isSafeInteger(coverage?.requested) && coverage.requested > 0
+      && coverage.candidates === coverage.requested && coverage.checked === coverage.candidates;
+    if (!completeFlightScan && Array.isArray(previousValue)
       && previousValue.length >= minimum * 2
       && value.length < Math.floor(previousValue.length * 0.4)) {
       errors.push(
@@ -117,7 +120,7 @@ for (const feed of FEEDS) {
       continue;
     }
 
-    writeFileSync(feed.path, JSON.stringify(previous, null, 2) + '\n', 'utf8');
+    writeFileSync(feed.path, readCommitted(feed.path), 'utf8');
     restored += 1;
     restoredPaths.add(feed.path);
     console.error(`[restored] ${feed.path}: ${errors.join('; ')}`);

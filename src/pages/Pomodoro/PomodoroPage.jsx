@@ -3,12 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Download, CheckCircle2, Timer, Play, Maximize2, RefreshCw, ShieldCheck, ChevronDown } from 'lucide-react';
 import AnimatedSection from '../../shared/AnimatedSection';
+import { installer, installerUrl, releaseUrl } from '../../data/pomodoroInstaller';
 import './PomodoroPage.css';
 
-// Permanent, version-less URL (electron-builder artifactName is stable).
-const WIN_INSTALLER = 'https://github.com/arar228/memora-solutions/releases/latest/download/Memora-Pomodoro-Setup.exe';
-const RELEASES_LATEST = 'https://github.com/arar228/memora-solutions/releases/latest';
-const CHECKSUMS = '/Memora-Pomodoro-Setup.sha256';
 // Веб-копия приложения: та же кодовая база, что и у десктопа, собирается
 // командой `npm run build:web` в memora-pomodoro/ прямо в public/app/pomodoro.
 const WEB_APP_URL = '/app/pomodoro/index.html';
@@ -34,7 +31,7 @@ export default function PomodoroPage() {
     // download; everyone else is sent to the releases page.
     const os = detectOS();
     const isWin = os === 'windows';
-    const downloadHref = isWin ? WIN_INSTALLER : RELEASES_LATEST;
+    const downloadHref = isWin ? installerUrl : releaseUrl;
     const selectedAssetSource = typeof document !== 'undefined'
         ? document.documentElement.dataset.memoraAssetSource
         : '';
@@ -42,14 +39,10 @@ export default function PomodoroPage() {
         ? `${WEB_APP_URL}?assetSource=${encodeURIComponent(selectedAssetSource)}`
         : WEB_APP_URL;
 
-    // Vite embeds the release metadata in this page chunk. A new Pomodoro
-    // release changes the chunk hash; repeat visits use the immutable cache.
-    const release = import.meta.env.POMODORO_RELEASE;
-    const releaseLine = release?.version
-        ? (ru
-            ? `Версия ${release.version} · ${new Date(release.date).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })}`
-            : `Version ${release.version} · ${new Date(release.date).toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' })}`)
-        : '';
+    const webRelease = import.meta.env.POMODORO_RELEASE;
+    const releaseDate = new Date(installer.date).toLocaleDateString(ru ? 'ru-RU' : 'en-US', {
+        day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+    });
 
     return (
         <div className="pomodoro-page">
@@ -85,7 +78,7 @@ export default function PomodoroPage() {
                                     ? t(k('downloadHint'))
                                     : (ru ? 'Версия для Windows' : 'Windows build')}
                             </span>
-                            {releaseLine && <span>{releaseLine}</span>}
+                            <span>{installer.tag} · {releaseDate}</span>
                         </div>
 
                         <div className="pomodoro-hero__support">
@@ -115,7 +108,8 @@ export default function PomodoroPage() {
                                             : 'The current installer is unsigned, so SmartScreen shows a warning. Download it from the official release page and compare its SHA-256 with the published checksum.'}
                                     </p>
                                     <p><code>Get-FileHash .\Memora-Pomodoro-Setup.exe -Algorithm SHA256</code></p>
-                                    <p><a href={CHECKSUMS} target="_blank" rel="noopener noreferrer">{ru ? 'Открыть опубликованный SHA-256' : 'Open the published SHA-256'}</a></p>
+                                    <p>SHA-256 · {installer.tag}<br /><code>{installer.sha256}</code></p>
+                                    <p><a href={releaseUrl} target="_blank" rel="noopener noreferrer">{ru ? 'Сверить с релизом на GitHub' : 'Check the release on GitHub'}</a></p>
                                     <p>{ru ? 'Контрольная сумма должна совпасть полностью. При расхождении файл запускать нельзя.' : 'The checksum must match exactly. Do not run a file whose checksum differs.'}</p>
                                 </div>
                             </details>
@@ -131,7 +125,7 @@ export default function PomodoroPage() {
                         <div className="pomodoro-live__head">
                             <h2>
                                 <Play size={18} aria-hidden="true" />{' '}
-                                {ru ? 'Попробовать прямо здесь' : 'Try it right here'}
+                                {ru ? 'Попробовать прямо здесь' : 'Try it right here'}{webRelease?.version && ' · v' + webRelease.version}
                             </h2>
                             <a
                                 className="pomodoro-live__open"

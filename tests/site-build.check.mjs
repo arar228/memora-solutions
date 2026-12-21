@@ -6,6 +6,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pageMetadata, ROUTE_META } from '../src/data/routeMetadata.js';
+import { documentScripts } from './helpers/document-scripts.mjs';
 import { startTestServer } from './helpers/site-server.mjs';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
@@ -17,10 +18,10 @@ async function checkPage(base, route, embedded = false) {
   const html = await res.text();
   const policy = res.headers.get('content-security-policy').split(';')
     .find(rule => rule.trim().startsWith('script-src '));
-  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+  const scripts = documentScripts(html);
   assert.ok(scripts.length > 0, route);
-  for (const [, body] of scripts) {
-    const source = body.replace(/\r\n?/g, '\n');
+  for (const { attributes, source } of scripts) {
+    assert.equal(Object.hasOwn(attributes, 'src'), false, route + ' has an unexpected external script');
     const digest = createHash('sha256').update(source).digest('base64');
     assert.ok(policy.includes("'sha256-" + digest + "'"), route + ' has a script blocked by CSP');
   }
@@ -28,7 +29,7 @@ async function checkPage(base, route, embedded = false) {
   assert.match(html, /<script data-memora-boot-guard>/);
   assert.match(html, /<script type="module" data-memora-resilient-boot>/);
   const [, entry] = html.match(/<meta name="memora-entry" content="(static\/[\w-]+\.js)"/) || [];
-  assert.ok(entry && scripts.some(([, body]) => body.includes(entry)), route + ' entry missing');
+  assert.ok(entry && scripts.some(({ source }) => source.includes(entry)), route + ' entry missing');
   if (Object.hasOwn(ROUTE_META, route)) {
     const { title, canonicalUrl } = pageMetadata(route);
     assert.ok(html.includes('<title>' + title + '</title>'), route);

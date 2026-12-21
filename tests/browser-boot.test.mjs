@@ -6,6 +6,12 @@ import { browserBoot } from '../build/browserBoot.js';
 import { resilientBootPlugin, withPageMetadata } from '../build/resilientBootPlugin.js';
 import { pageMetadata, ROUTE_META } from '../src/data/routeMetadata.js';
 import { entryModules, landingAssets } from '../build/entryModules.js';
+import { documentScripts } from './helpers/document-scripts.mjs';
+
+test('script inventory follows HTML parsing, including comments and normalized line endings', () => {
+  const html = '<!-- <script>ignored</script> --><script data-label="a>b">a\r\nb\rc</ScRiPt >';
+  assert.deepEqual(documentScripts(html), [{ attributes: { 'data-label': 'a>b' }, source: 'a\nb\nc' }]);
+});
 
 async function documentAttempt({ href = 'https://example.test/pomodoro?keep=1#timer', mode = 'stall', styles = [], subdirectory = '', script, userAgent = '' } = {}) {
   const timers = new Map();
@@ -237,11 +243,11 @@ test('relative production base embeds the watchdog and nested routes load icons 
   const built = template.replaceAll('"/logo-loader.webp', '"./logo-loader.webp')
     .replace('"/boot.js"', '"./boot.js"').replace('/src/main.jsx', './static/entry.js');
   const root = await resilientBootPlugin().transformIndexHtml.handler(built, { bundle: {} });
-  assert.doesNotMatch(root, /<script[^>]*src=/);
+  const scripts = documentScripts(root);
+  assert.ok(scripts.every(({ attributes }) => !Object.hasOwn(attributes, 'src')));
   assert.equal((root.match(/data-memora-boot-guard/g) || []).length, 1);
   assert.equal((root.match(/(?:href|src)="\/logo-loader\.webp/g) || []).length, 2);
-  const scripts = html => html.match(/<script\b[^>]*>[\s\S]*?<\/script>/g);
-  assert.equal(scripts(root).length, 2);
+  assert.equal(scripts.length, 2);
   const sitemap = await readFile(new URL('../public/sitemap.xml', import.meta.url), 'utf8');
   const listed = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), m => new URL(m[1]).pathname);
   assert.deepEqual(listed.sort(), Object.keys(ROUTE_META).sort());
@@ -252,7 +258,7 @@ test('relative production base embeds the watchdog and nested routes load icons 
     assert.ok(output.includes('rel="canonical" href="' + canonicalUrl + '"'));
     assert.ok(output.includes('property="og:url" content="' + canonicalUrl + '"'));
     assert.equal(output.split('content="' + description + '"').length, 4);
-    assert.deepEqual(scripts(output), scripts(root), 'CSP must cover all routes');
+    assert.deepEqual(documentScripts(output), scripts, 'CSP must cover all routes');
     assert.equal(pageMetadata(path + '/', 'en').canonicalUrl, canonicalUrl);
     assert.doesNotMatch(pageMetadata(path, 'en').description, /[а-яё]/i);
   }

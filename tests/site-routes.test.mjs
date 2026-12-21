@@ -102,22 +102,82 @@ test('travel dates distinguish a full day, a whole month and a missing departure
   assert.deepEqual(normalizeFeed(mixed, now).deals, [good]);
 });
 
-test('the public feed falls back to fresh JSON, and canceled requests stop before fallback', async () => {
-  const urls = [];
-  const input = { updatedAt: new Date().toISOString(), deals: [] };
+const mirroredFeed = 'https://cdn.jsdelivr.net/gh/arar228/memora-solutions@travel-data/public/hot-deals.json';
+
+async function loadTravelFeed(globals) {
   const { fetchTravelFeed } = await isolatedModule('src/pages/TravelRadar3/travelFeed.js', {
     '../../data/travelDeals.js': { normalizeFeed },
-  }, {
-    globals: { fetch: async url => {
+  }, { globals });
+  return fetchTravelFeed;
+}
+
+test('live travel offers win without starting any backup requests', async () => {
+  const input = { updatedAt: new Date().toISOString(), deals: [] };
+  const urls = [];
+  const fetchTravelFeed = await loadTravelFeed({ fetch: async url => {
+    urls.push(url);
+    return { ok: true, json: async () => input };
+  } });
+  assert.equal((await fetchTravelFeed(new AbortController().signal)).updatedAt, input.updatedAt);
+  assert.deepEqual(urls, ['/api/travel/deals']);
+});
+
+test('a stale mirror cannot replace the valid local snapshot after an invalid API response', async () => {
+  const urls = [];
+  const input = { updatedAt: new Date().toISOString(), deals: [] };
+  const fetchTravelFeed = await loadTravelFeed({ fetch: async url => {
+    urls.push(url);
+    if (url.startsWith('/api/')) return { ok: true, json: async () => ({ deals: null }) };
+    if (url === mirroredFeed) return { ok: true, json: async () => ({ ...input, updatedAt: '2020-01-01' }) };
+    await new Promise(resolve => setImmediate(resolve));
+    return { ok: true, json: async () => input };
+  } });
+  assert.equal((await fetchTravelFeed(new AbortController().signal)).updatedAt, input.updatedAt);
+  assert.deepEqual(urls, ['/api/travel/deals', '/hot-deals.json', mirroredFeed]);
+});
+
+test('a stalled origin recovers from the public mirror and releases the other requests', async () => {
+  const urls = [];
+  const aborted = [];
+  const timers = [];
+  const input = { updatedAt: new Date().toISOString(), deals: [] };
+  const fetchTravelFeed = await loadTravelFeed({
+    setTimeout: (callback, ms) => { timers.push({ callback, ms }); return timers.length; },
+    clearTimeout: id => { timers[id - 1].cleared = true; },
+    fetch: async (url, options) => {
       urls.push(url);
-      return { ok: true, json: async () => url.startsWith('/api/') ? { deals: null } : input };
-    } },
+      if (url === mirroredFeed) {
+        assert.equal(options.credentials, 'omit');
+        assert.equal(options.referrerPolicy, 'no-referrer');
+        return { ok: true, json: async () => input };
+      }
+      return new Promise((resolve, reject) => {
+        options.signal.addEventListener('abort', () => { aborted.push(url); reject(options.signal.reason); });
+      });
+    },
   });
+  const result = fetchTravelFeed(new AbortController().signal);
+  assert.deepEqual(urls, ['/api/travel/deals']);
+  timers[0].callback();
+  assert.equal((await result).updatedAt, input.updatedAt);
+  assert.deepEqual(urls, ['/api/travel/deals', '/hot-deals.json', mirroredFeed]);
+  assert.deepEqual(aborted, ['/api/travel/deals', '/hot-deals.json']);
+  assert.ok(timers.every(timer => timer.cleared));
+  assert.ok(timers.reduce((sum, timer) => sum + timer.ms, 0) < 10_000);
+});
+
+test('canceling an in-flight offer request stops before fallback', async () => {
+  const urls = [];
+  const fetchTravelFeed = await loadTravelFeed({ fetch: (url, { signal }) => {
+    urls.push(url);
+    return new Promise((resolve, reject) => signal.addEventListener('abort', () => reject(signal.reason)));
+  } });
   const controller = new AbortController();
-  assert.equal((await fetchTravelFeed(controller.signal)).updatedAt, input.updatedAt);
+  const result = fetchTravelFeed(controller.signal);
   controller.abort();
+  await assert.rejects(result, { name: 'AbortError' });
   await assert.rejects(fetchTravelFeed(controller.signal), { name: 'AbortError' });
-  assert.deepEqual(urls, ['/api/travel/deals', '/hot-deals.json']);
+  assert.deepEqual(urls, ['/api/travel/deals']);
 });
 
 test('the Telegram button only opens a scoped link for the configured bot', () => {

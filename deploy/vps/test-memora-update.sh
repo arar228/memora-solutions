@@ -93,7 +93,10 @@ case "$1" in
   stop) printf 'inactive\n' > "$root/service" ;;
   start) printf 'active\n' > "$root/service" ;;
   is-active) [[ "$(<"$root/service")" == active ]] ;;
-  reload) [[ ! -f "$root/reload-fails" ]] || ! grep -q new-config "$root/etc/caddy/Caddyfile" ;;
+  reload)
+    if [[ -f "$root/kill-on-reload" ]]; then kill -KILL "$PPID"; fi
+    if [[ -f "$root/rollback-reload-fails" ]] && grep -q old-config "$root/etc/caddy/Caddyfile"; then exit 1; fi
+    [[ ! -f "$root/reload-fails" ]] || ! grep -q new-config "$root/etc/caddy/Caddyfile" ;;
   *) exit 1 ;;
 esac
 MOCK
@@ -173,7 +176,38 @@ fixture
 touch "$root/reload-fails"
 expect_failure
 unchanged
-echo 'PASS: failed Caddy reload restores the previous application and configuration'
+[[ "$(<"$root/service")" == active && ! -f "$root/var/lib/memora-deploy/transaction-v1" ]]
+if grep -Eq '^(stop|start) ' "$root/service-calls"; then exit 1; fi
+echo 'PASS: rejected proxy configuration is restored without stopping the current application'
+
+fixture
+touch "$root/kill-on-reload"
+expect_failure
+[[ -f "$root/var/lib/memora-deploy/transaction-v1" && "$(<"$root/service")" == active ]]
+rm "$root/kill-on-reload"
+bash "$updater" --recover-only > "$root/recovery.log" 2>&1
+unchanged
+if grep -Eq '^(stop|start) ' "$root/service-calls"; then exit 1; fi
+echo 'PASS: interrupted proxy check is recovered without restarting the current application'
+
+fixture
+printf 'new-config\n' > "$root/etc/caddy/Caddyfile"
+touch "$root/reload-fails"
+bash "$updater" "$target" > "$root/release.log" 2>&1
+[[ "$(git -C "$app" rev-parse HEAD)" == "$target" && "$(<"$root/service")" == active ]]
+if grep -q '^reload ' "$root/service-calls"; then exit 1; fi
+echo 'PASS: unchanged proxy configuration needs no reload'
+
+fixture
+touch "$root/health-fails" "$root/rollback-reload-fails"
+expect_failure
+unchanged
+[[ "$(<"$root/service")" == active && -f "$root/var/lib/memora-deploy/transaction-v1" ]]
+rm "$root/rollback-reload-fails"
+bash "$updater" --recover-only > "$root/recovery.log" 2>&1
+unchanged
+[[ ! -f "$root/var/lib/memora-deploy/transaction-v1" ]]
+echo 'PASS: runtime restarts even if proxy recovery requires a retry'
 
 fixture
 touch "$root/kill-after-move"

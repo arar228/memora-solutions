@@ -67,7 +67,14 @@ recover() {
     && "$recovery_stage" == "$prefix/opt/memora-release-staging."* \
     && "$recovery_target" =~ ^[a-f0-9]{40}$ ]] || return 1
   [[ -s "$recovery_backup/environment" && -s "$recovery_backup/Caddyfile" ]] || return 1
-  systemctl stop memora-solutions.service || return 1
+  # With a pending proxy check neither code nor the environment has moved.
+  # Older transactions (no marker) still require the full recovery path.
+  local before_stop=0 proxy_ok=1
+  if [[ -f "$recovery_backup/pending-proxy" && ! -d "$recovery_backup/app" ]]; then
+    before_stop=1
+  else
+    systemctl stop memora-solutions.service || return 1
+  fi
   if [[ -d "$recovery_backup/app" ]]; then
     if [[ -e "$app_dir" ]]; then
       local failed
@@ -77,10 +84,13 @@ recover() {
     mv -- "$recovery_backup/app" "$app_dir" || return 1
   fi
   [[ -d "$app_dir" && ! -L "$app_dir" ]] || return 1
-  install_env "$recovery_backup/environment" || return 1
-  install -m 0644 "$recovery_backup/Caddyfile" "$caddy_file" || return 1
-  systemctl reload caddy || return 1
-  systemctl start memora-solutions.service || return 1
+  if (( ! before_stop )); then install_env "$recovery_backup/environment" || return 1; fi
+  if [[ ! -f "$recovery_backup/proxy-unchanged" ]]; then
+    install -m 0644 "$recovery_backup/Caddyfile" "$caddy_file" || return 1
+    systemctl reload caddy || proxy_ok=0
+  fi
+  if (( ! before_stop )); then systemctl start memora-solutions.service || return 1; fi
+  (( proxy_ok )) || { echo 'Proxy recovery failed; transaction retained' >&2; return 1; }
   healthy || { echo 'Rollback health check failed; transaction retained for recovery' >&2; return 1; }
   printf '%s\n' "$recovery_target" > "$state_dir/failed-commit" || return 1
   rm -- "$transaction" || return 1
@@ -236,6 +246,12 @@ if [[ -n "$environment_patch" ]]; then
 fi
 printf '%s\n' "$deployed" > "$backup/previous-commit"
 printf '%s\n' "$target" > "$stage/app/.deployed-commit"
+if cmp -s "$backup/Caddyfile" "$stage/app/deploy/vps/memora-solutions.caddy"; then
+  touch "$backup/proxy-unchanged"
+else
+  touch "$backup/pending-proxy"
+fi
+sync -f "$backup"
 sync -f "$stage"
 printf '%s\n%s\n%s\n' "$backup" "$stage" "$target" > "$transaction.next"
 chmod 0600 "$transaction.next"
@@ -243,13 +259,19 @@ sync -f "$transaction.next"
 mv -- "$transaction.next" "$transaction"
 sync -f "$state_dir"
 
+# A syntactically valid Caddyfile can still fail to reload under systemd.
+# Keep serving the current app until the live proxy accepts the change.
+if [[ -f "$backup/pending-proxy" ]]; then
+  install -m 0644 "$stage/app/deploy/vps/memora-solutions.caddy" "$caddy_file"
+  systemctl reload caddy
+  rm -- "$backup/pending-proxy"
+  sync -f "$backup"
+fi
 # No database restore: live financial records must survive either app version.
 systemctl stop memora-solutions.service
 mv -- "$app_dir" "$backup/app"
 mv -- "$stage/app" "$app_dir"
 install_env "$backup/next-environment"
-install -m 0644 "$app_dir/deploy/vps/memora-solutions.caddy" "$caddy_file"
-systemctl reload caddy
 systemctl start memora-solutions.service
 healthy
 rm -- "$transaction"

@@ -21,24 +21,40 @@ export function filterPlaceOptions(options, query) {
     return [...exact, ...prefixes, ...related].slice(0, 18);
 }
 
+// Only public offers can use this mirror. It stays reachable when requests
+// on the site's existing connection time out, and carries no visitor data.
+const publicMirror = 'https://cdn.jsdelivr.net/gh/arar228/memora-solutions@travel-data/public/hot-deals.json';
+
+async function readOffers(endpoint, signal) {
+    const response = await fetch(endpoint, {
+        cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer',
+        headers: { Accept: 'application/json' }, signal,
+    });
+    if (!response.ok) throw new Error('FEED_UNAVAILABLE');
+    return normalizeFeed(await response.json());
+}
+
+async function firstAvailable(endpoints, signal, timeout) {
+    if (signal.aborted) throw signal.reason;
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    signal.addEventListener('abort', abort);
+    const timer = setTimeout(abort, timeout);
+    try {
+        const requests = endpoints.map(endpoint => readOffers(endpoint, controller.signal));
+        return await Promise.any(requests);
+    } finally {
+        clearTimeout(timer);
+        signal.removeEventListener('abort', abort);
+        abort(); // Cancel an outstanding mirror request after the first valid result.
+    }
+}
+
 export async function fetchTravelFeed(signal) {
-    for (const endpoint of ['/api/travel/deals', '/hot-deals.json']) {
-        if (signal.aborted) throw signal.reason;
-        const controller = new AbortController();
-        const abort = () => controller.abort();
-        signal.addEventListener('abort', abort);
-        const timer = setTimeout(abort, 5000);
-        try {
-            const response = await fetch(endpoint, {
-                cache: 'no-cache', headers: { Accept: 'application/json' }, signal: controller.signal,
-            });
-            if (!response.ok) throw new Error('FEED_UNAVAILABLE');
-            return normalizeFeed(await response.json());
-        } catch (error) {
-            if (signal.aborted || endpoint === '/hot-deals.json') throw error;
-        } finally {
-            clearTimeout(timer);
-            signal.removeEventListener('abort', abort);
-        }
+    try {
+        return await firstAvailable(['/api/travel/deals'], signal, 3000);
+    } catch (error) {
+        if (signal.aborted) throw signal.reason ?? error;
+        return firstAvailable(['/hot-deals.json', publicMirror], signal, 4500);
     }
 }

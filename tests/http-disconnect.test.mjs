@@ -44,7 +44,7 @@ async function fixture(t) {
   return { base, errors, setMode(value) { mode = value; } };
 }
 
-test('only public deals use Brotli, the encoding varies and expired rows leave the cached result', async t => {
+test('only public travel deals use Brotli in the API, and expired rows leave the cached result', async t => {
   const updatedAt = new Date().toISOString();
   const deals = [{ price: 600, text: 'Тур '.repeat(400) }, { price: 3200 }];
   const { base } = await startTestServer(t, { mocks: {
@@ -162,6 +162,49 @@ test('missing assets keep their 404 and HEAD returns no body', async t => {
   const head = await fetch(`${base}/index.html`, { method: 'HEAD' });
   assert.equal(head.status, 200);
   assert.equal(await head.text(), '');
+});
+
+test('Brotli documents share one read, support HEAD, revalidation, byte ranges and changed files', async t => {
+  let html = Buffer.from('<title>Радар</title>'.repeat(220));
+  let reads = 0;
+  const { base } = await startTestServer(t, { mocks: {
+    'node:fs/promises': {
+      stat: async () => ({ size: html.length, mtimeMs: 1000, mtime: new Date(1000), isDirectory: () => false }),
+      readFile: async () => { reads++; return html; },
+    },
+  } });
+  const read = (suffix = '', headers = {}, method = 'GET') => fetch(base + '/travel-radar/index-demo.html' + suffix, {
+    headers: { 'Accept-Encoding': 'gzip, br, zstd', ...headers }, method,
+  });
+  const [first, second] = await Promise.all([read(), read('?query=one')]);
+  assert.equal(first.headers.get('content-encoding'), 'br');
+  assert.equal(first.headers.get('vary'), 'Accept-Encoding');
+  assert.ok(Number(first.headers.get('content-length')) < html.length);
+  assert.equal(first.headers.get('accept-ranges'), null);
+  assert.equal(await first.text(), html.toString());
+  assert.equal(await second.text(), html.toString());
+  const head = await read('', {}, 'HEAD');
+  assert.equal(head.headers.get('content-length'), first.headers.get('content-length'));
+  assert.equal(head.headers.get('content-encoding'), 'br');
+  assert.equal(await head.text(), '');
+  const tag = first.headers.get('etag');
+  const cached = await read('', { 'If-None-Match': tag });
+  assert.equal(cached.status, 304);
+  assert.equal(cached.headers.get('vary'), 'Accept-Encoding');
+  assert.equal(reads, 1);
+  const raw = await read('', { 'Accept-Encoding': 'br;q=0, identity' });
+  assert.equal(raw.headers.get('content-encoding'), null);
+  assert.equal(raw.headers.get('vary'), 'Accept-Encoding');
+  assert.equal(await raw.text(), html.toString());
+  const part = await read('', { Range: 'bytes=0-6' });
+  assert.equal(part.status, 206);
+  assert.equal(part.headers.get('content-encoding'), null);
+  assert.equal(await part.text(), '<title>');
+  html = Buffer.concat([html, Buffer.from('new release')]);
+  const updated = await read('', { 'If-None-Match': tag });
+  assert.equal(updated.status, 200);
+  assert.notEqual(updated.headers.get('etag'), tag);
+  assert.equal(await updated.text(), html.toString());
 });
 
 test('cached assets skip disk reads, range requests return precise partial contents', async t => {

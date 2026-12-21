@@ -12,10 +12,14 @@ import { startTestServer } from './helpers/site-server.mjs';
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 
 async function checkPage(base, route, embedded = false) {
-  const res = await fetch(base + route, { redirect: 'error', signal: AbortSignal.timeout(6000) });
+  const res = await fetch(base + route, {
+    redirect: 'error', signal: AbortSignal.timeout(6000), headers: { 'Accept-Encoding': 'br, gzip' },
+  });
   assert.equal(res.status, 200, route);
   assert.match(res.headers.get('content-type'), /text\/html/);
   const html = await res.text();
+  assert.equal(res.headers.get('content-encoding'), 'br', route);
+  assert.ok(Number(res.headers.get('content-length')) < Buffer.byteLength(html), route);
   const policy = res.headers.get('content-security-policy').split(';')
     .find(rule => rule.trim().startsWith('script-src '));
   const scripts = documentScripts(html);

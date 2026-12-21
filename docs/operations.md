@@ -192,6 +192,14 @@ checkout must have no tracked modifications and its HEAD must match its deployed
 marker. Keep runtime data outside the application directory; the current server
 stores shared user/financial data in PostgreSQL and runtime configuration in `/etc`.
 
+The updater compares the validated Caddyfile with the live copy. An unchanged
+file skips the reload. For a changed file, the `pending-proxy` marker keeps
+recovery in the proxy-only phase while systemd reloads Caddy with the old app
+still running. A rejected or interrupted reload restores the saved configuration
+before the application switch. Proxy changes must work with both app versions.
+Keep the trusted proxy lists in sync on 443 and 8443. The 3-second idle timeout
+on 443 applies between requests. Active responses keep their own deadlines.
+
 Switching briefly stops the service and moves the **whole** old application into
 a root-private `release-*` directory under `/opt/memora-release-backups`. The new
 code, dependencies, assets and marker move together. The environment patch has a
@@ -222,7 +230,8 @@ API and Telegram filter expired offers and snapshots older than 24 hours.
 Run `bash deploy/vps/test-memora-update.sh` as a regular Linux user. The fixture uses
 real Git/directory moves and fake npm/network/systemd/Caddy commands. It covers
 failed CI, failed dependencies, missing bundles, health/config rollback, failed
-recovery, SIGKILL between renames, successful release and rejected environment
+recovery, rejected and interrupted proxy reloads, unchanged proxy configuration,
+SIGKILL between renames, successful release and rejected environment
 keys. It creates disposable synthetic fixtures under `/tmp/memora-release-test.*`;
 it never stops a production service. A real power-loss/host restore drill remains
 separate. Backups and failed staging directories are retained for review: monitor

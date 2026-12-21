@@ -92,25 +92,29 @@
       font: 700 18px/1 Arial, sans-serif;
       cursor: pointer;
     }
-  </style>
-  <script src="./boot.js"></script>
 
-  <link rel="icon" type="image/webp" href="./logo-loader.webp?v=2" />
+    @media (prefers-reduced-motion: reduce) {
+      .loader-logo, .loader-circle { animation: none; }
+    }
+  </style>
+  <script data-memora-boot-guard>(function(){var d=!1,u="",s={};function a(t,e){return String(t==null?"":t).slice(0,e||1e3)}function m(t){if(!t||/^(github|jsdelivr|origin|none)$/.test(t))return t||"";try{var e=new URL(t,location.href);if(e.protocol==="https:"||e.protocol==="http:")return a(e.origin+e.pathname,500)}catch(r){}return""}function h(t){var e=a(t,500);return/stylesheet/i.test(e)?"stylesheet":/timeout|deadline|not_started/i.test(e)?"timeout":/module|chunk|import/i.test(e)?"module":/network|fetch|offline/i.test(e)?"network":/resource_load_failed|sources exhausted|недоступны/i.test(e)?"resource":/syntaxerror/i.test(e)?"syntax":/typeerror/i.test(e)?"type":"unknown"}function c(t,e,r){var o=m(r),i=h(e),n=a(t,40)+":"+i+":"+o;if(!s[n]){s[n]=!0,u=a(e,1e3)||u;try{fetch("/api/client-boot",{method:"POST",referrerPolicy:"no-referrer",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:a(t,40),detail:i,source:o,href:m(location.href),online:navigator.onLine}),keepalive:!0}).catch(function(){})}catch(l){}}}window.__memoraReportBoot=c,window.addEventListener("error",function(t){var e=t.target,r=t.filename||e&&(e.src||e.href)||"",o=t.message||(r?"resource_load_failed":"unknown_error");c("error",o,r)},!0),window.addEventListener("unhandledrejection",function(t){var e=t.reason;c("unhandledrejection",e&&(e.message||e.name)||e||"unknown_rejection","")}),window.__memoraBootDone=function(){d=!0,clearTimeout(window.__memoraBootTimer)};function f(t){if(!d){clearTimeout(window.__memoraBootTimer),c("timeout",t||u||"application_module_not_started","");var e=document.getElementById("global-loader");if(e){e.innerHTML="";var r=document.createElement("div");r.className="global-loader__failure";var o=document.createElement("strong");o.textContent="Загрузка приложения остановилась";var i=document.createElement("div");i.textContent="Повторите загрузку страницы, чтобы проверить соединение заново.";var n=document.createElement("button");n.className="global-loader__retry",n.type="button",n.textContent="Повторить загрузку",n.onclick=function(){var l=new URL(location.href);l.searchParams.delete("__memora_boot"),l.searchParams.set("recovery",Date.now()),location.replace(l.href)},r.appendChild(o),r.appendChild(i),r.appendChild(n),e.appendChild(r)}}}window.__memoraBootFailed=f,window.__memoraBootTimer=setTimeout(f,12e3)})();</script>
+
+  <link rel="icon" type="image/webp" href="/logo-loader.webp?v=2" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="preconnect" href="https://arar228.github.io" crossorigin />
   <link rel="dns-prefetch" href="https://arar228.github.io" />
   <meta name="description"
-    content="Мемора Солюшнс — цифровые инструменты для улучшения качества жизни. Радар путешествий, планирование, помощь в отношениях." />
+    content="Проектируем интерфейсы, разрабатываем сервисы и доводим цифровые продукты до стабильного релиза." />
   <meta name="theme-color" content="#1A1A1E" />
-  <title>Мемора Солюшнс | Memora Solutions</title>
+  <title>Разработка цифровых продуктов | Memora Solutions</title>
   <link rel="canonical" href="https://memorasolutions.ru/" />
 
   <!-- Open Graph (link previews in Telegram, WhatsApp, Slack, etc.) -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Memora Solutions" />
-  <meta property="og:title" content="Мемора Солюшнс | Memora Solutions" />
+  <meta property="og:title" content="Разработка цифровых продуктов | Memora Solutions" />
   <meta property="og:description"
-    content="Цифровые инструменты для улучшения качества жизни. Радар путешествий, планирование, помощь в отношениях." />
+    content="Проектируем интерфейсы, разрабатываем сервисы и доводим цифровые продукты до стабильного релиза." />
   <meta property="og:url" content="https://memorasolutions.ru/" />
   <meta property="og:image" content="https://memorasolutions.ru/logo.png" />
   <meta property="og:image:width" content="512" />
@@ -120,135 +124,31 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Мемора Солюшнс | Memora Solutions" />
+  <meta name="twitter:title" content="Разработка цифровых продуктов | Memora Solutions" />
   <meta name="twitter:description"
-    content="Цифровые инструменты для улучшения качества жизни." />
+    content="Проектируем интерфейсы, разрабатываем сервисы и доводим цифровые продукты до стабильного релиза." />
   <meta name="twitter:image" content="https://memorasolutions.ru/logo.png" />
   
-<meta name="memora-entry" content="static/index-GoU0_-4d.js">
+<meta name="memora-entry" content="static/index-_vtrWfSP.js">
 <script type="module" data-memora-resilient-boot>
-(// Embedded in both HTML documents. A timed-out import cannot be cancelled
-// reliably, so every recovery attempt starts in a new document.
-async function browserBoot({ entry, styles, modules = [entry], landing, subdirectory = '', timeoutMs = 8000 }) {
-  const page = new URL(location.href);
-  const isLanding = !subdirectory && page.pathname === '/'
-    && !page.hostname.startsWith('admin.') && !page.searchParams.has('admin');
-  const routeAssets = isLanding ? landing : undefined;
-  const parameter = '__memora_boot';
-  const sources = [
-    { name: 'github', base: `https://arar228.github.io/memora-solutions/${subdirectory}` },
-    { name: 'jsdelivr', base: `https://cdn.jsdelivr.net/gh/arar228/memora-solutions@cdn/${subdirectory}` },
-    { name: 'origin', base: new URL(subdirectory ? './' : '/', page).href },
-  ];
-  const preferred = subdirectory && page.searchParams.get('assetSource');
-  if (sources.some(source => source.name === preferred)) {
-    sources.sort((a, b) => Number(b.name === preferred) - Number(a.name === preferred));
-  }
-  let failed = [];
-  try {
-    const recovery = JSON.parse(page.searchParams.get(parameter));
-    if (recovery?.entry === entry && Array.isArray(recovery.failed)) {
-      failed = sources.map(source => source.name).filter(name => recovery.failed.includes(name));
-    }
-  } catch { /* Malformed or obsolete markers start a fresh attempt. */ }
-  const remaining = sources.filter(source => !failed.includes(source.name));
-  const source = remaining[0];
-  const links = [];
-  let settled = false;
-  let deadline;
-
-  function clearRecovery() {
-    const clean = new URL(location.href);
-    clean.searchParams.delete(parameter);
-    history.replaceState(history.state, '', clean.href);
-  }
-
-  function showFailure() {
-    if (window.__memoraBootFailed) return window.__memoraBootFailed('Источники файлов приложения недоступны.');
-    const root = document.getElementById('root');
-    if (!root) return;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.textContent = 'Повторить загрузку таймера';
-    button.style.cssText = 'margin:24px;padding:12px 18px;border:0;border-radius:10px;background:#31c7d9;color:#101115;font:700 16px Arial;cursor:pointer';
-    button.onclick = () => { clearRecovery(); location.reload(); };
-    root.replaceChildren(button);
-  }
-
-  function fail(error) {
-    if (settled) return;
-    settled = true;
-    clearTimeout(deadline);
-    links.forEach(link => link.remove());
-    window.__memoraReportBoot?.('asset_source_failed', error?.message || String(error), source?.name || 'none');
-    if (source && remaining.length > 1) {
-      page.searchParams.set(parameter, JSON.stringify({ entry, failed: [...failed, source.name] }));
-      location.replace(page.href);
-    } else {
-      showFailure();
-    }
-  }
-
-  if (!source) { fail(new Error('Asset sources exhausted')); return; }
-  window.__memoraAssetBase = source.base;
-  window.__memoraAssetSource = source.name;
-  const orderedSources = [source, ...sources.filter(item => item !== source)];
-  window.__memoraAssetSources = orderedSources;
-  document.documentElement.dataset.memoraAssetSource = source.name;
-  window.addEventListener('error', event => {
-    const image = event.target;
-    if (!(image instanceof HTMLImageElement)) return;
-    const current = image.currentSrc || image.src;
-    const index = orderedSources.findIndex(item => current.startsWith(item.base));
-    if (index < 0 || index >= orderedSources.length - 1) return;
-    const path = current.slice(orderedSources[index].base.length);
-    if (/\.(?:avif|gif|jpe?g|png|svg|webp)(?:[?#]|$)/i.test(path)) {
-      image.src = new URL(path, orderedSources[index + 1].base).href;
-    }
-  }, true);
-
-  deadline = setTimeout(() => fail(new Error('Application transfer deadline exceeded')), timeoutMs);
-  try {
-    // Fetch/compile alongside CSS; execution still waits for all styles. Every
-    // hint uses this attempt's source, and recovery always gets a new document.
-    for (const path of new Set([entry, ...modules, ...(routeAssets?.modules || [])])) {
-      const link = document.createElement('link');
-      links.push(link);
-      link.rel = 'modulepreload';
-      link.crossOrigin = 'anonymous';
-      link.href = new URL(path, source.base).href;
-      document.head.appendChild(link);
-    }
-    await Promise.all([...new Set([...styles, ...(routeAssets?.styles || [])])].map(path => new Promise((resolve, reject) => {
-      const link = document.createElement('link');
-      links.push(link);
-      link.rel = 'stylesheet';
-      link.crossOrigin = 'anonymous';
-      link.href = new URL(path, source.base).href;
-      link.onload = resolve;
-      link.onerror = () => reject(new Error('Stylesheet transfer failed'));
-      document.head.appendChild(link);
-    })));
-    if (settled) return;
-    await import(new URL(entry, source.base).href);
-    if (settled) return;
-    settled = true;
-    clearTimeout(deadline);
-    clearRecovery();
-  } catch (error) {
-    fail(error);
-  }
-}
-)({"entry":"static/index-GoU0_-4d.js","styles":["static/index-DAJtXD1m.css"],"modules":["static/index-GoU0_-4d.js","static/motion-ZqmIJQuh.js","static/react-C76V8J6Q.js","static/i18n-TLureWx2.js","static/ui-DmZLCxQ9.js"],"landing":{"modules":["static/index-C40-LaU_.js","static/motion-ZqmIJQuh.js","static/react-C76V8J6Q.js","static/AnimatedSection-o8sBytsc.js","static/ui-DmZLCxQ9.js","static/index-GoU0_-4d.js","static/i18n-TLureWx2.js"],"styles":["static/index-C8YX1OSf.css","static/index-DAJtXD1m.css"]}});
+(async function({entry:o,styles:y,modules:P=[o],landing:v,subdirectory:r="",timeoutMs:g=8e3}){const a=new URL(location.href),_=!r&&a.pathname==="/"&&!a.hostname.startsWith("admin.")&&!a.searchParams.has("admin")?v:void 0,m="__memora_boot",i=[{name:"github",base:`https://arar228.github.io/memora-solutions/${r}`},{name:"jsdelivr",base:`https://cdn.jsdelivr.net/gh/arar228/memora-solutions@cdn/${r}`},{name:"origin",base:new URL(r?"./":"/",a).href}],u=["127.0.0.1","localhost","[::1]"].includes(a.hostname)?"origin":r&&a.searchParams.get("assetSource");i.some(e=>e.name===u)&&i.sort((e,t)=>+(t.name===u)-+(e.name===u));let f=[];try{const e=JSON.parse(a.searchParams.get(m));e?.entry===o&&Array.isArray(e.failed)&&(f=i.map(t=>t.name).filter(t=>e.failed.includes(t)))}catch{}const x=i.filter(e=>!f.includes(e.name)),n=x[0],h=[];let c=!1,p;const A=typeof navigator<"u"&&(/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent||"")||navigator.connection?.saveData)?Math.max(g,18e3):g;clearTimeout(window.__memoraBootTimer);function S(){const e=new URL(location.href);e.searchParams.delete(m),history.replaceState(history.state,"",e.href)}function E(){if(window.__memoraBootFailed)return window.__memoraBootFailed("Источники файлов приложения недоступны.");const e=document.getElementById("root");if(!e)return;const t=document.createElement("button");t.type="button",t.textContent="Повторить загрузку таймера",t.style.cssText="margin:24px;padding:12px 18px;border:0;border-radius:10px;background:#31c7d9;color:#101115;font:700 18px Arial;cursor:pointer",t.onclick=()=>{S(),location.reload()},e.replaceChildren(t)}function b(){if(!n||x.length<=1)return!1;const e=new URL(location.href);return e.searchParams.set(m,JSON.stringify({entry:o,failed:[...f,n.name]})),location.replace(e.href),!0}function w(e){c||(c=!0,clearTimeout(p),h.forEach(t=>t.remove()),window.__memoraReportBoot?.("asset_source_failed",e?.message||String(e),n?.name||"none"),b()||E())}if(!n){w(new Error("Asset sources exhausted"));return}window.__memoraAssetBase=n.base,window.__memoraAssetSource=n.name,window.__memoraRetryRoute=b;const d=[n,...i.filter(e=>e!==n)];window.__memoraAssetSources=d,document.documentElement.dataset.memoraAssetSource=n.name,window.addEventListener("error",e=>{const t=e.target;if(!(t instanceof HTMLImageElement))return;const l=t.currentSrc||t.src,s=d.findIndex(L=>l.startsWith(L.base));if(s<0||s>=d.length-1)return;const j=l.slice(d[s].base.length);/\.(?:avif|gif|jpe?g|png|svg|webp)(?:[?#]|$)/i.test(j)&&(t.src=new URL(j,d[s+1].base).href)},!0),p=setTimeout(()=>w(new Error("Application transfer deadline exceeded")),A);try{for(const e of new Set([o,...P,..._?.modules||[]])){const t=document.createElement("link");h.push(t),t.rel="modulepreload",t.crossOrigin="anonymous",t.href=new URL(e,n.base).href,document.head.appendChild(t)}if(await Promise.all([...new Set([...y,..._?.styles||[]])].map(e=>new Promise((t,l)=>{const s=document.createElement("link");h.push(s),s.rel="stylesheet",s.crossOrigin="anonymous",s.href=new URL(e,n.base).href,s.onload=t,s.onerror=()=>l(new Error("Stylesheet transfer failed")),document.head.appendChild(s)}))),c||(await import(new URL(o,n.base).href),c))return;c=!0,clearTimeout(p),S()}catch(e){w(e)}})({entry:"static/index-_vtrWfSP.js",styles:["static/index-Co0CPWsn.css"],modules:["static/index-_vtrWfSP.js","static/motion-CZS48xVK.js","static/react-Sph-owU7.js","static/i18n-DcX4EoBs.js","static/ui-DOhU84LZ.js"],landing:{modules:["static/index-_Ean_NYb.js","static/motion-CZS48xVK.js","static/react-Sph-owU7.js","static/contactApi-Bf2CqKAj.js","static/browserStorage-85kJgpPa.js","static/ui-DOhU84LZ.js","static/AnimatedSection-C5iCFEjT.js","static/index-_vtrWfSP.js","static/i18n-DcX4EoBs.js"],styles:["static/index-BQ4QODxJ.css","static/index-Co0CPWsn.css"]}});
 </script>
   
 </head>
 
 <body>
+  <noscript>
+    <style>#global-loader { display: none; }</style>
+    <section class="global-loader__failure">
+      <strong>Мемора Солюшнс</strong>
+      <p>Включите JavaScript для просмотра сайта или напишите команде в Telegram.</p>
+      <a class="global-loader__retry" href="https://t.me/MemoraSolutions" rel="noreferrer">Обсудить проект</a>
+    </section>
+  </noscript>
   <!-- Site Loading Animation -->
-  <div id="global-loader" class="global-loader">
+  <div id="global-loader" class="global-loader" role="status" aria-label="Загрузка сайта">
     <div class="loader-circle"></div>
-    <img src="./logo-loader.webp?v=2" alt="" class="loader-logo" width="64" height="64" />
+    <img src="/logo-loader.webp?v=2" alt="" class="loader-logo" width="64" height="64" />
   </div>
   <div id="root"></div>
 </body>

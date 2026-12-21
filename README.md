@@ -40,7 +40,7 @@
 
 ## Локальный запуск сайта
 
-Для локальной проверки используйте Node.js 24 LTS и npm. Минимальное ограничение зависимостей — Node.js 20.19+; production и CI пока используют Node.js 20, переход на поддерживаемый LTS остаётся открытой задачей.
+Для локальной проверки сайта и Pomodoro используйте Node.js 22.12+ и npm. Минимальная версия Node.js для самого сайта — 20.19. Сборка Pomodoro и публикация статических файлов выполняются на Node.js 22.
 
 ```bash
 git clone https://github.com/arar228/memora-solutions.git
@@ -77,10 +77,13 @@ npm run test:payments
 npm run test:reliability
 npm run lint
 npm run build
+npm run test:build
 python3 -m unittest discover -s services/memora-wallet-manager/tests -v
 ```
 
 [CI](.github/workflows/ci.yml) также проверяет зависимости, синтаксис серверных модулей, типы и сборки Pomodoro. Тесты надёжности воспроизводят сбои загрузки, хранилища и платёжных уведомлений с подменёнными внешними сервисами.
+
+После сборки `npm run test:build` запускает локальный HTTP-сервер с готовой папкой `dist`. Проверка охватывает маршруты, заголовки страниц, разрешения на запуск встроенных скриптов, целостность отдаваемых файлов и повторные запросы из кеша. Подключения к базе, ЮKassa и Telegram отключены.
 
 Для работы с проектом: [CONTRIBUTING](CONTRIBUTING.md). Для приватного сообщения об уязвимости: [SECURITY](SECURITY.md).
 
@@ -90,7 +93,7 @@ python3 -m unittest discover -s services/memora-wallet-manager/tests -v
 
 ```bash
 cd memora-pomodoro
-npm ci
+npm ci --omit=peer
 npm run build:public
 npm run build:web:public
 cd ..

@@ -68,7 +68,8 @@ async function fetchLatest() {
     currency: CURRENCY, period_type: 'year', sorting: 'price',
     limit: LIMIT, show_to_affiliates: true, market: MARKET, one_way: false,
   });
-  return Array.isArray(json.data) ? json.data : [];
+  if (!Array.isArray(json.data) || !json.data.length) throw new Error('Empty or invalid latest tickets response');
+  return json.data;
 }
 
 // ---- 2. route "normal" price via month-matrix median (memoised per route) ----
@@ -81,7 +82,8 @@ async function routeMedian(origin, destination) {
     const json = await apiGet('/v2/prices/month-matrix', {
       currency: CURRENCY, origin, destination, show_to_affiliates: true, market: MARKET,
     });
-    const values = (json.data || []).map((d) => Number(d.value)).filter((v) => v > 0);
+    if (!Array.isArray(json.data)) throw new Error('Invalid price matrix response');
+    const values = json.data.map((d) => Number(d.value)).filter((v) => Number.isFinite(v) && v > 0);
     result = { median: median(values), samples: values.length };
   } catch (e) {
     console.warn(`[skip matrix] ${key}: ${e.message}`);
@@ -166,12 +168,14 @@ async function main() {
   const latest = DRY_RUN ? SAMPLE.latest : await fetchLatest();
   console.log(`latest: ${latest.length} tickets`);
 
+  let checked = 0;
   const scored = [];
   for (const t of latest) {
     if (!t.origin || !t.destination || !(t.value > 0)) continue;
     const { median: med, samples } = DRY_RUN ? SAMPLE.matrix(t) : await routeMedian(t.origin, t.destination);
     if (!DRY_RUN) await sleep(REQUEST_DELAY_MS);
     if (!med || samples < MIN_SAMPLES) continue;
+    checked++;
     const discount = (med - t.value) / med;
     if (discount < MIN_DISCOUNT) continue; // filter noise / non-deals
     const deal = {
@@ -186,6 +190,8 @@ async function main() {
     scored.push(deal);
   }
 
+  if (!checked) throw new Error('No tickets with a usable price matrix');
+  const coverage = { requested: LIMIT, candidates: latest.length, checked };
   scored.sort((a, b) => b.discount - a.discount);
   const items = scored.slice(0, TOP_N);
   console.log(`hot deals (≥${Math.round(MIN_DISCOUNT * 100)}% off): ${items.length}`);
@@ -205,7 +211,7 @@ async function main() {
     for (const d of fresh.slice(0, 3)) console.log('\n' + plainTextPreview(tgMessage(d)));
   }
 
-  const payload = { updatedAt: new Date().toISOString(), source: 'travelpayouts', market: MARKET, currency: CURRENCY, items };
+  const payload = { updatedAt: new Date().toISOString(), source: 'travelpayouts', market: MARKET, currency: CURRENCY, coverage, items };
   await mkdir(dirname(OUT_PATH), { recursive: true });
   await writeFile(OUT_PATH, JSON.stringify(payload, null, 2) + '\n', 'utf8');
   console.log(`\nWrote ${items.length} hot flights to public/flights.json`);

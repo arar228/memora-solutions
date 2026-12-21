@@ -1,11 +1,14 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
     Check, CheckCircle2, PencilLine, Plus, RefreshCw, Send, Trash2,
 } from 'lucide-react';
 import {
     Badge, Button, Input, Label,
 } from '../../ui';
-import { KANBAN_LIMITS, cloneDefaultKanbanBoard } from '../../data/kanbanConfig';
+import { KANBAN_LIMITS } from '../../data/kanbanConfig';
+import { MAX_MESSAGE_LENGTH } from '../../data/projectInquiry';
+import useMessageFeed from '../../shared/useMessageFeed';
+import { newId } from '../../shared/contactApi';
 import { closeKanbanTask, moveKanbanTask } from '../../data/kanbanBoard';
 import KanbanBoard from '../../shared/KanbanBoard';
 import KanbanChat from '../../shared/KanbanChat';
@@ -38,87 +41,133 @@ const BOARD_LABELS = {
 const CHAT_LABELS = {
     title: 'Разговор с командой',
     general: 'Общий',
-        personal: 'Личный',
-        personalHelp: 'Сохраните историю браузера, чтобы видеть ответ здесь. Также можно оставить контакт в сообщении — команда ответит по нему.',
+    personal: 'Личный',
     loading: 'Загружаем диалог…',
     empty: 'Первое сообщение появится здесь.',
     manager: 'Команда Memora',
     visitor: 'Посетитель',
 };
 
-export default function KanbanPanel() {
-    const [board, setBoard] = useState(cloneDefaultKanbanBoard());
-    const [messages, setMessages] = useState([]);
+export default function KanbanPanel({ onPendingChange }) {
+    const [board, setBoard] = useState(null);
     const [draft, setDraft] = useState(emptyDraft);
-    const [loaded, setLoaded] = useState(false);
     const [syncState, setSyncState] = useState('loading');
     const [error, setError] = useState('');
-    const [chatMode, setChatMode] = useState('general');
+    const [messageError, setMessageError] = useState('');
+    const [chatMode, setChatMode] = useState('personal');
     const [selectedConversation, setSelectedConversation] = useState('');
-    const [reply, setReply] = useState('');
+    const [replies, setReplies] = useState({});
     const [replying, setReplying] = useState(false);
     const [editingTask, setEditingTask] = useState('');
     const [completionDraft, setCompletionDraft] = useState(null);
     const [createColumn, setCreateColumn] = useState('');
 
-    const load = () => {
+    const [refresh, setRefresh] = useState(0);
+    const saved = useRef(null);
+    const writes = useRef(Promise.resolve());
+    const replyAttempt = useRef(new Map());
+    const feed = useMessageFeed('admin', '', replying);
+    const messages = feed.messages;
+    const pendingWork = replying || syncState === 'saving' || (syncState === 'error' && !!board)
+        || !!draft.title.trim() || Boolean(completionDraft?.description?.trim())
+        || Object.values(replies).some(value => value.trim());
+
+    useEffect(() => {
+        onPendingChange?.(pendingWork);
+        if (!pendingWork) return;
+        const warn = event => {
+            event.preventDefault();
+            event.returnValue = true;
+        };
+        window.addEventListener('beforeunload', warn);
+        return () => window.removeEventListener('beforeunload', warn);
+    }, [onPendingChange, pendingWork]);
+
+    useEffect(() => {
+        const controller = new AbortController();
+        const { signal } = controller;
         setSyncState('loading');
-        adminApi.getKanban()
+        adminApi.getKanbanBoard(signal)
             .then(payload => {
-                const { board: nextBoard, messages: nextMessages } = payload || {};
-                setBoard(nextBoard || cloneDefaultKanbanBoard());
-                setMessages(Array.isArray(nextMessages) ? nextMessages : []);
-                setLoaded(true);
+                if (signal.aborted) return;
+                if (!payload?.board || !payload.revision) throw new Error('Проверьте доступ к доске.');
+                saved.current = payload;
+                setBoard(payload.board);
                 setSyncState('saved');
                 setError('');
             })
             .catch(err => {
+                if (signal.aborted) return;
                 setError(err.message);
                 setSyncState('error');
             });
-    };
-
-    useEffect(load, []);
+        return () => controller.abort();
+    }, [refresh]);
 
     useEffect(() => {
-        if (!loaded) return undefined;
+        if (!board || saved.current?.board === board) return;
         setSyncState('saving');
+        let current = true;
         const timer = setTimeout(() => {
-            adminApi.saveKanbanBoard(board)
-                .then(() => {
-                    setSyncState('saved');
-                    setError('');
-                })
-                .catch(err => {
-                    setError(err.message);
-                    setSyncState('error');
-                });
+            writes.current = writes.current.then(async () => {
+                try {
+                    const result = await adminApi.saveKanbanBoard(board, saved.current.revision);
+                    if (!result?.revision) throw new Error('Сервер не подтвердил сохранение доски.');
+                    saved.current = { board, revision: result.revision };
+                    if (current) {
+                        setSyncState('saved');
+                        setError('');
+                    }
+                } catch (err) {
+                    if (current) {
+                        setError(err.message);
+                        setSyncState('error');
+                    }
+                }
+            });
         }, 450);
-        return () => clearTimeout(timer);
-    }, [board, loaded]);
+        return () => { current = false; clearTimeout(timer); };
+    }, [board]);
+
+    const load = () => {
+        if ((board && board !== saved.current?.board || completionDraft?.description?.trim())
+            && !window.confirm('Обновить доску и сбросить несохранённые изменения?')) return;
+        setEditingTask('');
+        setCompletionDraft(null);
+        setRefresh(n => n + 1);
+        feed.reload();
+    };
 
     const conversations = useMemo(() => {
         const grouped = new Map();
-        messages.filter(message => message.mode === 'personal').forEach(message => {
-            const list = grouped.get(message.conversationId) || [];
-            list.push(message);
-            grouped.set(message.conversationId, list);
-        });
-        return [...grouped.entries()]
-            .map(([id, list]) => ({ id, list, last: list.at(-1) }))
+        for (const message of messages) {
+            if (message.mode !== 'personal') continue;
+            const id = message.conversationId;
+            const group = grouped.get(id) || { id, list: [], name: 'Диалог' };
+            group.list.push(message);
+            if (message.author === 'visitor' && message.name) group.name = message.name;
+            grouped.set(id, group);
+        }
+        return [...grouped.values()]
+            .map(({ id, list, name }) => ({
+                id, list, last: list.at(-1),
+                label: name + ' · ' + list[0].id.slice(0, 5),
+            }))
             .sort((a, b) => new Date(b.last.createdAt) - new Date(a.last.createdAt));
     }, [messages]);
 
     useEffect(() => {
-        if (chatMode === 'personal' && !selectedConversation && conversations.length) {
+        if (chatMode === 'personal' && conversations.length
+            && !conversations.some(item => item.id === selectedConversation)) {
             setSelectedConversation(conversations[0].id);
         }
     }, [chatMode, conversations, selectedConversation]);
 
-    const visibleMessages = chatMode === 'general'
-        ? messages.filter(message => message.mode === 'general')
-        : messages.filter(message => message.mode === 'personal'
-            && message.conversationId === selectedConversation);
+    const selected = conversations.find(conversation => conversation.id === selectedConversation);
+    const visibleMessages = chatMode === 'general' ? messages.filter(message => message.mode === 'general') : selected?.list || [];
+    const recipient = chatMode === 'general' ? 'general' : selected?.id;
+    const reply = recipient ? replies[recipient] || '' : '';
+    const setReply = value => setReplies(current => ({ ...current, [recipient]: value }));
 
     const add = () => {
         const title = draft.title.trim();
@@ -129,7 +178,7 @@ export default function KanbanPanel() {
             return;
         }
         const task = {
-            id: crypto.randomUUID(),
+            id: newId(),
             title,
             dueDate: draft.dueDate,
             ...(draft.column === 'closed' && draft.description.trim()
@@ -155,10 +204,13 @@ export default function KanbanPanel() {
         [column]: current[column].map(task => (task.id === id ? { ...task, ...patch } : task)),
     }));
 
-    const removeTask = (column, id) => setBoard(current => ({
-        ...current,
-        [column]: current[column].filter(task => task.id !== id),
-    }));
+    const removeTask = (column, id) => {
+        if (!window.confirm('Удалить задачу с доски? Восстановить её будет нельзя.')) return;
+        setBoard(current => ({
+            ...current,
+            [column]: current[column].filter(task => task.id !== id),
+        }));
+    };
 
     const beginCompletion = (columnId, task) => {
         const key = `${columnId}:${task.id}`;
@@ -210,30 +262,51 @@ export default function KanbanPanel() {
     };
 
     const sendReply = async () => {
-        if (!reply.trim() || (chatMode === 'personal' && !selectedConversation)) return;
+        if (replying || !recipient || reply.trim().length < 2) return;
         setReplying(true);
+        setMessageError('');
         try {
+            const previous = replyAttempt.current.get(recipient);
+            const submissionId = previous?.text === reply ? previous.id : newId();
+            replyAttempt.current.set(recipient, { text: reply, id: submissionId });
             const { message } = await adminApi.replyKanban({
                 mode: chatMode,
                 conversationId: chatMode === 'personal' ? selectedConversation : '',
-                text: reply,
+                text: reply, submissionId,
             });
-            setMessages(current => [...current, message]);
+            if (!message?.id || message.mode !== chatMode || (chatMode === 'personal'
+                && (message.conversationId !== selectedConversation || message.submissionId !== submissionId))) {
+                throw new Error('Сервер не подтвердил отправку.');
+            }
+            replyAttempt.current.delete(recipient);
+            feed.append(message);
             setReply('');
-            setError('');
         } catch (err) {
-            setError(err.message);
+            setMessageError(err.message);
         } finally {
             setReplying(false);
         }
     };
 
     const removeMessage = async (id) => {
+        const last = chatMode === 'personal' && selected?.list.length === 1;
+        const warning = last && reply.trim()
+            ? 'Удалить последний текст диалога вместе с черновиком ответа? Восстановить их будет нельзя.'
+            : 'Удалить сообщение из диалога? Восстановить его будет нельзя.';
+        if (replying || !window.confirm(warning)) return;
+        setReplying(true);
         try {
             await adminApi.deleteKanbanMessage(id);
-            setMessages(current => current.filter(message => message.id !== id));
+            feed.remove(id);
+            if (last) {
+                replyAttempt.current.delete(recipient);
+                setReply('');
+            }
+            setMessageError('');
         } catch (err) {
-            setError(err.message);
+            setMessageError(err.message);
+        } finally {
+            setReplying(false);
         }
     };
 
@@ -361,11 +434,13 @@ export default function KanbanPanel() {
                     <Badge variant={syncState === 'error' ? 'warn' : syncState === 'saved' ? 'ok' : 'muted'}>
                         {syncState === 'loading' ? 'загрузка…' : syncState === 'saving' ? 'сохранение…' : syncState === 'error' ? 'ошибка' : 'сохранено'}
                     </Badge>
-                    <Button variant="ghost" size="sm" onClick={load}><RefreshCw size={14} /> Обновить</Button>
+                    <Button variant="ghost" size="sm" disabled={['loading', 'saving'].includes(syncState) || replying} onClick={load}><RefreshCw size={14} /> Обновить</Button>
                 </div>
             </header>
 
             {error && <div className="rounded-control border border-danger/40 bg-danger/10 px-4 py-3 text-ui-sm text-danger">{error}</div>}
+            {messageError && <p role="alert">{messageError}</p>}
+            {feed.failed && <p role="alert">Чат временно недоступен. Повторяем загрузку.</p>}
 
             <div className="memora-workspace kanban-admin__workspace">
                 <KanbanChat
@@ -373,16 +448,20 @@ export default function KanbanPanel() {
                     mode={chatMode}
                     onModeChange={setChatMode}
                     messages={visibleMessages}
-                    loading={!loaded}
+                    conversationId={selected?.id}
+                    loading={feed.loading}
+                    disabled={replying}
                     personalCount={conversations.length}
                     modeExtra={chatMode === 'personal' ? (
                         <div className="memora-chat__mode-extra">
                             {conversations.length === 0 && <span className="memora-chat__empty">Первый диалог появится здесь.</span>}
-                            {conversations.map((conversation, index) => (
+                            {conversations.map(conversation => (
                                 <button key={conversation.id} type="button"
+                                    disabled={replying}
+                                    aria-pressed={selectedConversation === conversation.id}
                                     className={`memora-board__action ${selectedConversation === conversation.id ? 'is-active' : ''}`}
                                     onClick={() => setSelectedConversation(conversation.id)}>
-                                    Диалог {conversations.length - index} · {conversation.list.length}
+                                    {conversation.label} · {conversation.list.length}
                                 </button>
                             ))}
                         </div>
@@ -394,22 +473,24 @@ export default function KanbanPanel() {
                     )}
                     composer={(
                         <>
-                            <textarea value={reply} placeholder="Ответить от имени команды…"
+                            <strong>{chatMode === 'general' ? 'Ответ увидят все посетители' : selected?.label || 'Выберите диалог'}</strong>
+                            <textarea value={reply} placeholder="Ответить от имени команды…" maxLength={MAX_MESSAGE_LENGTH}
+                                disabled={replying || !recipient} aria-label="Ответ команды"
                                 onChange={event => setReply(event.target.value)}
                                 onKeyDown={event => {
-                                    if (event.key === 'Enter' && !event.shiftKey) {
+                                    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
                                         event.preventDefault();
                                         sendReply();
                                     }
                                 }} />
                             <button type="button" onClick={sendReply}
-                                disabled={replying || !reply.trim() || (chatMode === 'personal' && !selectedConversation)}>
+                                disabled={replying || reply.trim().length < 2 || !recipient}>
                                 <Send size={14} /> {replying ? 'Отправка…' : 'Ответить'}
                             </button>
                         </>
                     )}
                 />
-                <KanbanBoard
+                {board && syncState !== 'loading' && <KanbanBoard
                     board={board}
                     labels={BOARD_LABELS}
                     visibleColumns={['potential', 'inProgress']}
@@ -419,10 +500,10 @@ export default function KanbanPanel() {
                     renderTaskControls={renderTaskControls}
                     renderTaskEditor={renderTaskEditor}
                     renderColumnFooter={renderColumnFooter}
-                />
+                />}
             </div>
 
-            <section className="kanban-admin__archive">
+            {board && syncState !== 'loading' && <section className="kanban-admin__archive">
                 <header>
                     <h2>Закрытые задачи</h2>
                 </header>
@@ -436,7 +517,7 @@ export default function KanbanPanel() {
                     renderTaskControls={renderTaskControls}
                     renderTaskEditor={renderTaskEditor}
                 />
-            </section>
+            </section>}
         </div>
     );
 }

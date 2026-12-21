@@ -35,6 +35,40 @@ test('database initialization retries after recovery, with backoff and shared at
   assert.equal(attempts, 2, 'an idle client error preserves successful schema initialization');
 });
 
+test('message snapshots refresh across workers, deletes and failed reads without returning stale data', async () => {
+  let row = { version: 'v1', value: ['first'] };
+  let reads = 0;
+  let transfers = 0;
+  class Pool extends EventEmitter {
+    async query(sql, params) {
+      if (sql.includes('CREATE TABLE')) return {};
+      reads++;
+      assert.match(sql, /CASE WHEN version IS DISTINCT FROM/);
+      if (row === 'offline') throw new Error('unavailable');
+      if (!row) return { rows: [] };
+      if (row.version === params[1]) return { rows: [{ version: row.version, value: null }] };
+      transfers++;
+      return { rows: [row] };
+    }
+  }
+  const store = await isolatedModule('server/admin-store.js', {
+    pg: { default: { Pool } },
+    '../src/data/kanbanConfig.js': { cloneDefaultKanbanBoard: () => ({}) },
+  }, { env: { ADMIN_DATABASE_URL: 'postgres://test@127.0.0.1/test' } });
+  const first = await store.readStateSnapshot('messages', []);
+  assert.equal(first, await store.readStateSnapshot('messages', [], first));
+  assert.equal(reads, 2);
+  assert.equal(transfers, 1);
+  assert.notEqual(first, await store.readStateSnapshot('other-key', [], first));
+  row = { version: 'v2', value: ['next'] };
+  const next = await store.readStateSnapshot('messages', [], first);
+  assert.deepEqual(next.value, ['next']);
+  row = 'offline';
+  await assert.rejects(store.readStateSnapshot('messages', [], next), /unavailable/);
+  row = null;
+  assert.deepEqual((await store.readStateSnapshot('messages', [], next)).value, []);
+});
+
 test('Bday pool handles idle errors and bounds SQL execution', async () => {
   let pool;
   let options;

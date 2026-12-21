@@ -1,16 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import ProjectInquiry from './ProjectInquiry';
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { goalBrief, goalFromSearch } from '../AttentionLab/journey';
 import {
     ArrowRight,
-    AtSign,
     Building2,
     CakeSlice,
     CalendarDays,
     ChevronLeft,
     ChevronRight,
-    CircleCheck,
     Code2,
     ExternalLink,
     FileCheck2,
@@ -18,15 +16,12 @@ import {
     FileText,
     Gauge,
     Gamepad2,
-    Mail,
     Maximize2,
     MessageCircle,
     MonitorSmartphone,
-    Phone,
     Plane,
     Rocket,
     Search,
-    Send,
     ShieldCheck,
     ShoppingCart,
     Sparkles,
@@ -42,7 +37,6 @@ import { staticAsset } from '../../shared/staticAsset';
 import './CreatorPage.css';
 
 const TELEGRAM_URL = 'https://t.me/MemoraSolutions';
-const CLIENT_KEY = 'memora-question-client';
 const isExternalHref = href => /^https?:\/\//i.test(href);
 
 function positionJourneyCursor(pathNode, cursorNode, progress) {
@@ -135,10 +129,10 @@ const COPY = {
         documentNotice: 'Пример рассчитан на проекты по праву РФ. Перед подписанием юрист проверяет реквизиты сторон, налоговый статус, модель передачи прав, обработку персональных данных и подсудность конкретного проекта.',
         documentClose: 'Закрыть пример',
         contact: {
-            label: '06 / Новый проект', title: 'Опишите задачу и выберите телефон, почту или Telegram. Запрос сразу попадёт менеджеру.', text: '',
+            label: '06 / Новый проект', title: 'Опишите задачу и выберите, как с вами связаться.', text: '',
             name: 'Как к вам обращаться', request: 'Что нужно разработать', method: 'Куда направить ответ', phone: 'Телефон', email: 'Почта', telegram: 'Telegram',
-            namePlaceholder: 'Имя', requestPlaceholder: 'Контекст, задача и желаемый результат', phonePlaceholder: '+7 999 000-00-00', emailPlaceholder: 'name@company.ru', telegramPlaceholder: '@username',
-            submit: 'Отправить запрос', sending: 'Отправляем…', success: 'Запрос отправлен. Менеджер свяжется с вами выбранным способом.', error: 'Заполните задачу, контакт и согласие на обработку данных.', privacy: 'Согласен на обработку данных по политике конфиденциальности', privacyLink: 'Открыть политику', questionLink: 'Открыть раздел «Задать вопрос»',
+            namePlaceholder: 'Имя (по желанию)', requestPlaceholder: 'Контекст, задача и желаемый результат', phonePlaceholder: '+7 999 000-00-00', emailPlaceholder: 'name@company.ru', telegramPlaceholder: '@username',
+            submit: 'Отправить запрос', sending: 'Отправляем…', success: 'Запрос отправлен. Копия доступна в личном чате.', minimum: 'От 10 символов ·', short: 'Опишите задачу минимум в 10 символах.', consentError: 'Подтвердите согласие на обработку данных.', privacy: 'Согласен на обработку данных по политике конфиденциальности', privacyLink: 'Открыть политику', questionLink: 'Открыть личный чат',
         },
     },
     en: {
@@ -162,7 +156,7 @@ const COPY = {
         process: [['01', 'Discovery', 'Objective, users, constraints, and acceptance criteria.', 'Understand the task'], ['02', 'Sprint', 'Scope, hour estimate, team, and demo date.', 'Set the plan'], ['03', 'Development', 'Interface, code, integrations, testing, and progress demos.', 'Build the product'], ['04', 'Delivery', 'Release, report, documents, and an agreed next step.', 'Deliver the result']],
         offerLabel: '04 / Engagement', offerTitle: 'Two payment formats', marketBadge: 'below market', standardTitle: 'Core format', standardPrice: '$30', standardCaption: '/ team hour', standardItems: ['the sprint is paid before kickoff', 'scope, timing, and demo are set in advance'], offerFlow: ['Scope', 'Sprint', 'Demo'], flexibleTitle: 'Flexible format', flexiblePrice: '$39', flexibleCaption: '/ team hour', flexibleNote: 'partial prepayment', flexibleItems: ['part of the fee before kickoff', 'balance tied to timing or outcome'],
         docsLabel: '05 / Client kit', docsTitle: 'Project documents', documents: [['Commercial proposal', 'Scope, team, estimate, stages, and budget.'], ['Sprint report', 'Goals, delivered features, checks, and next step.'], ['Agreement', 'Scope, rights, payment, timing, and responsibilities.'], ['Acceptance certificate', 'Delivered result and acceptance confirmation.']], managerAction: 'Discuss the project', documentOpen: 'Open example', documentExample: 'Structure example', documentNotice: 'This example is structured for projects governed by Russian law. Before signing, legal counsel verifies party details, tax status, the IP transfer model, personal data processing, and jurisdiction for the specific project.', documentClose: 'Close example',
-        contact: { label: '06 / New project', title: 'Describe the project and choose phone, email, or Telegram. The request goes straight to the manager.', text: '', name: 'Your name', request: 'What should we build?', method: 'Where should we reply?', phone: 'Phone', email: 'Email', telegram: 'Telegram', namePlaceholder: 'Name', requestPlaceholder: 'Context, objective, and desired outcome', phonePlaceholder: '+7 999 000-00-00', emailPlaceholder: 'name@company.com', telegramPlaceholder: '@username', submit: 'Send request', sending: 'Sending…', success: 'Request sent. The manager will reply through your chosen channel.', error: 'Add the project request, reply contact, and data processing consent.', privacy: 'I agree to data processing under the privacy policy', privacyLink: 'Open policy', questionLink: 'Open Ask a Question' },
+        contact: { label: '06 / New project', title: 'Describe your project and choose how to reach you.', text: '', name: 'Your name', request: 'What should we build?', method: 'Where should we reply?', phone: 'Phone', email: 'Email', telegram: 'Telegram', namePlaceholder: 'Name (optional)', requestPlaceholder: 'Context, objective, and desired outcome', phonePlaceholder: '+7 999 000-00-00', emailPlaceholder: 'name@company.com', telegramPlaceholder: '@username', submit: 'Send request', sending: 'Sending…', success: 'Request sent. A copy is available in your private chat.', minimum: '10 characters minimum ·', short: 'Describe your task in at least 10 characters.', consentError: 'Confirm your consent to data processing.', privacy: 'I agree to data processing under the privacy policy', privacyLink: 'Open policy', questionLink: 'Open private chat' },
     },
 };
 
@@ -235,93 +229,6 @@ const DOCUMENT_TEMPLATES = {
     ],
 };
 
-function getClientId() {
-    const stored = localStorage.getItem(CLIENT_KEY);
-    if (stored && /^[a-zA-Z0-9_-]{16,80}$/.test(stored)) return stored;
-    const created = crypto.randomUUID?.() || `visitor_${Date.now()}_${Math.random().toString(36).slice(2)}`;
-    localStorage.setItem(CLIENT_KEY, created);
-    return created;
-}
-
-function ProjectInquiry({ copy, lang }) {
-    const [name, setName] = useState('');
-    const [request, setRequest] = useState(() => goalBrief(goalFromSearch(window.location.search)?.id, lang));
-    const [method, setMethod] = useState('phone');
-    const [contact, setContact] = useState('');
-    const [privacyConsent, setPrivacyConsent] = useState(false);
-    const [status, setStatus] = useState('idle');
-    const [error, setError] = useState('');
-    const startedAt = useRef(0);
-    useEffect(() => { startedAt.current = Date.now(); }, []);
-    const methodLabel = copy[method];
-
-    const isContactValid = useMemo(() => {
-        const value = contact.trim();
-        if (method === 'phone') return /^\+?7[\s()\-\d]{10,}$/.test(value) && value.replace(/\D/g, '').length === 11;
-        if (method === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-        return /^@?[a-zA-Z0-9_]{5,32}$/.test(value);
-    }, [contact, method]);
-
-    const submit = async event => {
-        event.preventDefault();
-        if (request.trim().length < 10 || !isContactValid || !privacyConsent || status === 'sending') {
-            setError(copy.error);
-            return;
-        }
-        setStatus('sending');
-        setError('');
-        const message = `${request.trim()}\n\n${methodLabel}: ${contact.trim()}`;
-        try {
-            const response = await fetch('/api/kanban/messages', {
-                method: 'POST',
-                cache: 'no-store',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    mode: 'personal', clientId: getClientId(), name: name.trim(), text: message,
-                    website: '', startedAt: startedAt.current, privacyConsent,
-                }),
-            });
-            if (!response.ok) throw new Error('request_failed');
-            setStatus('success');
-            setRequest('');
-            startedAt.current = Date.now();
-            if (method === 'telegram') {
-                const telegramText = encodeURIComponent(`${request.trim()}\n\n${copy.telegram}: ${contact.trim()}`);
-                window.location.assign(`${TELEGRAM_URL}?text=${telegramText}`);
-            }
-        } catch {
-            setStatus('idle');
-            setError(lang === 'ru' ? 'Сервис связи временно недоступен. Откройте раздел «Задать вопрос».' : 'The contact service is temporarily unavailable. Open Ask a Question.');
-        }
-    };
-
-    const placeholders = { phone: copy.phonePlaceholder, email: copy.emailPlaceholder, telegram: copy.telegramPlaceholder };
-    const icons = { phone: Phone, email: Mail, telegram: AtSign };
-
-    return (
-        <form className="portfolio-inquiry" onSubmit={submit}>
-            <label><span>{copy.name}</span><input value={name} maxLength={40} placeholder={copy.namePlaceholder} onChange={event => setName(event.target.value)} /></label>
-            <label className="portfolio-inquiry__request"><span>{copy.request}</span><textarea value={request} maxLength={1200} placeholder={copy.requestPlaceholder} onChange={event => setRequest(event.target.value)} /></label>
-            <fieldset>
-                <legend>{copy.method}</legend>
-                <div className="portfolio-inquiry__methods">
-                    {['phone', 'email', 'telegram'].map(item => {
-                        const Icon = icons[item];
-                        return <button key={item} type="button" className={method === item ? 'is-active' : ''} onClick={() => { setMethod(item); setContact(''); }}><Icon size={18} /> {copy[item]}</button>;
-                    })}
-                </div>
-            </fieldset>
-            <label className="portfolio-inquiry__contact"><span>{methodLabel}</span><input value={contact} placeholder={placeholders[method]} inputMode={method === 'phone' ? 'tel' : method === 'email' ? 'email' : 'text'} onChange={event => setContact(event.target.value)} /></label>
-            <label className="portfolio-inquiry__consent"><input type="checkbox" checked={privacyConsent} onChange={event => setPrivacyConsent(event.target.checked)} /><span>{copy.privacy}. <a href="/privacy" target="_blank" rel="noopener noreferrer">{copy.privacyLink}</a></span></label>
-            <button className="portfolio-inquiry__submit" type="submit" disabled={status === 'sending' || !privacyConsent}><Send size={20} /> {status === 'sending' ? copy.sending : copy.submit}</button>
-            <div className="portfolio-inquiry__feedback" aria-live="polite">
-                {status === 'success' && <span><CircleCheck size={18} /> {copy.success}</span>}
-                {error && <strong>{error}</strong>}
-                <a href="/kanban">{copy.questionLink} <ArrowRight size={18} /></a>
-            </div>
-        </form>
-    );
-}
 
 export default function CreatorPage() {
     const { i18n } = useTranslation();
@@ -382,7 +289,7 @@ export default function CreatorPage() {
                     C${rightX - 180} ${middleY + 43} ${leftX + 220} ${middleY - 46} ${leftX + 72} ${middleY + 10}
                     C${leftX + 12} ${middleY + 48} ${leftX - 8} ${endY - 72} ${leftX + 20} ${endY - 30}
                     C${leftX + 32} ${endY - 8} ${endX - 24} ${endY - 12} ${endX} ${endY}`;
-                setJourneyRoute({
+                setJourneyRoute(current => current?.path === path && current.width === width ? current : {
                     width,
                     height: Math.ceil(endY + 56),
                     path,
@@ -392,20 +299,21 @@ export default function CreatorPage() {
                 const targetDocumentTop = targetRect.top + window.scrollY;
                 const startScroll = Math.max(0, Math.round(showcaseDocumentBottom - viewportHeight * .84));
                 const endScroll = Math.max(startScroll + 1, Math.round(targetDocumentTop - viewportHeight * .48));
-                setJourneyScrollRange([startScroll, endScroll]);
+                setJourneyScrollRange(current => current[0] === startScroll && current[1] === endScroll
+                    ? current : [startScroll, endScroll]);
             });
         };
 
-        const observer = new ResizeObserver(updateRoute);
+        const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(updateRoute) : null;
         [pageRef.current, heroRef.current, showcaseRef.current, firstProjectRef.current]
             .filter(Boolean)
-            .forEach(element => observer.observe(element));
+            .forEach(element => observer?.observe(element));
         window.addEventListener('resize', updateRoute);
         document.fonts?.ready.then(updateRoute);
         updateRoute();
         return () => {
             cancelAnimationFrame(frame);
-            observer.disconnect();
+            observer?.disconnect();
             window.removeEventListener('resize', updateRoute);
         };
     }, [lang]);
@@ -422,28 +330,46 @@ export default function CreatorPage() {
         return () => cancelAnimationFrame(frame);
     }, [journeyRoute, journeyProgress, prefersReducedMotion]);
 
+    const dialogOpen = Boolean(gallery) || documentViewer !== null;
     useEffect(() => {
-        if (!gallery && documentViewer === null) return undefined;
+        if (!dialogOpen) return;
+        const dialog = pageRef.current?.querySelector('[role="dialog"]');
+        if (!dialog) return;
+        const previousFocus = document.activeElement;
+        const focusTargets = () => [...dialog.querySelectorAll('button:not(:disabled), a[href], [tabindex="0"]')]
+            .filter(element => !element.className.includes('__backdrop') && element.getClientRects().length);
         const previousOverflow = document.body.style.overflow;
         const handleKeyDown = event => {
             if (event.key === 'Escape') {
                 setGallery(null);
                 setDocumentViewer(null);
             }
-            if (gallery && event.key === 'ArrowLeft') {
+            if (event.key === 'Tab') {
+                const controls = focusTargets();
+                const first = controls[0];
+                const last = controls.at(-1);
+                if (!dialog.contains(document.activeElement)
+                    || document.activeElement === (event.shiftKey ? first : last)) {
+                    event.preventDefault();
+                    (event.shiftKey ? last : first)?.focus();
+                }
+            }
+            if (event.key === 'ArrowLeft') {
                 setGallery(current => current && ({ ...current, index: (current.index - 1 + current.assets.length) % current.assets.length }));
             }
-            if (gallery && event.key === 'ArrowRight') {
+            if (event.key === 'ArrowRight') {
                 setGallery(current => current && ({ ...current, index: (current.index + 1) % current.assets.length }));
             }
         };
         document.body.style.overflow = 'hidden';
+        dialog.querySelector('header button, .portfolio-lightbox__header button')?.focus({ preventScroll: true });
         window.addEventListener('keydown', handleKeyDown);
         return () => {
             document.body.style.overflow = previousOverflow;
             window.removeEventListener('keydown', handleKeyDown);
+            if (previousFocus?.isConnected) previousFocus.focus({ preventScroll: true });
         };
-    }, [gallery, documentViewer]);
+    }, [dialogOpen]);
 
     const moveGallery = direction => {
         setGallery(current => current && ({

@@ -24,7 +24,8 @@ const PRODUCTS = [
 export default function Header() {
     const { t, i18n } = useTranslation();
     const location = useLocation();
-    const immersive = location.pathname === '/attention-lab';
+    const path = location.pathname.replace(/\/+$/, '') || '/';
+    const immersive = path === '/attention-lab';
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
     const [productsOpen, setProductsOpen] = useState(false);
@@ -36,7 +37,8 @@ export default function Header() {
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 20);
-        window.addEventListener('scroll', onScroll);
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
@@ -51,9 +53,9 @@ export default function Header() {
 
     const isActive = (to) => {
         if (to === '/products') {
-            return ['/products', '/wallet', '/bday-bot', '/pomodoro'].includes(location.pathname);
+            return ['/products', '/wallet', '/bday-bot', '/pomodoro'].includes(path);
         }
-        return location.pathname === to;
+        return path === to;
     };
 
     const productLabel = (product) => t(`nav.${product.key}`);
@@ -67,14 +69,15 @@ export default function Header() {
     return (
         <header className={`header ${scrolled ? 'header--scrolled' : ''} ${immersive ? 'header--immersive' : ''}`}
             onKeyDown={event => {
-                if (immersive && event.key === 'Escape' && mobileOpen) {
+                if (event.key === 'Escape' && mobileOpen) {
                     setMobileOpen(false);
+                    setMobileProductsOpen(false);
                     event.currentTarget.querySelector('.header__burger')?.focus();
                 }
             }}>
             <div className="header__inner container">
-                <Link to="/" className="header__logo">
-                    <img src={staticAsset('/logo.webp?v=2')} alt="Memora Solutions" className="header__logo-img" decoding="async" />
+                <Link to="/" className="header__logo" aria-label={t('brand')}>
+                    <img src={staticAsset('/logo.webp?v=2')} alt="" className="header__logo-img" decoding="async" />
                     <span className="header__logo-text">{t('brand')}</span>
                 </Link>
 
@@ -89,8 +92,8 @@ export default function Header() {
                             onBlur={handleProductsBlur}
                             onKeyDown={(event) => {
                                 if (event.key === 'Escape') {
-                                    setProductsOpen(false);
                                     event.currentTarget.querySelector('.header__dropdown-toggle')?.focus();
+                                    setProductsOpen(false);
                                 }
                             }}
                         >
@@ -154,7 +157,7 @@ export default function Header() {
 
                     <button
                         className="header__burger"
-                        onClick={() => setMobileOpen(!mobileOpen)}
+                        onClick={() => { setMobileOpen(!mobileOpen); setMobileProductsOpen(false); }}
                         aria-label={mobileOpen ? t('a11y.closeMenu') : t('a11y.openMenu')}
                         aria-expanded={mobileOpen}
                         aria-controls={mobileOpen ? 'header-navigation-menu' : undefined}

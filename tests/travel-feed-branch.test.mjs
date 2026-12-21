@@ -65,6 +65,31 @@ test('stale writers cannot overwrite a newer feed snapshot', t => {
   assert.match(git(cwd, 'ls-remote', 'origin', 'refs/heads/travel-data'), new RegExp('^' + newest));
 });
 
+test('flight discounts may fall from five to one or zero only after a complete price check', t => {
+  const { cwd } = fixture(t);
+  const path = join(cwd, 'public', 'flights.json');
+  writeFileSync(path, payload('flights', 5));
+  publish(cwd, ['flights']);
+  prepare(cwd);
+  const baseline = readFileSync(path, 'utf8');
+  const run = (count, coverage) => {
+    writeFileSync(path, JSON.stringify({ ...JSON.parse(payload('flights', count)), coverage }));
+    execFileSync(process.execPath, [validator, 'flights'], {
+      cwd, env: { ...process.env, FEED_BASE_REF: 'refs/remotes/origin/travel-data' }, stdio: 'pipe',
+    });
+  };
+  const full = { requested: 30, candidates: 30, checked: 30 };
+  for (const count of [1, 0]) {
+    run(count, full);
+    assert.equal(JSON.parse(readFileSync(path, 'utf8')).items.length, count);
+  }
+  for (const partial of [undefined, { ...full, checked: 29 }, { ...full, candidates: 1, checked: 1 },
+    { requested: 0, candidates: 0, checked: 0 }]) {
+    assert.throws(() => run(1, partial));
+    assert.equal(readFileSync(path, 'utf8'), baseline);
+  }
+});
+
 test('prepare restores the data baseline; validation rolls back to data, not old code', t => {
   const { cwd } = fixture(t);
   writeFileSync(join(cwd, 'public', 'flights.json'), payload('flights', 8));

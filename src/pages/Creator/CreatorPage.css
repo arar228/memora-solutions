@@ -366,7 +366,10 @@
 .portfolio-inquiry textarea { min-height: 154px; padding: 16px; resize: vertical; }
 .portfolio-inquiry input:focus,
 .portfolio-inquiry textarea:focus { border-color: var(--portfolio-cyan); box-shadow: 0 0 0 3px rgba(56,200,220,.12); }
+.portfolio-inquiry > label { min-width: 0; }
 .portfolio-inquiry__request { grid-column: 1 / -1; }
+#inquiry-count { justify-self: end; color: #a7a9b2; font-weight: 400; font-variant-numeric: tabular-nums; }
+.portfolio-inquiry [aria-invalid="true"] { border-color: #f29a86; }
 .portfolio-inquiry label.portfolio-inquiry__consent { grid-column: 1 / -1; display: flex; grid-template-columns: none; align-items: flex-start; gap: 12px; font-size: 1rem; line-height: 1.5; }
 .portfolio-inquiry__consent input { flex: 0 0 auto; width: 20px; min-height: 20px; height: 20px; margin-top: 2px; accent-color: var(--portfolio-cyan); }
 .portfolio-inquiry__consent a { color: var(--portfolio-cyan); text-underline-offset: .18em; }
@@ -376,7 +379,9 @@
 .portfolio-inquiry__methods button { min-height: 58px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid #3b3c46; border-radius: 12px; color: #a7a9b2; background: #111218; cursor: pointer; }
 .portfolio-inquiry__methods button.is-active { color: #071419; border-color: var(--portfolio-cyan); background: var(--portfolio-cyan); }
 .portfolio-inquiry__submit { grid-column: 1 / -1; min-height: 62px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 12px; color: #071419; background: var(--portfolio-cyan); font: inherit; font-weight: 800; cursor: pointer; }
-.portfolio-inquiry__submit:disabled { opacity: .65; cursor: wait; }
+.portfolio-inquiry__submit:disabled { opacity: .65; cursor: not-allowed; }
+.portfolio-inquiry[aria-busy="true"] .portfolio-inquiry__submit { cursor: wait; }
+.portfolio-inquiry__feedback svg { flex: 0 0 auto; }
 .portfolio-inquiry__feedback { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; min-height: 30px; }
 .portfolio-inquiry__feedback span,
 .portfolio-inquiry__feedback strong,

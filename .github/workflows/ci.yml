@@ -54,6 +54,7 @@ jobs:
       - run: npm run test:reliability
       - run: npm run lint
       - run: npm run build
+      - run: npm run test:build
 
   pomodoro:
     runs-on: ubuntu-latest
@@ -67,11 +68,13 @@ jobs:
 
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: memora-pomodoro/package-lock.json
 
-      - run: npm ci
+      # NSIS is our Windows target. Skip the Squirrel-only peer tree on disk,
+      # while retaining the complete lockfile audit (including those peers).
+      - run: npm ci --omit=peer
       - run: npm audit --audit-level=high
       - run: npx tsc --noEmit
       - run: node scripts/test-database-runtime.cjs

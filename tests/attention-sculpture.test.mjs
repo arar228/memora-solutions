@@ -268,7 +268,7 @@ test('architectural rooms and soft lighting preserve interaction-driven renderin
   const renderer = readFileSync(new URL('../src/pages/AttentionLab/sculptureRenderer.js', import.meta.url), 'utf8');
   assert.match(renderer, /RectAreaLightUniformsLib.init\(\)/);
   assert.equal((renderer.match(/new THREE.RectAreaLight\(/g) || []).length, 2);
-  assert.match(renderer, /anisotropy: \.35/);
+  assert.match(renderer, /anisotropy: tier === 'high' \? \.35 : 0/);
   assert.match(renderer, /shell.update\(mood\)/);
   assert.match(renderer, /shell.geometry.dispose\(\); shellMaterials.forEach\(material => material.dispose\(\)\)/);
   assert.match(renderer, /enclosure.frustumCulled = false/);
@@ -279,7 +279,7 @@ test('architectural rooms and soft lighting preserve interaction-driven renderin
   assert.match(component, /if \(cancelled\) \{ created.destroy\(\); return; \}/);
   assert.match(renderer, /Math.abs\(lastArchitecture - mood.progress\) < .00001/);
   assert.match(renderer, /camera.updateProjectionMatrix\(\)/);
-  assert.match(renderer, /const curveSegments = compact \? 24 : 48/);
+  assert.match(renderer, /const curveSegments = TUNNEL_PROFILES\[tier\].curveSegments/);
   assert.match(renderer, /enclosure.geometry = shell.geometry; previous.geometry.dispose\(\)/);
   // Final room is larger, while the opening keeps its previous profile.
   const radius = distance => {
@@ -357,7 +357,7 @@ test('tunnel preserves native scroll, motion safeguards and GPU/postprocessing c
   assert.doesNotMatch(renderer, /progress < .995|setPaused|mode.paused/);
   assert.match(renderer, /reduced \? 0 : progress/);
   assert.match(renderer, /reduced \? tunnelMood\(0\) : mood/);
-  for (const safeguard of ['IntersectionObserver', 'document.hidden', 'cancelAnimationFrame', 'environment.dispose()', 'bloom.dispose()', 'composer.dispose()', 'mesh.dispose()']) assert.ok(renderer.includes(safeguard));
+  for (const safeguard of ['IntersectionObserver', 'document.hidden', 'cancelAnimationFrame', 'environment?.dispose()', 'bloom.dispose()', 'composer.dispose()', 'mesh.dispose()']) assert.ok(renderer.includes(safeguard));
   assert.match(renderer, /detail.mesh.visible = !compact/);
   assert.match(renderer, /\.\.\.walls, \.\.\.lamps\].forEach/);
   const disposedMaterials = renderer.match(/\[metal, darkMetal,[^\n]*\.forEach\(material => material.dispose\(\)\)/)?.[0];

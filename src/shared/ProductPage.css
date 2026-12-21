@@ -123,6 +123,9 @@
 }
 
 .product-page__header h1 {
+    max-width: 100%;
+    hyphens: auto;
+    overflow-wrap: anywhere;
     font-size: clamp(2.5rem, 5vw, 4rem);
     letter-spacing: -0.02em;
     margin-bottom: var(--space-xs);
@@ -159,13 +162,15 @@
 /* === Bento Grid Content === */
 .product-bento {
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: var(--space-xl);
     max-width: 1000px;
     margin: 0 auto;
 }
 
 .bento-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
     background: rgba(255, 255, 255, 0.4);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
@@ -349,10 +354,17 @@
 }
 
 @media (max-width: 992px) {
+    .product-bento {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-lg);
+    }
 
-    .bento-card--features,
-    .bento-card--howto {
-        grid-column: span 12;
+    .product-bento > * {
+        grid-column: 1;
+    }
+
+    .bento-card {
+        padding: clamp(16px, 5vw, var(--space-2xl));
     }
 }
 /* Feature list stagger (was framer-motion) */

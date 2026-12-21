@@ -2,8 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { isolatedModule } from './helpers/isolated.mjs';
+import { startTestServer } from './helpers/site-server.mjs';
 import * as paymentRequestModule from '../server/payment-request.js';
 import * as paymentJournalModule from '../server/payment-journal.js';
+import { normalizeFeed } from '../src/data/travelDeals.js';
 
 const key = 'travel_radar_subscriptions_v1';
 const token = 'fixture-checkout-token';
@@ -23,7 +25,7 @@ const payment = (extra = {}) => ({
 const event = (kind = 'succeeded', id = 'fixture-payment') => ({ event: `payment.${kind}`, object: { id } });
 const response = value => ({ ok: true, status: 200, json: async () => structuredClone(value) });
 
-async function fixture(initial = [subscription()], globals = {}) {
+async function fixture(initial = [subscription()], globals = {}, env = {}, feeds = {}) {
   let state = structuredClone(initial);
   let network = async () => { throw new Error('Unexpected provider call'); };
   let updateHook;
@@ -37,9 +39,10 @@ async function fixture(initial = [subscription()], globals = {}) {
   const loadApi = () => isolatedModule('server/travel-radar-service.js', {
     './payment-request.js': paymentRequestModule,
     './payment-journal.js': paymentJournalModule,
+    '../src/data/travelDeals.js': { normalizeFeed },
     './admin-store.js': {
       getStoreStatus: async () => ({ persistent }),
-      getState: async (name, fallback) => structuredClone(name === key ? state : fallback),
+      getState: async (name, fallback) => structuredClone(name === key ? state : feeds.database ?? fallback),
       setState: async () => { throw new Error('Unexpected setState'); },
       updateState: async (name, _fallback, updater) => {
         assert.equal(name, key);
@@ -51,9 +54,9 @@ async function fixture(initial = [subscription()], globals = {}) {
     '../scripts/fetch-tours.js': { fetchAllChannels() { throw new Error('Unexpected feed request'); } },
     '../scripts/parse-deals.js': { buildDeals: () => [], loadRefPrices: () => [] },
     '../scripts/travel-affiliate-links.js': { monetizeDeals: value => value },
-    'node:fs/promises': { readFile: async () => '{"deals": []}' },
+    'node:fs/promises': { readFile: async () => JSON.stringify(feeds.published || { deals: [] }) },
   }, {
-    env: { YOOKASSA_SHOP_ID: '1442213', YOOKASSA_SECRET_KEY: 'test-only-placeholder' },
+    env: { YOOKASSA_SHOP_ID: '1442213', YOOKASSA_SECRET_KEY: 'test-only-placeholder', ...env },
     globals: {
       Date: FixtureDate,
       console: { log() {}, error() {} },
@@ -80,6 +83,225 @@ async function fixture(initial = [subscription()], globals = {}) {
     beforeUpdate: fn => { updateHook = fn; },
   };
 }
+
+const botEnv = {
+  RADAR_TELEGRAM_BOT_TOKEN: 'test-only', RADAR_TELEGRAM_BOT_USERNAME: 'example_test_bot',
+  RADAR_TELEGRAM_WEBHOOK_SECRET: 'test-only-secret',
+};
+
+test('radar and Telegram use the same live offers and keep raw posts in storage', async () => {
+  const updatedAt = new Date().toISOString();
+  const expiredAt = new Date(Date.now() - 2 * 86400_000).toISOString();
+  const active = subscription({ status: 'active', activatedAt: updatedAt,
+    currentPeriodEnd: new Date(Date.now() + 10 * 86400_000).toISOString(), filters: { dealType: 'all' } });
+  const current = { date: updatedAt, type: 'flight', from: { name: 'Москва' }, to: { name: 'Омск' },
+    link: 'https://example.invalid/current', price: 4500 };
+  const expired = { ...current, link: 'https://example.invalid/expired', departDate: expiredAt.slice(0, 10) };
+  const feeds = {
+    database: { updatedAt: expiredAt, rawItems: [1], deals: [current] },
+    published: { updatedAt, rawItems: [2], deals: [expired, current], health: [{ channel: 'fixture' }] },
+  };
+  const f = await fixture([active], {}, botEnv, feeds);
+  const publicFeed = await f.api.getTravelFeed();
+  assert.equal(publicFeed.updatedAt, updatedAt);
+  assert.equal(publicFeed.rawItems, undefined);
+  assert.equal(publicFeed.health.length, 1);
+  assert.equal(publicFeed.deals.length, 1);
+  await f.api.updateTravelSubscription(token, { filters: {} });
+  assert.match(f.calls[0].body.text, /\/current/);
+  assert.doesNotMatch(f.calls[0].body.text, /\/expired/);
+  await f.api.sendMatchingNotifications([expired]);
+  await f.api.sendMatchingNotifications([{ ...current, price: 3200 }], expiredAt);
+  assert.equal(f.calls.length, 1);
+  f.advance(2 * 86400_000);
+  assert.equal(await f.api.getTravelFeed(), null);
+  await f.api.updateTravelSubscription(token, { filters: {} });
+  assert.match(f.calls[1].body.text, /Лента обновляется/);
+  assert.doesNotMatch(f.calls[1].body.text, /example\.invalid/);
+});
+
+test('one-time payment works without recurring consent, and private Telegram link stays with the first chat', async () => {
+  const f = await fixture([], {}, botEnv);
+  const email = 'demo@example.invalid';
+  await assert.rejects(f.api.createTravelSubscription({ email }), /PRIVACY_CONSENT_REQUIRED/);
+  for (const invalid of ['a'.repeat(250) + '@example.test', 'a@example..test', [email]]) {
+    await assert.rejects(f.api.createTravelSubscription({ email: invalid, privacyConsent: true }), /INVALID_EMAIL/);
+  }
+  const setup = await f.api.createTravelSubscription({ email, privacyConsent: true });
+  assert.equal(setup.subscription.autoRenew, false);
+  assert.equal(f.read()[0].consentAt, null);
+  const command = new URL(setup.telegramUrl).searchParams.get('start');
+  const start = (id, type = 'private') => f.api.handleTravelTelegramUpdate({
+    message: { chat: { id, type }, text: '/start ' + command },
+  }, botEnv.RADAR_TELEGRAM_WEBHOOK_SECRET);
+  await start(10, 'group');
+  assert.equal(f.read()[0].telegramChatId, null);
+  await start(20);
+  await start(30);
+  assert.equal(f.read()[0].telegramChatId, '20');
+  await assert.rejects(f.api.createTravelCheckout(setup.token, 'recurring'), /CONSENT_REQUIRED/);
+  assert.ok(f.calls.every(call => call.url.startsWith('https://api.telegram.org/')));
+  f.network(async (_url, options) => {
+    const body = JSON.parse(options.body);
+    assert.equal(body.payment_method_data.type, 'sbp');
+    assert.equal(body.save_payment_method, undefined);
+    return response(payment({ metadata: body.metadata, merchant_customer_id: setup.subscription.id, status: 'pending',
+      confirmation: { confirmation_url: 'https://checkout.example.invalid/' } }));
+  });
+  await f.api.createTravelCheckout(setup.token, 'sbp');
+  assert.equal(f.read()[0].autoRenew, false);
+  assert.equal(f.read()[0].consentAt, null);
+});
+
+test('HTTP signup, reload, private Telegram webhook and one-time checkout use the same subscription', async t => {
+  const f = await fixture([], {}, botEnv);
+  const { base } = await startTestServer(t, { mocks: {
+    './server/travel-radar-service.js': { ...f.api, startTravelRadarServices() {} },
+  } });
+  const browser = () => isolatedModule('src/pages/TravelRadar3/travelApi.js', {}, {
+    globals: { fetch: (path, options) => fetch(base + path, options) },
+  });
+  const { telegramUsername } = await (await fetch(base + '/api/travel/capabilities')).json();
+  const first = await browser();
+  const signup = await first.subscriptionRequest('', { email: 'user@example.invalid', privacyConsent: true });
+  const restored = await browser();
+  const { token } = signup;
+  const { subscription: pending } = await restored.subscriptionRequest('/status', { token });
+  const link = restored.telegramPairingUrl(pending, telegramUsername);
+  assert.ok(link && link === first.telegramPairingUrl(signup.subscription, telegramUsername));
+  const start = new URL(link).searchParams.get('start');
+  const notify = await fetch(base + '/api/travel/telegram/webhook', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json',
+      'X-Telegram-Bot-Api-Secret-Token': botEnv.RADAR_TELEGRAM_WEBHOOK_SECRET },
+    body: JSON.stringify({ message: { chat: { id: 33, type: 'private' }, text: '/start ' + start } }),
+  });
+  assert.equal(notify.status, 200);
+  assert.equal((await notify.json()).accepted, true);
+  assert.match(f.calls.at(-1).body.text, /Радар подключён/);
+  const { subscription: connected } = await restored.subscriptionRequest('/status', { token });
+  assert.equal(connected.telegramConnected, true);
+  assert.equal(connected.telegramUrl, null);
+  assert.equal(connected.id, signup.subscription.id);
+  await assert.rejects(restored.subscriptionRequest('/checkout', { token, paymentMethod: 'recurring' }),
+    error => error.status === 400 && error.code === 'CONSENT_REQUIRED');
+  f.network(async (_url, options) => {
+    const request = JSON.parse(options.body);
+    assert.equal(request.payment_method_data.type, 'sbp');
+    assert.equal(request.merchant_customer_id, connected.id);
+    return response(payment({ merchant_customer_id: connected.id, metadata: request.metadata, status: 'pending',
+      confirmation: { confirmation_url: 'https://checkout.example.invalid/' } }));
+  });
+  const checkout = await restored.subscriptionRequest('/checkout', { token, paymentMethod: 'sbp' });
+  assert.equal(checkout.confirmationUrl, 'https://checkout.example.invalid/');
+  assert.equal(f.read().length, 1);
+  assert.equal(f.read()[0].autoRenew, false);
+  assert.equal(f.calls.length, 2);
+});
+
+test('Telegram receives only a temporary pairing code, never the browser subscription key', async () => {
+  const f = await fixture([], {}, botEnv);
+  const setup = await f.api.createTravelSubscription({ email: 'demo@example.invalid', privacyConsent: true });
+  const { token, telegramUrl } = setup;
+  assert.ok(!telegramUrl.includes(token));
+  assert.equal(telegramUrl, setup.subscription.telegramUrl);
+  const code = new URL(telegramUrl).searchParams.get('start');
+  assert.match(code, /^connect_[\w-]{32}$/);
+  assert.equal(await f.api.getTravelSubscription(code.slice('connect_'.length)), null);
+  assert.equal((await f.api.getTravelSubscription(token)).telegramUrl, telegramUrl);
+  const start = (link, id = 81) => f.api.handleTravelTelegramUpdate({
+    message: { chat: { id, type: 'private' }, text: '/start ' + link },
+  }, botEnv.RADAR_TELEGRAM_WEBHOOK_SECRET);
+  await start('radar_' + token);
+  assert.equal(f.read()[0].telegramChatId, null);
+  f.advance(15 * 60_000);
+  await start(code);
+  assert.equal(f.read()[0].telegramChatId, null);
+  assert.match(f.calls.at(-1).body.text, /устарела/);
+  await f.restart();
+  const next = await f.api.getTravelSubscription(token);
+  assert.notEqual(next.telegramUrl, telegramUrl);
+  assert.equal(next.id, setup.subscription.id);
+  const currentCode = new URL(next.telegramUrl).searchParams.get('start');
+  await start(currentCode);
+  await start(currentCode);
+  assert.match(f.calls.at(-1).body.text, /Радар подключён/);
+  await start(currentCode, 82);
+  assert.equal(f.read()[0].telegramChatId, '81');
+  assert.equal(f.read()[0].telegramPairing, null);
+  assert.equal((await f.api.getTravelSubscription(token)).telegramUrl, null);
+  assert.ok(!JSON.stringify(await f.api.getTravelAdminDashboard()).includes(currentCode));
+  assert.ok(!JSON.stringify(f.calls).includes(token));
+});
+
+test('an unfinished legacy setup receives a new link and a concurrent binding is preserved', async () => {
+  const f = await fixture([subscription({ telegramChatId: null, status: 'awaiting_telegram' })], {}, botEnv);
+  const first = await f.api.getTravelSubscription(token);
+  assert.match(first.telegramUrl, /\?start=connect_/);
+  f.advance(16 * 60_000);
+  f.beforeUpdate(() => f.change(items => items.map(item =>
+    ({ ...item, telegramChatId: '512', status: 'awaiting_payment', telegramPairing: null }))));
+  const status = await f.api.getTravelSubscription(token);
+  assert.equal(status.telegramConnected, true);
+  assert.equal(status.telegramUrl, null);
+  assert.equal(f.read()[0].telegramChatId, '512');
+});
+
+test('card checkout records explicit recurring consent with its durable request', async () => {
+  const f = await fixture([subscription({ autoRenew: false, consentAt: null })]);
+  await assert.rejects(f.api.createTravelCheckout(token, 'recurring', false), /CONSENT_REQUIRED/);
+  assert.equal(f.calls.length, 0);
+  f.network(async (_url, options) => {
+    const body = JSON.parse(options.body);
+    assert.equal(body.save_payment_method, true);
+    assert.ok(f.read()[0].consentAt);
+    return response(payment({ metadata: body.metadata, status: 'pending',
+      confirmation: { confirmation_url: 'https://checkout.example.invalid/' } }));
+  });
+  await f.api.createTravelCheckout(token, 'recurring', true);
+  assert.equal(f.read()[0].autoRenew, true);
+});
+
+test('disabling renewal twice preserves alerts and blocks another checkout until the paid term ends', async () => {
+  const f = await fixture([subscription({ status: 'active', telegramChatId: '123', filters: { dealType: 'all' },
+    activatedAt: new Date().toISOString(), currentPeriodEnd: new Date(Date.now() + 50000).toISOString() })], {}, botEnv);
+  await f.api.cancelTravelSubscription(token);
+  await f.api.cancelTravelSubscription(token);
+  assert.equal(f.read()[0].status, 'canceling');
+  assert.equal((await f.api.getTravelAdminDashboard()).stats.active, 1);
+  await assert.rejects(f.api.deleteTravelAdminSubscription('fixture-subscription'), /SUBSCRIPTION_ACTIVE/);
+  await assert.rejects(f.api.createTravelCheckout(token, 'sbp'), /ALREADY_ACTIVE/);
+  const deal = { date: new Date().toISOString(), link: 'https://example.invalid/deal', price: 5000,
+    type: 'flight', from: { name: 'Москва', code: 'MOW' }, to: { name: 'Омск', code: 'OMS' } };
+  await f.api.sendMatchingNotifications([deal]);
+  assert.equal(f.calls.length, 1);
+  await f.api.sendMatchingNotifications([deal]);
+  assert.equal(f.calls.length, 1);
+  f.advance(60_000);
+  await f.api.sendMatchingNotifications([{ ...deal, price: 4000 }]);
+  assert.equal(f.calls.length, 1);
+  assert.equal((await f.api.getTravelAdminDashboard()).stats.active, 0);
+});
+
+test('Telegram status prefers paid access over a later draft, and repeating start does not ask for another payment', async () => {
+  const f = await fixture([subscription({
+    status: 'active', telegramChatId: 123, currentPeriodEnd: new Date(Date.now() + 60_000).toISOString(),
+    updatedAt: new Date(Date.now() - 3_600_000).toISOString(),
+  }), subscription({ id: 'later', tokenHash: 'unrelated', telegramChatId: '123', updatedAt: new Date().toISOString() })], {}, botEnv);
+  const command = text => f.api.handleTravelTelegramUpdate({
+    message: { chat: { id: 123, type: 'private' }, text },
+  }, botEnv.RADAR_TELEGRAM_WEBHOOK_SECRET);
+  await command('/status');
+  assert.match(f.calls.at(-1).body.text, /Подписка активна/);
+  await command('/start radar_' + token);
+  assert.match(f.calls.at(-1).body.text, /Уведомления действуют/);
+  await command('/cancel');
+  await command('/status');
+  assert.match(f.calls.at(-1).body.text, /действует до конца периода/);
+  f.advance(120_000);
+  await command('/status');
+  assert.doesNotMatch(f.calls.at(-1).body.text, /Доступ до/);
+});
 
 test('durable request accepts an early success before POST returns and activates exactly once', async () => {
   const f = await fixture();
@@ -211,7 +433,7 @@ test('pending-payment preparation preserves concurrent user settings and cancell
 test('waiting_for_capture is preserved instead of creating another payment', async () => {
   const f = await fixture([subscription({ pendingPaymentId: 'fixture-payment' })]);
   f.network(async () => response(payment({ status: 'waiting_for_capture' })));
-  await assert.rejects(f.api.createTravelCheckout(token), /PAYMENT_IN_PROGRESS/);
+  await assert.rejects(f.api.createTravelCheckout(token, 'recurring', true), /PAYMENT_IN_PROGRESS/);
   assert.equal(f.calls.length, 1);
   assert.equal(f.read()[0].pendingPaymentId, 'fixture-payment');
 });
@@ -252,7 +474,7 @@ test('provider deadline includes a JSON body that stalls after response headers'
 test('failed durable preparation never sends a payment creation request', async () => {
   const f = await fixture();
   f.beforeUpdate(() => { throw new Error('fixture commit failure'); });
-  await assert.rejects(f.api.createTravelCheckout(token), /commit failure/);
+  await assert.rejects(f.api.createTravelCheckout(token, 'recurring', true), /commit failure/);
   assert.equal(f.calls.length, 0);
   assert.equal(f.read()[0].paymentRequest, undefined);
 });
@@ -260,7 +482,7 @@ test('failed durable preparation never sends a payment creation request', async 
 test('nonpersistent storage never creates payments', async () => {
   const f = await fixture();
   f.setPersistent(false);
-  await assert.rejects(f.api.createTravelCheckout(token), /STORAGE_UNAVAILABLE/);
+  await assert.rejects(f.api.createTravelCheckout(token, 'recurring', true), /STORAGE_UNAVAILABLE/);
   assert.equal(f.calls.length, 0);
 });
 
@@ -339,7 +561,7 @@ test('two server instances share a lease; another tab cannot change a live reque
   const first = f.api.createTravelCheckout(token, 'sbp');
   await entered;
   await assert.rejects(second.createTravelCheckout(token, 'sbp'), /PAYMENT_IN_PROGRESS/);
-  await assert.rejects(second.createTravelCheckout(token, 'recurring'), /PAYMENT_IN_PROGRESS/);
+  await assert.rejects(second.createTravelCheckout(token, 'recurring', true), /PAYMENT_IN_PROGRESS/);
   assert.equal(f.calls.length, 1);
   release();
   await first;
@@ -460,7 +682,7 @@ test('legacy admin revocation keeps its pending ID for a late terminal event and
   const f = await fixture([subscription({ paymentJournalVersion: undefined, pendingPaymentId: 'fixture-payment' })]);
   await f.api.disableTravelAdminSubscription('fixture-subscription');
   assert.equal(f.read()[0].pendingPaymentId, 'fixture-payment');
-  await assert.rejects(f.api.createTravelCheckout(token), /PAYMENT_REVIEW_REQUIRED/);
+  await assert.rejects(f.api.createTravelCheckout(token, 'recurring', true), /PAYMENT_REVIEW_REQUIRED/);
   assert.equal(f.calls.length, 0);
   f.network(async () => response(payment()));
   assert.equal((await f.api.handleYookassaWebhook(event())).accepted, true);
@@ -486,7 +708,7 @@ test('definite provider rejection requires review and never gets automatic POST 
 
 test('legacy unknown initial and renewal attempts require review instead of guessing a new key', async () => {
   const initial = await fixture([subscription({ paymentJournalVersion: undefined })]);
-  await assert.rejects(initial.api.createTravelCheckout(token), /PAYMENT_REVIEW_REQUIRED/);
+  await assert.rejects(initial.api.createTravelCheckout(token, 'recurring', true), /PAYMENT_REVIEW_REQUIRED/);
   assert.equal(initial.calls.length, 0);
   const renewal = await fixture([subscription({ paymentJournalVersion: undefined, status: 'active',
     autoRenew: true, paymentMethodId: 'saved-fixture', renewalStartedAt: new Date().toISOString(),

@@ -1,5 +1,7 @@
 import { Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { pageMetadata } from './data/routeMetadata';
 import { AnimatePresence, motion } from 'framer-motion';
 import Header from './shared/Header';
 import GoldParticles from './shared/GoldParticles';
@@ -7,6 +9,7 @@ import ErrorBoundary from './shared/ErrorBoundary';
 import LoadingFallback from './shared/LoadingFallback';
 import NotFound from './shared/NotFound';
 import lazyWithRetry from './shared/lazyWithRetry';
+import { routeAnchor, scrollToRouteAnchor } from './shared/anchor';
 
 // Lazy-loaded pages — wrapped to recover from stale-chunk errors after deploys.
 const HomePage = lazyWithRetry(() => import('./pages/Home'));
@@ -32,19 +35,8 @@ const AdminApp = lazyWithRetry(() => import('./admin/AdminApp'));
 const IS_ADMIN_HOST = typeof window !== 'undefined'
   && (window.location.hostname.startsWith('admin.')
     // локальная проверка без поддомена: ?admin=1
-    || new URLSearchParams(window.location.search).has('admin'));
-
-const ROUTE_META = {
-  '/': ['Разработка цифровых продуктов | Memora Solutions', 'Проектируем интерфейсы, разрабатываем сервисы и доводим цифровые продукты до стабильного релиза.'],
-  '/products': ['Продукты Memora Solutions', 'Цифровые инструменты Memora Solutions для внимания, планирования, путешествий и повседневных задач.'],
-  '/travel-radar': ['Радар путешествий | Memora Solutions', 'Актуальные предложения на билеты и туры, фильтры маршрутов и персональные уведомления в Telegram.'],
-  '/wallet': ['Memora Wallet Manager', 'Telegram-инструмент для учёта расходов, бюджетов, валют и регулярных финансовых отчётов.'],
-  '/bday-bot': ['Memora BDayBot', 'Telegram-помощник для дней рождения, контактов, напоминаний и персональных поздравлений.'],
-  '/kanban': ['Задать вопрос | Memora Solutions', 'Прямой канал связи с командой Memora Solutions и открытая доска текущих задач.'],
-  '/pomodoro': ['Memora Pomodoro', 'Таймер фокуса с анимированными сценами, статистикой и режимом оверлея.'],
-  '/attention-lab': ['Лаборатория внимания | Memora Solutions', 'Интерактивная демонстрация управления вниманием пользователя с помощью грамотного дизайна.'],
-  '/privacy': ['Политика обработки данных | Memora Solutions', 'Какие данные обрабатывает Memora Solutions, для каких целей и как управлять своими данными.'],
-};
+    || (['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
+        && new URLSearchParams(window.location.search).has('admin')));
 
 function setMeta(selector, attributes, content) {
   let element = document.head.querySelector(selector);
@@ -58,16 +50,15 @@ function setMeta(selector, attributes, content) {
 
 function RouteMetadata() {
   const { pathname } = useLocation();
+  const { i18n } = useTranslation();
+  const language = i18n.language;
   useEffect(() => {
-    const canonicalPath = ['/travel-radar-3', '/travel-radar-4'].includes(pathname)
-      || pathname.startsWith('/travel-radar-v2/') ? '/travel-radar' : pathname;
-    const meta = ROUTE_META[canonicalPath];
-    const title = meta?.[0] || 'Страница не найдена | Memora Solutions';
-    const description = meta?.[1] || 'Перейдите к продуктам и сервисам Memora Solutions.';
-    const canonicalUrl = `https://memorasolutions.ru${meta ? canonicalPath : pathname}`;
+    const { title, description, canonicalUrl, indexed } = pageMetadata(pathname, language);
     document.title = title;
     setMeta('meta[name="description"]', { name: 'description' }, description);
-    setMeta('meta[name="robots"]', { name: 'robots' }, meta ? 'index,follow' : 'noindex,follow');
+    setMeta('meta[name="robots"]', { name: 'robots' }, indexed ? 'index,follow' : 'noindex,follow');
+    setMeta('meta[property="og:locale"]', { property: 'og:locale' }, language === 'en' ? 'en_US' : 'ru_RU');
+    setMeta('meta[property="og:locale:alternate"]', { property: 'og:locale:alternate' }, language === 'en' ? 'ru_RU' : 'en_US');
     setMeta('meta[property="og:title"]', { property: 'og:title' }, title);
     setMeta('meta[property="og:description"]', { property: 'og:description' }, description);
     setMeta('meta[property="og:url"]', { property: 'og:url' }, canonicalUrl);
@@ -75,7 +66,7 @@ function RouteMetadata() {
     setMeta('meta[name="twitter:description"]', { name: 'twitter:description' }, description);
     const canonical = document.head.querySelector('link[rel="canonical"]');
     if (canonical) canonical.setAttribute('href', canonicalUrl);
-  }, [pathname]);
+  }, [pathname, language]);
   return null;
 }
 
@@ -94,6 +85,7 @@ function PageTransition({ children, immediate = false }) {
 
 function AnimatedRoutes() {
   const location = useLocation();
+  const radar = { pathname: '/travel-radar', search: location.search, hash: location.hash };
 
   return (
     <AnimatePresence mode="wait">
@@ -102,13 +94,13 @@ function AnimatedRoutes() {
         <Route path="/products" element={<PageTransition><HomePage /></PageTransition>} />
         <Route path="/travel-radar" element={<PageTransition><TravelRadar3Page /></PageTransition>} />
         {/* Preserve old bookmarks without exposing multiple competing versions. */}
-        <Route path="/travel-radar-3" element={<Navigate to="/travel-radar" replace />} />
-        <Route path="/travel-radar-4" element={<Navigate to="/travel-radar" replace />} />
-        <Route path="/travel-radar-v2/*" element={<Navigate to="/travel-radar" replace />} />
+        <Route path="/travel-radar-3" element={<Navigate to={radar} replace />} />
+        <Route path="/travel-radar-4" element={<Navigate to={radar} replace />} />
+        <Route path="/travel-radar-v2/*" element={<Navigate to={radar} replace />} />
         <Route path="/wallet" element={<PageTransition><WalletPage /></PageTransition>} />
         <Route path="/bday-bot" element={<PageTransition><BdayBotPage /></PageTransition>} />
         <Route path="/kanban" element={<PageTransition><KanbanPage /></PageTransition>} />
-        <Route path="/creator" element={<Navigate to="/" replace />} />
+        <Route path="/creator" element={<Navigate to={{ pathname: '/', search: location.search, hash: location.hash }} replace />} />
         <Route path="/pomodoro" element={<PageTransition><PomodoroPage /></PageTransition>} />
         <Route path="/attention-lab" element={<PageTransition><AttentionLabPage /></PageTransition>} />
         <Route path="/privacy" element={<PageTransition><PrivacyPage /></PageTransition>} />
@@ -123,35 +115,21 @@ function AnimatedRoutes() {
 }
 
 function ScrollToTop() {
-  const { pathname, hash } = useLocation();
-  useEffect(() => {
-    if (!hash) {
-      window.scrollTo(0, 0);
-      return undefined;
-    }
-
-    let attempts = 0;
-    let timer;
-    const scrollToAnchor = () => {
-      const target = document.getElementById(decodeURIComponent(hash.slice(1)));
-      if (target) {
-        // Cross-route layout changes can move a smooth scroll's destination.
-        target.scrollIntoView({ block: 'start', behavior: 'instant' });
-        return;
-      }
-      attempts += 1;
-      if (attempts < 20) timer = window.setTimeout(scrollToAnchor, 100);
-    };
-    scrollToAnchor();
-    return () => window.clearTimeout(timer);
-  }, [pathname, hash]);
+  const location = useLocation();
+  const anchor = routeAnchor(location);
+  useEffect(() => scrollToRouteAnchor(anchor), [location.pathname, anchor]);
   return null;
+}
+
+function PageBoundary({ children }) {
+  const { pathname } = useLocation();
+  return <ErrorBoundary resetKey={pathname}>{children}</ErrorBoundary>;
 }
 
 function SiteAmbience() {
   const { pathname } = useLocation();
   // Keep the data studies visually quiet and stop decorative background work.
-  return pathname === '/attention-lab' ? null : <GoldParticles />;
+  return pathname.replace(/\/+$/, '') === '/attention-lab' ? null : <GoldParticles />;
 }
 
 function GlobalLoaderHider() {
@@ -196,13 +174,13 @@ export default function App() {
         <RouteMetadata />
         <SiteAmbience />
         <Header />
-        <ErrorBoundary>
+        <PageBoundary>
           <Suspense fallback={<LoadingFallback />}>
             <main className="app__main">
               <AnimatedRoutes />
             </main>
           </Suspense>
-        </ErrorBoundary>
+        </PageBoundary>
       </div>
     </BrowserRouter>
   );

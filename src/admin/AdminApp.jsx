@@ -30,7 +30,14 @@ const SECTIONS = [
 
 export default function AdminApp() {
     const [active, setActive] = useState('overview');
+    const [pendingWork, setPendingWork] = useState(false);
     const Current = SECTIONS.find(s => s.id === active)?.Component ?? Overview;
+    const selectSection = id => {
+        if (id === active) return;
+        if (pendingWork && !window.confirm('Есть черновики или незавершённое сохранение. Перейти в другой раздел и потерять несохранённые изменения?')) return;
+        setPendingWork(false);
+        setActive(id);
+    };
 
     return (
         <div className="admin-root min-h-screen bg-bg text-ink text-ui">
@@ -50,7 +57,7 @@ export default function AdminApp() {
                     {SECTIONS.map(({ id, label, icon: Icon }) => (
                         <button
                             key={id}
-                            onClick={() => setActive(id)}
+                            onClick={() => selectSection(id)}
                             className={[
                                 'flex items-center gap-2.5 rounded-control px-3 py-2.5 text-left text-ui transition-colors border-none cursor-pointer',
                                 active === id
@@ -72,7 +79,7 @@ export default function AdminApp() {
                 </nav>
 
                 <main className="admin-main min-w-0 flex-1">
-                    <Current />
+                    <Current onPendingChange={setPendingWork} />
                 </main>
             </div>
         </div>

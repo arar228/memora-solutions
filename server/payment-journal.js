@@ -9,7 +9,8 @@ import {
 export function createPaymentJournal({ read, write, provider, processPayment, buildBody, now = Date.now }) {
   const readSubscription = async id => (await read()).find(item => item.id === id);
 
-  async function prepare(id, { kind, method, cycleEnd = null }) {
+  async function prepare(id, { kind, method, cycleEnd = null, consent = false }) {
+    if (kind === 'initial' && method === 'recurring' && consent !== true) throw new Error('CONSENT_REQUIRED');
     let result;
     let failure;
     await write(items => items.map(item => {
@@ -25,7 +26,7 @@ export function createPaymentJournal({ read, write, provider, processPayment, bu
       if (item.pendingPaymentId) { failure = 'PAYMENT_IN_PROGRESS'; return item; }
       if (kind === 'initial') {
         if (!item.telegramChatId) { failure = 'TELEGRAM_NOT_CONNECTED'; return item; }
-        if (item.status === 'active' && Date.parse(item.currentPeriodEnd) > now()) {
+        if (['active', 'canceling'].includes(item.status) && Date.parse(item.currentPeriodEnd) > now()) {
           failure = 'ALREADY_ACTIVE'; return item;
         }
         // Legacy initial attempts had no pre-POST marker. We cannot infer that
@@ -49,6 +50,11 @@ export function createPaymentJournal({ read, write, provider, processPayment, bu
       result = newPaymentRequest(buildBody(item, kind, method), { kind, method, cycleEnd, now: now() });
       return {
         ...item, paymentJournalVersion: 1, paymentRequest: result,
+        ...(kind === 'initial' ? {
+          autoRenew: method === 'recurring',
+          consentAt: method === 'recurring' ? result.createdAt : null,
+          paymentMethodId: null,
+        } : {}),
         paymentRequestHistory: current
           ? [...(item.paymentRequestHistory || []), requestSummary(current)].slice(-120)
           : item.paymentRequestHistory || [],

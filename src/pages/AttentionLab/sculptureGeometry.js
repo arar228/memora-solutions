@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-export function createTunnelGeometries() {
+export function createTunnelGeometries(lightweight = false) {
   const panelOutline = new THREE.Shape();
   panelOutline.moveTo(-.5, -.5);
   for (const [x, y] of [[.35, -.5], [.5, -.35], [.5, .25], [.2, .5], [-.5, .5]]) panelOutline.lineTo(x, y);
@@ -11,10 +11,10 @@ export function createTunnelGeometries() {
   // An architectural unit, a continuous original sculpture and sparse dust.
   const geometries = [
     new THREE.BoxGeometry(1, 1, 1),
-    new THREE.TorusKnotGeometry(.64, .13, 160, 20, 2, 3),
+    new THREE.TorusKnotGeometry(.64, .13, lightweight ? 80 : 160, lightweight ? 12 : 20, 2, 3),
     new THREE.IcosahedronGeometry(.16, 2),
     // Main structural edges catch a restrained highlight; fine strips stay lightweight.
-    new RoundedBoxGeometry(1, 1, 1, 1, .025),
+    lightweight ? new THREE.BoxGeometry(1, 1, 1) : new RoundedBoxGeometry(1, 1, 1, 1, .025),
     panel,
     new THREE.OctahedronGeometry(1, 0),
     new THREE.TorusGeometry(.82, .065, 8, 6),

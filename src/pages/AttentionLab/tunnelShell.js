@@ -53,7 +53,7 @@ export function shellAnchor(cell, u, v, inset = false) {
 // Three contiguous groups: machined rim, bevel return, inset plate. Their
 // different roughness values provide depth without high-frequency noise.
 export function createTunnelShell(cells = createShellLayout(), curveSegments = 48) {
-  const segments = curveSegments === 24 ? 24 : 48;
+  const segments = [12, 24, 48].includes(curveSegments) ? curveSegments : 48;
   const faces = [[], [], []];
   const anchors = [];
   const register = anchor => { anchors.push(anchor); return anchors.length - 1; };

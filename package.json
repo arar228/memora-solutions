@@ -20,6 +20,7 @@
         "test:deals": "node scripts/test-parse-deals.js",
         "test:payments": "node scripts/test-travel-payments.js",
         "test:reliability": "node scripts/test-reliability.mjs",
+        "test:build": "node --experimental-vm-modules --test tests/site-build.check.mjs",
         "validate-feeds": "node scripts/validate-feeds.js"
     },
     "dependencies": {

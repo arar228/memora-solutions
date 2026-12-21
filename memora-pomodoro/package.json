@@ -4,6 +4,9 @@
     "description": "Minimalist cross-platform Pomodoro timer by Memora Solutions",
     "author": "Memora Solutions <s.maklakov@armk.pro>",
     "license": "MIT",
+    "engines": {
+        "node": ">=22.12.0"
+    },
     "main": "dist/main/index.js",
     "scripts": {
         "dev": "electron-vite dev",
@@ -41,6 +44,12 @@
     "overrides": {
         "@babel/core": "7.29.7",
         "nanoid": "3.3.18",
-        "postcss": "8.5.26"
+        "postcss": "8.5.26",
+        "tar@^7": "8.1.10",
+        "semver@^7": "7.8.6",
+        "semver@^6": "6.3.2",
+        "@electron/asar": "4.3.4",
+        "@electron/universal": "3.0.6",
+        "minimatch@^10": "11.0.19"
     }
 }

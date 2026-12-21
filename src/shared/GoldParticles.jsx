@@ -13,9 +13,16 @@ export default function GoldParticles() {
             && window.matchMedia
             && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (reduceMotion) return;
+        // Preserve the page's main interaction budget on phones and small-memory
+        // devices; the particle layer is decorative rather than navigation.
+        if (navigator.connection?.saveData || window.matchMedia?.('(pointer: coarse)').matches
+            || (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4)
+            || (navigator.deviceMemory > 0 && navigator.deviceMemory <= 4)) return;
 
         const ctx = canvas.getContext('2d');
+        if (!ctx) return;
         let animId = null;
+        let lastFrame = 0;
         const particles = [];
 
         // Size from the actual viewport. The old version read canvas.offsetWidth
@@ -24,11 +31,15 @@ export default function GoldParticles() {
         const resize = () => {
             const w = window.innerWidth;
             const h = window.innerHeight;
-            const changed = canvas.width !== w || canvas.height !== h;
+            if (!w || !h || (canvas.width === w && canvas.height === h && particles.length)) return;
+            for (const particle of particles) {
+                particle.x *= w / canvas.width;
+                particle.y *= h / canvas.height;
+            }
             canvas.width = w;
             canvas.height = h;
             // (Re)seed only when we first get real dimensions or the size changed.
-            if (changed && particles.length === 0) {
+            if (particles.length === 0) {
                 for (let i = 0; i < 50; i++) {
                     particles.push({
                         x: Math.random() * w,
@@ -44,19 +55,22 @@ export default function GoldParticles() {
         resize();
         window.addEventListener('resize', resize);
 
-        const draw = () => {
+        const draw = now => {
+            animId = requestAnimationFrame(draw);
+            if (now - lastFrame < 32) return;
+            const step = Math.min(3, (now - lastFrame) * 0.06);
+            lastFrame = now;
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             particles.forEach(p => {
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
                 ctx.fillStyle = `rgba(6, 182, 212, ${p.opacity})`;
                 ctx.fill();
-                p.x += p.dx;
-                p.y += p.dy;
+                p.x += p.dx * step;
+                p.y += p.dy * step;
                 if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
                 if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
             });
-            animId = requestAnimationFrame(draw);
         };
 
         const start = () => { if (animId === null) animId = requestAnimationFrame(draw); };
@@ -75,5 +89,5 @@ export default function GoldParticles() {
             document.removeEventListener('visibilitychange', onVisibility);
         };
     }, []);
-    return <canvas ref={canvasRef} className="global-particles" />;
+    return <canvas ref={canvasRef} className="global-particles" aria-hidden="true" />;
 }

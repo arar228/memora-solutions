@@ -55,6 +55,32 @@
 
 .question-workspace {
     margin-bottom: 48px;
+    min-height: 680px;
+}
+
+.question-workspace .memora-chat {
+    min-height: 680px;
+    --chat-faint: #b5b6be;
+    --chat-muted: #b5b6be;
+}
+
+.question-workspace .memora-chat__messages {
+    min-height: 140px;
+}
+
+.question-workspace .memora-chat__tabs button,
+.question-workspace .memora-chat__composer button,
+.question-workspace .memora-chat__composer input:not([type="checkbox"]) {
+    min-height: 44px;
+}
+
+.question-workspace .memora-chat__status {
+    flex-wrap: wrap;
+    line-height: 1.3;
+}
+
+.question-workspace .memora-chat__status strong {
+    white-space: normal;
 }
 
 .question-archive {

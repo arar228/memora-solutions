@@ -20,6 +20,9 @@ const DATABASE_URL = process.env.ADMIN_DATABASE_URL
   || process.env.DATABASE_PUBLIC_URL
   || '';
 
+// Local previews may use memory. Production must acknowledge only durable writes.
+export const canStoreMessages = Boolean(DATABASE_URL) || process.env.NODE_ENV !== 'production';
+
 const memory = new Map([
   ['pomodoro_tokens', DEFAULT_POMODORO_TOKENS],
   ['kanban_tasks', []],
@@ -100,6 +103,25 @@ export async function getState(key, fallback = null) {
   );
   if (!result.rowCount) return fallback;
   return result.rows[0].value;
+}
+
+// Check the database on every poll, including changes made by other workers.
+// The version and value come from the same statement snapshot. An unchanged
+// row does not require transferring/deserialising a potentially large JSONB.
+export async function readStateSnapshot(key, fallback, previous) {
+  if (!await ensureStore()) return { key, value: memory.get(key) ?? fallback };
+  const known = previous?.key === key ? previous.version : null;
+  const result = await pool.query(`
+    SELECT version, CASE WHEN version IS DISTINCT FROM $2::text THEN value END AS value
+    FROM (
+      SELECT xmin::text || ':' || updated_at::text AS version, value
+      FROM memora_admin_state WHERE key = $1
+    ) AS state
+  `, [key, known ?? null]);
+  const row = result.rows[0];
+  if (!row) return { key, value: fallback };
+  if (known && known === row.version) return previous;
+  return { key, version: row.version, value: row.value };
 }
 
 export async function setState(key, value) {

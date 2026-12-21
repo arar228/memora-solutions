@@ -105,11 +105,9 @@ function stronglyConnected(graph) {
   return components;
 }
 
-test('browser source keeps its documented cross-runtime import list', async () => {
+test('browser source uses no imports from other runtimes or mutable public data', async () => {
   const src = resolve(repo, 'src');
-  assert.deepEqual(await importsOutside(await sourceFiles(src), src), [
-    'src/pages/TravelRadar3/TravelRadar3Page.jsx -> ../../../public/hot-deals.json',
-  ]);
+  assert.deepEqual(await importsOutside(await sourceFiles(src), src), []);
 });
 
 test('server cross-directory imports stay limited to the documented migration list', async () => {
@@ -121,6 +119,7 @@ test('server cross-directory imports stay limited to the documented migration li
     'server/travel-radar-service.js -> ../scripts/fetch-tours.js',
     'server/travel-radar-service.js -> ../scripts/parse-deals.js',
     'server/travel-radar-service.js -> ../scripts/travel-affiliate-links.js',
+    'server/travel-radar-service.js -> ../src/data/travelDeals.js',
   ]);
 });
 

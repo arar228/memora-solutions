@@ -24,11 +24,12 @@ jobs:
 
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: memora-pomodoro/package-lock.json
 
-      - run: npm ci
+      - run: npm ci --omit=peer
+      - run: npm audit --audit-level=high
       - run: npm run dist:win -- --publish never
 
       - name: Create SHA-256 manifest
@@ -45,4 +46,4 @@ jobs:
           RELEASE_TAG: ${{ inputs.tag }}
         run: |
           gh release view "$RELEASE_TAG" >/dev/null 2>&1 || gh release create "$RELEASE_TAG" --title "Memora Pomodoro $RELEASE_TAG" --generate-notes
-          gh release upload "$RELEASE_TAG" release/Memora-Pomodoro-Setup.exe release/SHA256SUMS.txt --clobber
+          gh release upload "$RELEASE_TAG" release/Memora-Pomodoro-Setup.exe release/SHA256SUMS.txt

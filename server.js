@@ -41,12 +41,13 @@ import {
   updateBdaySubscription,
 } from './server/bday-store.js';
 import {
-  KANBAN_BOARD_KEY,
   KANBAN_MESSAGE_MODES,
   appendKanbanMessage,
+  boardRevision,
   deleteKanbanMessage,
   getKanbanBoard,
   getKanbanMessages,
+  saveKanbanBoard,
   validClientId,
   validateKanbanBoard,
 } from './server/kanban-store.js';
@@ -100,6 +101,7 @@ const MIME = {
   '.webm': 'video/webm',
   '.wav': 'audio/wav',
   '.txt': 'text/plain; charset=utf-8',
+  '.sha256': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
 };
 
@@ -116,7 +118,9 @@ function builtInlineScriptHashes() {
     try {
       const html = readFileSync(document, 'utf8');
       for (const match of html.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)) {
-        hashes.add(`'sha256-${createHash('sha256').update(match[1]).digest('base64')}'`);
+        // HTML parsing normalizes both CRLF and CR before the browser checks CSP.
+        const source = match[1].replace(/\r\n?/g, '\n');
+        hashes.add(`'sha256-${createHash('sha256').update(source).digest('base64')}'`);
       }
     } catch {
       // Optional embedded applications may be absent in a partial development build.
@@ -416,23 +420,39 @@ async function handleAdminApi(req, res, pathname, url) {
   }
 
   if (pathname === '/api/admin/kanban/board') {
+    if (req.method === 'GET') {
+      const board = await getKanbanBoard();
+      return sendJson(res, 200, { board, revision: boardRevision(board) });
+    }
     if (req.method !== 'PUT') {
-      return sendJson(res, 405, { error: 'Method not allowed' }, { Allow: 'PUT' });
+      return sendJson(res, 405, { error: 'Method not allowed' }, { Allow: 'GET, PUT' });
     }
     if (!mutationIsSameOrigin(req)) {
       return sendJson(res, 403, { error: 'Проверка источника запроса не пройдена' });
     }
     let body;
     try {
-      body = await readJson(req);
+      body = await readJson(req, 5 * 1024 * 1024);
     } catch (error) {
       return sendJson(res, error.message === 'PAYLOAD_TOO_LARGE' ? 413 : 400, {
         error: error.message === 'PAYLOAD_TOO_LARGE' ? 'Запрос слишком большой' : 'Некорректный JSON',
       });
     }
-    const board = validateKanbanBoard(body.board);
+    const board = validateKanbanBoard(body?.board);
     if (!board) return sendJson(res, 400, { error: 'Некорректная доска или превышен лимит колонок' });
-    return sendJson(res, 200, await setState(KANBAN_BOARD_KEY, board));
+    try {
+      return sendJson(res, 200, await saveKanbanBoard(board, body.revision));
+    } catch (error) {
+      if (error.message === 'BOARD_CONFLICT') {
+        return sendJson(res, 409, { error: 'Доска изменилась в другом окне. Скопируйте свои правки и обновите доску.' });
+      }
+      if (error.message === 'STORAGE_UNAVAILABLE') return sendJson(res, 503, { error: 'Хранилище задач недоступно.' });
+      throw error;
+    }
+  }
+
+  if (pathname === '/api/admin/kanban/messages' && req.method === 'GET') {
+    return sendConversation(res, url, await getKanbanMessages('general', '', true));
   }
 
   if (pathname === '/api/admin/kanban/messages' && req.method === 'POST') {
@@ -442,13 +462,17 @@ async function handleAdminApi(req, res, pathname, url) {
     try {
       const body = await readJson(req, 16 * 1024);
       const message = await appendKanbanMessage({
-        mode: body.mode,
-        conversationId: body.conversationId,
-        text: body.text,
+        mode: body?.mode,
+        conversationId: body?.conversationId,
+        text: body?.text,
         author: 'manager',
+        submissionId: body?.submissionId,
       });
       return sendJson(res, 201, { message });
     } catch (error) {
+      if (error.message === 'STORAGE_UNAVAILABLE') {
+        return sendJson(res, 503, { error: 'Хранилище сообщений временно недоступно.' });
+      }
       const invalid = ['INVALID_MODE', 'INVALID_CLIENT', 'INVALID_MESSAGE'].includes(error.message);
       if (!invalid && error.message !== 'PAYLOAD_TOO_LARGE') console.error('Kanban admin reply:', error);
       return sendJson(res, invalid || error.message === 'PAYLOAD_TOO_LARGE' ? 400 : 500, {
@@ -462,7 +486,8 @@ async function handleAdminApi(req, res, pathname, url) {
     if (!mutationIsSameOrigin(req)) {
       return sendJson(res, 403, { error: 'Проверка источника запроса не пройдена' });
     }
-    return sendJson(res, 200, await deleteKanbanMessage(kanbanMessageMatch[1]));
+    await deleteKanbanMessage(kanbanMessageMatch[1]);
+    return sendJson(res, 200, { deleted: true });
   }
 
   const match = pathname.match(/^\/api\/admin\/state\/(pomodoro_tokens|kanban_tasks)$/);
@@ -531,28 +556,57 @@ function requireAuth(res) {
     : 'Админка не настроена: задайте переменную окружения ADMIN_PASSWORD');
 }
 
-async function sendFile(res, path, status = 200) {
-  const info = await stat(path);
-  // Read small responses before committing headers. A read failure can still
-  // produce a normal error response instead of corrupting an in-flight one.
-  const body = res.req?.method !== 'HEAD' && info.size <= 1024 * 1024
-    ? await readFile(path)
-    : null;
-  if (res.destroyed || res.writableEnded) return;
+async function sendFile(res, path, status = 200, info) {
+  info ??= await stat(path);
   const ext = extname(path).toLowerCase();
   const normalizedPath = path.replaceAll('\\', '/');
   const immutable = ext !== '.html'
     && (normalizedPath.includes('/static/') || normalizedPath.includes('/assets/'));
   const etag = `W/"${info.size.toString(16)}-${Math.floor(info.mtimeMs).toString(16)}"`;
-  res.writeHead(status, {
+  const headers = {
     'Content-Type': MIME[ext] || 'application/octet-stream',
-    'Content-Length': info.size,
     'Cache-Control': immutable ? 'public, max-age=31536000, immutable' : 'no-cache',
     'Last-Modified': info.mtime.toUTCString(),
     ETag: etag,
     'Accept-Ranges': 'bytes',
     'X-Content-Type-Options': 'nosniff',
-  });
+  };
+  const req = res.req;
+  const conditional = req.headers['if-none-match'];
+  const modifiedSince = Date.parse(req.headers['if-modified-since']);
+  const same = conditional
+    ? conditional.split(',').some(tag => tag.trim() === '*' || tag.trim().replace(/^W\//, '') === etag.slice(2))
+    : Number.isFinite(modifiedSince) && Math.floor(info.mtimeMs / 1000) * 1000 <= modifiedSince;
+  if (status === 200 && same) {
+    res.writeHead(304, headers);
+    return res.end();
+  }
+
+  // Support a single byte range for media seeking/resumable downloads.
+  // A weak ETag is never a valid If-Range validator.
+  const ifRange = req.headers['if-range'];
+  const range = status === 200 && req.method === 'GET' && (!ifRange || ifRange === headers['Last-Modified'])
+    && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+  let start = 0;
+  let end = info.size - 1;
+  if (range && (range[1] || range[2])) {
+    start = range[1] ? Number(range[1]) : Math.max(0, info.size - Number(range[2]));
+    if (range[1] && range[2]) end = Math.min(end, Number(range[2]));
+    if (start > end || start >= info.size) {
+      res.writeHead(416, { 'Content-Range': 'bytes */' + info.size });
+      return res.end();
+    }
+    status = 206;
+    headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + info.size;
+  }
+
+  // Read small responses before committing headers so failures can still be
+  // reported. Cache hits above bypass file reads entirely.
+  const body = req.method !== 'HEAD' && info.size <= 1024 * 1024
+    ? (await readFile(path)).subarray(start, end + 1)
+    : null;
+  if (res.destroyed || res.writableEnded) return;
+  res.writeHead(status, { ...headers, 'Content-Length': end - start + 1 });
 
   if (res.req?.method === 'HEAD') {
     return res.end();
@@ -564,7 +618,7 @@ async function sendFile(res, path, status = 200) {
   if (body !== null) return res.end(body);
 
   res.flushHeaders();
-  await pipeline(createReadStream(path, { highWaterMark: 256 * 1024 }), res);
+  await pipeline(createReadStream(path, { highWaterMark: 256 * 1024, start, end }), res);
 }
 
 async function sendSpaIndex(res, status = 200) {
@@ -703,8 +757,8 @@ const TRAVEL_ERROR_STATUS = {
 async function handlePublicTravelApi(req, res, pathname) {
   if (pathname === '/api/travel/deals' && req.method === 'GET') {
     const feed = await getTravelFeed();
-    const { rawItems: _rawItems, ...publicFeed } = feed;
-    return sendJson(res, 200, publicFeed, { 'Cache-Control': 'public, max-age=60, stale-while-revalidate=300' });
+    if (!feed) return sendJson(res, 503, { code: 'FEED_UNAVAILABLE' }, { 'Retry-After': '60' });
+    return sendJson(res, 200, feed, { 'Cache-Control': 'public, max-age=60, stale-while-revalidate=300' });
   }
   if (pathname === '/api/travel/capabilities' && req.method === 'GET') {
     return sendJson(res, 200, travelCapabilities(), { 'Cache-Control': 'public, max-age=60' });
@@ -725,6 +779,9 @@ async function handlePublicTravelApi(req, res, pathname) {
     });
   }
 
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return sendJson(res, 400, { error: 'Ожидается объект JSON' });
+  }
   try {
     if (pathname === '/api/travel/telegram/webhook' && req.method === 'POST') {
       if (!checkWindowRate(travelWebhookTimestamps, `telegram:${requestIp(req)}`, 120, 5 * 60 * 1000)) {
@@ -762,7 +819,7 @@ async function handlePublicTravelApi(req, res, pathname) {
       const subscription = await getTravelSubscription(String(body.token || ''));
       return subscription
         ? sendJson(res, 200, { subscription })
-        : sendJson(res, 404, { error: 'Подписка не найдена' });
+        : sendJson(res, 404, { code: 'SUBSCRIPTION_NOT_FOUND', error: 'Подписка не найдена' });
     }
     if (!checkTravelMutationRate(req)) {
       return sendJson(res, 429, { error: 'Слишком много запросов. Попробуйте позднее.' }, { 'Retry-After': '900' });
@@ -775,6 +832,7 @@ async function handlePublicTravelApi(req, res, pathname) {
       return sendJson(res, 200, await createTravelCheckout(
         String(body.token || ''),
         String(body.paymentMethod || 'recurring'),
+        body.consent === true,
       ));
     }
     if (pathname === '/api/travel/subscriptions/settings') {
@@ -807,9 +865,20 @@ async function handlePublicTravelApi(req, res, pathname) {
       INVALID_TELEGRAM_SECRET: 'Forbidden',
     };
     return sendJson(res, status, {
+      code: TRAVEL_ERROR_STATUS[error.code || error.message] ? error.code || error.message : 'SERVER_ERROR',
       error: error.publicMessage || messages[error.code || error.message] || 'Не удалось выполнить запрос',
     });
   }
+}
+
+// Message bodies are immutable. Fingerprint only the IDs visible to this reader
+// so idle polls don't repeatedly transfer the complete conversation.
+function sendConversation(res, url, messages) {
+  const revision = createHash('sha256').update(messages.map(m => m.id).join(',')).digest('hex');
+  if (url.searchParams.get('revision') === revision) {
+    return sendJson(res, 200, { revision, unchanged: true });
+  }
+  return sendJson(res, 200, { messages, revision });
 }
 
 async function handlePublicKanbanApi(req, res, pathname, url) {
@@ -833,9 +902,8 @@ async function handlePublicKanbanApi(req, res, pathname, url) {
       || (mode === 'personal' && !validClientId(clientId))) {
       return sendJson(res, 400, { error: 'Некорректный режим чата' });
     }
-    return sendJson(res, 200, {
-      messages: await getKanbanMessages(mode, clientId),
-    });
+    const messages = await getKanbanMessages(mode, clientId);
+    return sendConversation(res, url, messages);
   }
 
   if (req.method !== 'POST') {
@@ -854,8 +922,11 @@ async function handlePublicKanbanApi(req, res, pathname, url) {
     });
   }
 
-  const clientId = String(body.clientId || '');
-  const mode = String(body.mode || 'general');
+  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+    return sendJson(res, 400, { error: 'Некорректное сообщение' });
+  }
+  const clientId = body.clientId;
+  const mode = body.mode ?? 'general';
   const startedAt = Number(body.startedAt);
   if (!validClientId(clientId) || !KANBAN_MESSAGE_MODES.has(mode)) {
     return sendJson(res, 400, { error: 'Некорректные параметры сообщения' });
@@ -867,7 +938,7 @@ async function handlePublicKanbanApi(req, res, pathname, url) {
   if (body.website || !Number.isFinite(startedAt)
     || Date.now() - startedAt < 800
     || Date.now() - startedAt > 2 * 60 * 60 * 1000) {
-    return sendJson(res, 400, { error: 'Не удалось отправить сообщение' });
+    return sendJson(res, 400, { code: 'FORM_TIME', error: 'Проверьте время на устройстве и повторите отправку.' });
   }
 
   const rate = checkKanbanRate(req, clientId);
@@ -886,6 +957,8 @@ async function handlePublicKanbanApi(req, res, pathname, url) {
       text: body.text,
       name: body.name,
       author: 'visitor',
+      inquiry: body.inquiry,
+      submissionId: body.submissionId,
       privacyConsentAt: new Date().toISOString(),
     });
     recordKanbanMessage(rate);
@@ -895,7 +968,10 @@ async function handlePublicKanbanApi(req, res, pathname, url) {
     });
   } catch (error) {
     const invalid = ['INVALID_MODE', 'INVALID_CLIENT', 'INVALID_MESSAGE'].includes(error.message);
-    if (!invalid) console.error('Kanban message:', error);
+    if (!invalid) console.error('Kanban message:', error.code || error.message);
+    if (error.message === 'STORAGE_UNAVAILABLE') {
+      return sendJson(res, 503, { error: 'Приём сообщений временно недоступен' });
+    }
     return sendJson(res, invalid ? 400 : 500, {
       error: invalid ? 'Проверьте текст сообщения' : 'Не удалось сохранить сообщение',
     });
@@ -904,23 +980,15 @@ async function handlePublicKanbanApi(req, res, pathname, url) {
 
 const bootReportRate = new Map();
 
-function allowBootReport(req) {
-  const now = Date.now();
-  const ip = requestIp(req);
-  const recent = (bootReportRate.get(ip) || []).filter(timestamp => now - timestamp < 60_000);
-  if (recent.length >= 10) return false;
-  recent.push(now);
-  bootReportRate.set(ip, recent);
-  return true;
-}
-
-function bootReportField(value, limit) {
-  return String(value == null ? '' : value).replace(/[\r\n\t]+/g, ' ').slice(0, limit);
-}
+const bootReportTypes = new Set(['error', 'unhandledrejection', 'timeout', 'asset_source_failed', 'route_error']);
+const bootReportCodes = new Set(['stylesheet', 'timeout', 'module', 'network', 'resource', 'syntax', 'type']);
+const bootReportSources = new Set(['github', 'jsdelivr', 'origin', 'none']);
 
 function bootReportUrl(value) {
+  if (!value || typeof value !== 'string') return '';
   try {
-    const url = new URL(String(value || ''), PUBLIC_BASE_URL);
+    const url = new URL(value, PUBLIC_BASE_URL);
+    if (!['https:', 'http:'].includes(url.protocol)) return '';
     return `${url.origin}${url.pathname}`.slice(0, 500);
   } catch {
     return '';
@@ -934,8 +1002,9 @@ const KNOWN_SPA_PATHS = new Set([
 ]);
 
 function isKnownSpaPath(pathname, admin) {
+  pathname = pathname.replace(/\/+$/, '') || '/';
   if (admin) return pathname === '/' || pathname === '/admin';
-  return KNOWN_SPA_PATHS.has(pathname) || pathname.startsWith('/travel-radar-v2/');
+  return KNOWN_SPA_PATHS.has(pathname) || pathname === '/travel-radar-v2' || pathname.startsWith('/travel-radar-v2/');
 }
 
 const server = createServer(async (req, res) => {
@@ -944,7 +1013,10 @@ const server = createServer(async (req, res) => {
     const host = req.headers.host || '';
     const admin = isAdminHost(host);
     const url = new URL(req.url, `http://${host || 'localhost'}`);
-    let pathname = decodeURIComponent(url.pathname);
+    let pathname;
+    try { pathname = decodeURIComponent(url.pathname); }
+    catch { return sendJson(res, 400, { error: 'Некорректный адрес' }); }
+    if (pathname.includes('\0')) return sendJson(res, 400, { error: 'Некорректный адрес' });
 
     if (pathname === '/health') {
       const healthy = !isShuttingDown;
@@ -959,7 +1031,7 @@ const server = createServer(async (req, res) => {
     }
 
     if (pathname === '/api/client-boot' && req.method === 'POST') {
-      if (!allowBootReport(req)) {
+      if (!checkWindowRate(bootReportRate, requestIp(req), 10, 60_000)) {
         res.writeHead(204, { 'Cache-Control': 'no-store' });
         return res.end();
       }
@@ -969,15 +1041,15 @@ const server = createServer(async (req, res) => {
         console.error('[client-boot]', JSON.stringify({
           at: new Date().toISOString(),
           ip: requestIp(req),
-          type: bootReportField(body.type, 40),
-          detail: bootReportField(body.detail, 1000),
-          source: bootReportUrl(body.source),
+          type: bootReportTypes.has(body.type) ? body.type : 'unknown',
+          detail: bootReportCodes.has(body.detail) ? body.detail : 'unknown',
+          source: bootReportSources.has(body.source) ? body.source : bootReportUrl(body.source),
           href: bootReportUrl(body.href),
-          userAgent: bootReportField(body.userAgent, 1000),
+          userAgent: String(req.headers['user-agent'] || '').split(/[?#]/, 1)[0].slice(0, 500),
           online: Boolean(body.online),
         }));
-      } catch (error) {
-        console.error('[client-boot] malformed report:', error.message);
+      } catch {
+        console.error('[client-boot] malformed report');
       }
       res.writeHead(204, { 'Cache-Control': 'no-store' });
       return res.end();
@@ -1022,22 +1094,42 @@ const server = createServer(async (req, res) => {
       return res.end('Not found');
     }
 
+    if (pathname.startsWith('/api/')) return sendJson(res, 404, { error: 'Not found' });
+    if (!['GET', 'HEAD'].includes(req.method)) {
+      return sendJson(res, 405, { error: 'Method not allowed' }, { Allow: 'GET, HEAD' });
+    }
+    // Both directory URLs and direct links to generated pages must enter
+    // a known React route. The separate Pomodoro iframe owns its index.html.
+    if (!admin && pathname.endsWith('/index.html')) {
+      const route = pathname.slice(0, -'/index.html'.length) || '/';
+      if (KNOWN_SPA_PATHS.has(route)) {
+        res.writeHead(308, { Location: route + url.search, 'Cache-Control': 'no-cache' });
+        return res.end();
+      }
+    }
     // Защита от выхода за пределы dist (../../etc/passwd и подобное).
     const safePath = normalize(pathname).replace(/^(\.\.[/\\])+/, '');
     let filePath = join(DIST, safePath);
     if (!filePath.startsWith(DIST)) filePath = DIST;
 
+    let info;
     try {
-      const info = await stat(filePath);
-      if (info.isDirectory()) filePath = join(filePath, 'index.html');
-      await stat(filePath);
+      info = await stat(filePath);
+      if (info.isDirectory()) {
+        filePath = join(filePath, 'index.html');
+        info = await stat(filePath);
+      }
     } catch (error) {
       if (!['ENOENT', 'ENOTDIR'].includes(error.code)) throw error;
+      if (extname(pathname) && !isKnownSpaPath(pathname, admin)) {
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' });
+        return res.end('Not found');
+      }
       return await sendSpaIndex(res, isKnownSpaPath(pathname, admin) ? 200 : 404);
     }
     // Only lookup failures fall back to the SPA. Transfer errors must never
     // start a second response on a socket that has already received headers.
-    return await sendFile(res, filePath);
+    return await sendFile(res, filePath, 200, info);
   } catch (err) {
     if (req.aborted || res.destroyed || res.writableEnded) return;
     if (res.headersSent) {
@@ -1045,9 +1137,12 @@ const server = createServer(async (req, res) => {
       console.error('Response transfer failed:', err.code || err.name);
       return;
     }
+    if (err.message === 'STORAGE_UNAVAILABLE') {
+      return sendJson(res, 503, { error: 'Хранилище временно недоступно.' });
+    }
     res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Server error');
-    console.error(err);
+    console.error('Request failed:', err.code || err.name);
   }
 });
 

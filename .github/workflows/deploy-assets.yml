@@ -24,7 +24,7 @@ jobs:
       - name: Use Node.js
         uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -40,7 +40,7 @@ jobs:
       - name: Build production assets
         working-directory: memora-pomodoro
         run: |
-          npm ci
+          npm ci --omit=peer
           npx tsc --noEmit
           npm run build:web
         env:
@@ -50,6 +50,9 @@ jobs:
         run: npm run build
         env:
           VITE_ASSET_BASE: ./
+
+      - name: Check published routes, inline scripts and file delivery
+        run: npm run test:build
 
       - name: Publish immutable assets to CDN branch
         run: |

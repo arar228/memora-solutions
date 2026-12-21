@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
     ArrowRight,
@@ -24,28 +24,13 @@ import {
     X,
 } from 'lucide-react';
 import AnimatedSection from '../../shared/AnimatedSection';
-import { fmtPrice } from './helpers';
-import bundledTravelFeed from '../../../public/hot-deals.json';
+import { fmtPrice, formatDealDate } from './helpers';
+import { fetchTravelFeed, filterPlaceOptions, normalizePlaceQuery } from './travelFeed';
+import { activeAccess, statusDelay, subscriptionRequest, telegramPairingUrl } from './travelApi';
+import { readBrowserEntry, saveBrowserValue, removeBrowserValue } from '../../shared/browserStorage';
 import './TravelRadar3.css';
 
-const FEED_REQUEST_TIMEOUT_MS = 1_500;
-
-async function fetchTravelFeed() {
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), FEED_REQUEST_TIMEOUT_MS);
-
-    try {
-        const response = await fetch('/api/travel/deals', {
-            cache: 'no-cache',
-            headers: { Accept: 'application/json' },
-            signal: controller.signal,
-        });
-        if (!response.ok) throw new Error(`Travel feed HTTP ${response.status}`);
-        return await response.json();
-    } finally {
-        window.clearTimeout(timeout);
-    }
-}
+const TOKEN_KEY = 'memora_travel_subscription_token';
 
 const COPY = {
     ru: {
@@ -76,6 +61,9 @@ const COPY = {
         advertisement: 'Реклама',
         source: 'Источник',
         noDeals: 'Измените фильтры, чтобы увидеть подходящие предложения.',
+        feedError: 'Не удалось получить свежие предложения.',
+        retry: 'Обновить',
+        feedEmpty: 'Загляните позже за новыми предложениями.',
         found: 'предложений',
         foundShort: 'найдено',
         tableView: 'Таблица',
@@ -127,9 +115,13 @@ const COPY = {
         connect: 'Настроить уведомления',
         openTelegram: 'Подключить Telegram',
         telegramHint: 'Откройте бота и нажмите Start, затем вернитесь на эту страницу.',
+        telegramRefresh: 'Нажмите «Проверить подключение», чтобы получить ссылку на бота.',
         checkTelegram: 'Проверить подключение',
         checkingTelegram: 'Проверяем Telegram…',
         statusRefreshFailed: 'Статус не обновился. Проверьте соединение и повторите.',
+        createFailed: 'Сервер не подтвердил подключение. Проверьте данные и повторите.',
+        cancellationFailed: 'Отключение автопродления не подтверждено. Проверьте статус в Telegram командой /status.',
+        settingsFailed: 'Сохранение фильтров не подтверждено. Проверьте соединение и повторите.',
         sessionExpired: 'Ссылка подключения устарела. Настройте уведомления заново.',
         payRecurring: 'Картой · автопродление',
         paySbp: 'СБП · 30 дней',
@@ -143,6 +135,13 @@ const COPY = {
         cancellationScheduled: 'Доступ действует до конца периода · продление вручную',
         capabilitiesLoading: 'Проверяем подключение оплаты…',
         alertsUnavailable: 'Подключение оплаты требует проверки. Обновите страницу через минуту.',
+        storageRequired: 'Для возврата с оплаты нужен доступ к хранилищу браузера. Разрешите сохранение данных сайта и повторите.',
+        sessionOnly: 'Доступ к подписке сохранён в этой вкладке. Для управления через Telegram используйте /status и /cancel.',
+        checkPayment: 'Проверить статус',
+        reviewRequired: 'Платёж на проверке. Для уточнения свяжитесь с командой.',
+        paymentReturn: 'Проверяем статус оплаты. Доступ появится после подтверждения от ЮKassa.',
+        paymentUnknown: 'Для проверки оплаты откройте бота в Telegram и отправьте /status.',
+        paymentError: 'Не удалось получить подтверждение. Проверьте статус подписки перед повторной оплатой.',
         paymentNote: 'Карта с автопродлением или разовая оплата через СБП',
     },
     en: {
@@ -173,6 +172,9 @@ const COPY = {
         advertisement: 'Ad',
         source: 'Source',
         noDeals: 'Adjust the filters to see matching deals.',
+        feedError: 'Could not load current offers.',
+        retry: 'Refresh',
+        feedEmpty: 'Check back for new offers.',
         found: 'deals',
         foundShort: 'found',
         tableView: 'Table',
@@ -224,9 +226,13 @@ const COPY = {
         connect: 'Configure alerts',
         openTelegram: 'Connect Telegram',
         telegramHint: 'Open the bot and press Start, then return to this page.',
+        telegramRefresh: 'Select “Check connection” to get a new link to the bot.',
         checkTelegram: 'Check connection',
         checkingTelegram: 'Checking Telegram…',
         statusRefreshFailed: 'The status did not update. Check your connection and try again.',
+        createFailed: 'The connection was not confirmed. Check your details and try again.',
+        cancellationFailed: 'Cancellation was not confirmed. Check your subscription with /status in Telegram.',
+        settingsFailed: 'Your filters could not be saved. Check your connection and try again.',
         sessionExpired: 'The connection link has expired. Configure alerts again.',
         payRecurring: 'Card · auto-renewal',
         paySbp: 'SBP · 30 days',
@@ -240,6 +246,13 @@ const COPY = {
         cancellationScheduled: 'Access remains active until the period ends · manual renewal',
         capabilitiesLoading: 'Checking payment connection…',
         alertsUnavailable: 'The payment connection needs verification. Refresh the page in a minute.',
+        storageRequired: 'Allow site storage in this browser to keep subscription access after payment, then try again.',
+        sessionOnly: 'Access is saved in this tab. You can also use /status and /cancel in Telegram.',
+        checkPayment: 'Check status',
+        reviewRequired: 'Your payment is under review. Contact the team for details.',
+        paymentReturn: 'Checking payment status. Access starts after YooKassa confirms payment.',
+        paymentUnknown: 'Open the Telegram bot and send /status to check your payment.',
+        paymentError: 'Unable to confirm payment. Check your subscription status before trying again.',
         paymentNote: 'Card with auto-renewal or a one-time SBP payment',
     },
 };
@@ -297,27 +310,6 @@ function dateValue(value) {
     if (!value) return null;
     const timestamp = Date.parse(value);
     return Number.isFinite(timestamp) ? timestamp : null;
-}
-
-function formatDealDate(value, lang, { withTime = false } = {}) {
-    if (!value) return '';
-    const parsed = new Date(value);
-    if (Number.isNaN(parsed.getTime())) return '';
-
-    if (/^\d{4}-\d{2}$/.test(value)) {
-        return parsed.toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'en-US', {
-            month: 'short',
-            year: 'numeric',
-            timeZone: 'UTC',
-        });
-    }
-
-    return parsed.toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'en-US', {
-        day: 'numeric',
-        month: 'short',
-        ...(withTime ? { hour: '2-digit', minute: '2-digit' } : {}),
-        timeZone: /^\d{4}-\d{2}-\d{2}$/.test(value) ? 'UTC' : undefined,
-    });
 }
 
 function peopleInPrice(deal) {
@@ -391,19 +383,21 @@ function ExpandableDescription({ value, fallback, copy, variant = 'table' }) {
     const descriptionId = useId();
     const textRef = useRef(null);
 
-    useEffect(() => {
+    // Measure before the first paint. Adding "Read more" after scrolling to
+    // the subscription can otherwise push it down by an entire screen.
+    useLayoutEffect(() => {
         if (expanded) return undefined;
         const text = textRef.current;
         if (!text) return undefined;
         const measure = () => setCanExpand(text.scrollHeight > text.clientHeight + 1);
         measure();
-        const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
-        observer?.observe(text);
+        if (typeof ResizeObserver === 'function') {
+            const observer = new ResizeObserver(measure);
+            observer.observe(text);
+            return () => observer.disconnect();
+        }
         window.addEventListener('resize', measure);
-        return () => {
-            observer?.disconnect();
-            window.removeEventListener('resize', measure);
-        };
+        return () => window.removeEventListener('resize', measure);
     }, [content, expanded, variant]);
 
     return (
@@ -496,20 +490,14 @@ function useMobileLayout() {
     return mobile;
 }
 
-function normalizePlaceQuery(value) {
-    return String(value || '')
-        .toLocaleLowerCase('ru')
-        .replace(/ё/g, 'е')
-        .trim();
-}
-
 function PlaceCombobox({ value, onChange, options, label, copy }) {
     const selected = options.find((option) => option.value === value);
     const [query, setQuery] = useState(selected?.label || '');
     const [open, setOpen] = useState(false);
-    const [activeIndex, setActiveIndex] = useState(0);
+    const [activeIndex, setActiveIndex] = useState(-1);
     const listboxId = useId();
     const rootRef = useRef(null);
+    const scrollToChoice = useRef(false);
 
     useEffect(() => {
         setQuery(selected?.label || '');
@@ -523,30 +511,34 @@ function PlaceCombobox({ value, onChange, options, label, copy }) {
         return () => document.removeEventListener('pointerdown', close);
     }, []);
 
-    const normalized = normalizePlaceQuery(query);
-    const filtered = options
-        .filter((option) => !normalized || option.searchText.includes(normalized))
-        .slice(0, 18);
+    const filtered = useMemo(() => filterPlaceOptions(options, query), [options, query]);
+
+    useEffect(() => {
+        if (!open || !scrollToChoice.current || activeIndex < 0) return;
+        scrollToChoice.current = false;
+        const choice = document.getElementById(listboxId + '-' + activeIndex);
+        choice?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }, [activeIndex, open, listboxId]);
 
     const selectOption = (option) => {
         onChange(option.value);
         setQuery(option.label);
         setOpen(false);
-        setActiveIndex(0);
+        setActiveIndex(-1);
     };
 
     const handleInput = (event) => {
         const next = event.target.value;
         setQuery(next);
         setOpen(true);
-        setActiveIndex(0);
+        setActiveIndex(next.trim() ? 0 : -1);
         if (!next.trim()) onChange('all');
     };
 
     const handleBlur = () => {
         window.setTimeout(() => {
             if (rootRef.current?.contains(document.activeElement)) return;
-            const exact = options.find((option) => normalizePlaceQuery(option.label) === normalizePlaceQuery(query));
+            const exact = filtered.find((option) => normalizePlaceQuery(option.label) === normalizePlaceQuery(query));
             if (exact) selectOption(exact);
             else setQuery(selected?.label || '');
             setOpen(false);
@@ -554,18 +546,23 @@ function PlaceCombobox({ value, onChange, options, label, copy }) {
     };
 
     const handleKeyDown = (event) => {
-        if (event.key === 'ArrowDown') {
+        if (event.nativeEvent.isComposing) return;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
             event.preventDefault();
+            const down = event.key === 'ArrowDown';
             setOpen(true);
-            setActiveIndex((current) => Math.min(current + 1, Math.max(filtered.length - 1, 0)));
-        } else if (event.key === 'ArrowUp') {
-            event.preventDefault();
-            setActiveIndex((current) => Math.max(current - 1, 0));
+            scrollToChoice.current = true;
+            setActiveIndex(current => {
+                if (!filtered.length) return -1;
+                if (!open || current < 0) return down ? 0 : filtered.length - 1;
+                return Math.max(0, Math.min(current + (down ? 1 : -1), filtered.length - 1));
+            });
         } else if (event.key === 'Enter' && open && filtered[activeIndex]) {
             event.preventDefault();
             selectOption(filtered[activeIndex]);
         } else if (event.key === 'Escape') {
             setOpen(false);
+            setActiveIndex(-1);
             setQuery(selected?.label || '');
         }
     };
@@ -580,18 +577,20 @@ function PlaceCombobox({ value, onChange, options, label, copy }) {
                 placeholder={`${label}: ${copy.typeCity}`}
                 aria-label={label}
                 aria-autocomplete="list"
-                aria-controls={listboxId}
+                aria-controls={open ? listboxId : undefined}
+                aria-activedescendant={open && filtered[activeIndex] ? listboxId + '-' + activeIndex : undefined}
                 aria-expanded={open}
                 role="combobox"
                 autoComplete="off"
                 onChange={handleInput}
                 onFocus={() => setOpen(true)}
+                onClick={() => setOpen(true)}
                 onBlur={handleBlur}
                 onKeyDown={handleKeyDown}
             />
             <ChevronDown size={16} aria-hidden="true" />
             {open ? (
-                <div id={listboxId} className="travel-feed__place-options" role="listbox">
+                <div id={listboxId} className="travel-feed__place-options" role="listbox" aria-label={label}>
                     {filtered.length ? filtered.map((option, index) => {
                         const showGroup = option.group !== previousGroup;
                         previousGroup = option.group;
@@ -605,6 +604,8 @@ function PlaceCombobox({ value, onChange, options, label, copy }) {
                                 <button
                                     type="button"
                                     role="option"
+                                    tabIndex={-1}
+                                    id={listboxId + '-' + index}
                                     aria-selected={option.value === value}
                                     className={index === activeIndex ? 'is-active' : ''}
                                     onMouseDown={(event) => event.preventDefault()}
@@ -623,7 +624,7 @@ function PlaceCombobox({ value, onChange, options, label, copy }) {
     );
 }
 
-function DealCard({ deal, lang, copy }) {
+const DealCard = memo(function DealCard({ deal, lang, copy }) {
     const arrival = arrivalForDeal(deal);
     const departureLabel = formatDealDate(deal.departDate, lang);
     const arrivalLabel = formatDealDate(arrival?.value, lang);
@@ -663,7 +664,7 @@ function DealCard({ deal, lang, copy }) {
             </div>
 
             {publishedLabel ? (
-                <span className="travel-feed__card-published" title={new Date(deal.date).toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US')}>
+                <span className="travel-feed__card-published" title={formatDealDate(deal.date, lang, { full: true })}>
                     {copy.offerDate}: {publishedLabel}
                 </span>
             ) : null}
@@ -706,7 +707,88 @@ function DealCard({ deal, lang, copy }) {
             </div>
         </article>
     );
-}
+});
+
+const DealRow = memo(function DealRow({ deal, lang, copy }) {
+    const people = peopleInPrice(deal);
+    const arrival = arrivalForDeal(deal);
+    const description = cleanDescription(deal.text);
+    const routeLabel = `${deal.from?.name || copy.origin} — ${deal.to?.name || copy.destination}`;
+
+    return (
+        <tr>
+            <td className="travel-feed__city-cell">
+                <strong title={deal.from?.name}>{deal.from?.name || '—'}</strong>
+                {deal.from?.code ? <small>{deal.from.code}</small> : null}
+            </td>
+            <td className="travel-feed__city-cell">
+                <strong title={deal.to?.name}>{deal.to?.name || '—'}</strong>
+                {deal.to?.code ? <small>{deal.to.code}</small> : null}
+            </td>
+            <td className="travel-feed__date-cell">
+                {deal.departDate ? (
+                    <time dateTime={deal.departDate}>{formatDealDate(deal.departDate, lang)}</time>
+                ) : <span className="travel-feed__missing" title={copy.noDate}>—</span>}
+            </td>
+            <td className="travel-feed__date-cell">
+                {arrival ? (
+                    <time
+                        dateTime={arrival.value}
+                    >
+                        {formatDealDate(arrival.value, lang)}
+                    </time>
+                ) : <span className="travel-feed__missing" title={copy.noDate}>—</span>}
+            </td>
+            <td className="travel-feed__type-cell">
+                <DealTypeDetails deal={deal} copy={copy} />
+            </td>
+            <td className="travel-feed__people-cell">
+                {people ? formatPriceBasis(people, lang) : <span className="travel-feed__missing">—</span>}
+            </td>
+            <td className="travel-feed__table-price">{fmtPrice(deal.price, lang)}</td>
+            <td className="travel-feed__saving-cell">
+                {deal.savings ? (
+                    <>
+                        <strong>−{fmtPrice(deal.savings, lang)}</strong>
+                        {deal.discount ? <small>−{Math.round(deal.discount * 100)}%</small> : null}
+                    </>
+                ) : <span className="travel-feed__missing">—</span>}
+            </td>
+            <td className="travel-feed__description-cell">
+                <ExpandableDescription
+                    value={description}
+                    fallback={routeLabel}
+                    copy={copy}
+                />
+            </td>
+            <td className="travel-feed__published-cell">
+                {dateValue(deal.date) !== null ? (
+                    <time dateTime={deal.date} title={formatDealDate(deal.date, lang, { full: true })}>
+                        {formatDealDate(deal.date, lang, { withTime: true })}
+                    </time>
+                ) : <span className="travel-feed__missing">—</span>}
+            </td>
+            <td className="travel-feed__table-link-cell">
+                <div className="travel-feed__table-link-stack">
+                    <a
+                        href={deal.link}
+                        target="_blank"
+                        rel="noopener noreferrer sponsored"
+                        aria-label={`${copy.open}: ${routeLabel}`}
+                    >
+                        <span>{copy.tableOpen}</span>
+                        <ExternalLink size={14} aria-hidden="true" />
+                    </a>
+                    {deal.isAffiliate ? (
+                        <small className="travel-feed__affiliate-note">
+                            {copy.advertisement} · {deal.affiliateBrand}
+                        </small>
+                    ) : null}
+                </div>
+            </td>
+        </tr>
+    );
+});
 
 function DealTable({ deals, lang, copy, sort, onSort }) {
     const sortableHeader = (label, column, className = '') => {
@@ -749,86 +831,9 @@ function DealTable({ deals, lang, copy, sort, onSort }) {
                     </tr>
                 </thead>
                 <tbody>
-                    {deals.map((deal, index) => {
-                        const people = peopleInPrice(deal);
-                        const arrival = arrivalForDeal(deal);
-                        const description = cleanDescription(deal.text);
-                        const routeLabel = `${deal.from?.name || copy.origin} — ${deal.to?.name || copy.destination}`;
-
-                        return (
-                            <tr key={`${deal.link || `${deal.type}-${deal.source}-${deal.from?.code}-${deal.to?.code}-${deal.price}-${deal.date || ''}`}-${index}`}>
-                                <td className="travel-feed__city-cell">
-                                    <strong title={deal.from?.name}>{deal.from?.name || '—'}</strong>
-                                    {deal.from?.code ? <small>{deal.from.code}</small> : null}
-                                </td>
-                                <td className="travel-feed__city-cell">
-                                    <strong title={deal.to?.name}>{deal.to?.name || '—'}</strong>
-                                    {deal.to?.code ? <small>{deal.to.code}</small> : null}
-                                </td>
-                                <td className="travel-feed__date-cell">
-                                    {deal.departDate ? (
-                                        <time dateTime={deal.departDate}>{formatDealDate(deal.departDate, lang)}</time>
-                                    ) : <span className="travel-feed__missing" title={copy.noDate}>—</span>}
-                                </td>
-                                <td className="travel-feed__date-cell">
-                                    {arrival ? (
-                                        <time
-                                            dateTime={arrival.value}
-                                        >
-                                            {formatDealDate(arrival.value, lang)}
-                                        </time>
-                                    ) : <span className="travel-feed__missing" title={copy.noDate}>—</span>}
-                                </td>
-                                <td className="travel-feed__type-cell">
-                                    <DealTypeDetails deal={deal} copy={copy} />
-                                </td>
-                                <td className="travel-feed__people-cell">
-                                    {people ? formatPriceBasis(people, lang) : <span className="travel-feed__missing">—</span>}
-                                </td>
-                                <td className="travel-feed__table-price">{fmtPrice(deal.price, lang)}</td>
-                                <td className="travel-feed__saving-cell">
-                                    {deal.savings ? (
-                                        <>
-                                            <strong>−{fmtPrice(deal.savings, lang)}</strong>
-                                            {deal.discount ? <small>−{Math.round(deal.discount * 100)}%</small> : null}
-                                        </>
-                                    ) : <span className="travel-feed__missing">—</span>}
-                                </td>
-                                <td className="travel-feed__description-cell">
-                                    <ExpandableDescription
-                                        value={description}
-                                        fallback={routeLabel}
-                                        copy={copy}
-                                    />
-                                </td>
-                                <td className="travel-feed__published-cell">
-                                    {deal.date ? (
-                                        <time dateTime={deal.date} title={new Date(deal.date).toLocaleString(lang === 'ru' ? 'ru-RU' : 'en-US')}>
-                                            {formatDealDate(deal.date, lang, { withTime: true })}
-                                        </time>
-                                    ) : <span className="travel-feed__missing">—</span>}
-                                </td>
-                                <td className="travel-feed__table-link-cell">
-                                    <div className="travel-feed__table-link-stack">
-                                        <a
-                                            href={deal.link}
-                                            target="_blank"
-                                            rel="noopener noreferrer sponsored"
-                                            aria-label={`${copy.open}: ${routeLabel}`}
-                                        >
-                                            <span>{copy.tableOpen}</span>
-                                            <ExternalLink size={14} aria-hidden="true" />
-                                        </a>
-                                        {deal.isAffiliate ? (
-                                            <small className="travel-feed__affiliate-note">
-                                                {copy.advertisement} · {deal.affiliateBrand}
-                                            </small>
-                                        ) : null}
-                                    </div>
-                                </td>
-                            </tr>
-                        );
-                    })}
+                    {deals.map(deal => (
+                        <DealRow key={deal.rowId} deal={deal} copy={copy} lang={lang} />
+                    ))}
                 </tbody>
             </table>
         </div>
@@ -887,14 +892,18 @@ function filterValue(filter) {
     return !filter || filter.kind === 'all' ? 'all' : `${filter.kind}:${filter.value}`;
 }
 
-function TravelAlerts({ copy, lang, originOptions, destinationOptions, defaultOrigin, defaultDestination, dealType }) {
-    const reviewMode = useMemo(() => new URLSearchParams(window.location.search).get('autopay-review') === '1', []);
+function TravelAlerts({ copy, lang, originOptions, destinationOptions, defaultOrigin, defaultDestination, dealType, feedLoading, paymentReturn }) {
+    const [reviewRequested] = useState(() => new URLSearchParams(window.location.search).get('autopay-review') === '1');
     const [reviewAutoRenew, setReviewAutoRenew] = useState(true);
     const [reviewPeriodEnd] = useState(() => new Date(Date.now() + (30 * 24 * 60 * 60 * 1_000)).toISOString());
     const [capabilities, setCapabilities] = useState(null);
-    const [token, setToken] = useState(() => localStorage.getItem('memora_travel_subscription_token') || '');
+    const [session, setSession] = useState(() => readBrowserEntry(TOKEN_KEY));
+    const token = session?.value || '';
+    const sessionOnly = session?.area === 'sessionStorage';
+    const reviewMode = reviewRequested && !token && !paymentReturn;
+    const [capabilityAttempt, setCapabilityAttempt] = useState(0);
+    const [returning, setReturning] = useState(paymentReturn);
     const [subscription, setSubscription] = useState(null);
-    const [telegramUrl, setTelegramUrl] = useState('');
     const [form, setForm] = useState({
         origin: defaultOrigin,
         destination: defaultDestination,
@@ -909,9 +918,22 @@ function TravelAlerts({ copy, lang, originOptions, destinationOptions, defaultOr
     const [statusChecking, setStatusChecking] = useState(false);
     const [editing, setEditing] = useState(false);
     const [error, setError] = useState('');
+    const [checkoutError, setCheckoutError] = useState('');
+    const statusRequest = useRef(null);
+    const stepRef = useRef(null);
+    const previousStep = useRef('');
+    const followStep = useRef(false);
+    const [statusError, setStatusError] = useState(false);
+    const [touchedRoute, setTouchedRoute] = useState(false);
+
+    useEffect(() => {
+        if (token || touchedRoute) return;
+        setForm(current => ({ ...current, origin: defaultOrigin, destination: defaultDestination, dealType }));
+    }, [token, touchedRoute, defaultOrigin, defaultDestination, dealType]);
 
     useEffect(() => {
         let cancelled = false;
+        setCapabilities(null);
         let retryTimer;
         let controller;
         const loadCapabilities = async (attempt = 0) => {
@@ -924,6 +946,7 @@ function TravelAlerts({ copy, lang, originOptions, destinationOptions, defaultOr
                 });
                 if (!response.ok) throw new Error('CAPABILITIES_UNAVAILABLE');
                 const data = await response.json();
+                if (typeof data?.subscriptionsAvailable !== 'boolean') throw new Error('CAPABILITIES_UNAVAILABLE');
                 if (!cancelled) setCapabilities(data);
             } catch {
                 if (cancelled) return;
@@ -942,69 +965,87 @@ function TravelAlerts({ copy, lang, originOptions, destinationOptions, defaultOr
             controller?.abort();
             window.clearTimeout(retryTimer);
         };
-    }, []);
+    }, [capabilityAttempt]);
 
     const refreshSubscription = useCallback(async ({ silent = false } = {}) => {
-        if (!token) return null;
+        if (!token || reviewMode) return null;
+        statusRequest.current?.abort();
         const controller = new AbortController();
-        const timeout = window.setTimeout(() => controller.abort(), 8_000);
-        if (!silent) setStatusChecking(true);
+        statusRequest.current = controller;
+        setStatusChecking(!silent);
         try {
-            const response = await fetch('/api/travel/subscriptions/status', {
-                method: 'POST',
-                cache: 'no-store',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ token }),
-                signal: controller.signal,
-            });
-            const data = await response.json().catch(() => ({}));
-            if (response.status === 404) {
-                localStorage.removeItem('memora_travel_subscription_token');
-                setToken('');
+            const data = await subscriptionRequest('/status', { token }, { signal: controller.signal, timeoutMs: 8000 });
+            if (controller.signal.aborted) return null;
+            setStatusError(false);
+            setSubscription(data.subscription);
+            // A successful status read cannot confirm a failed filter edit or
+            // cancellation. Only resolve a checkout error on confirmed access.
+            if (activeAccess(data.subscription)) setCheckoutError('');
+            return data.subscription;
+        } catch (requestError) {
+            if (controller.signal.aborted) return null;
+            if (requestError.status === 404 && requestError.code === 'SUBSCRIPTION_NOT_FOUND') {
+                removeBrowserValue(TOKEN_KEY, token);
+                setSession(null);
                 setSubscription(null);
-                setTelegramUrl('');
+                setStatusError(false);
+                setCheckoutError('');
                 setError(copy.sessionExpired);
                 return null;
             }
-            if (!response.ok) throw new Error(data.error || copy.statusRefreshFailed);
-            setSubscription(data.subscription);
-            if (!silent) setError('');
-            return data.subscription;
-        } catch (requestError) {
-            if (!silent) {
-                setError(requestError.name === 'AbortError'
-                    ? copy.statusRefreshFailed
-                    : requestError.message || copy.statusRefreshFailed);
-            }
+            setStatusError(true);
             return null;
         } finally {
-            window.clearTimeout(timeout);
-            if (!silent) setStatusChecking(false);
+            if (statusRequest.current === controller) {
+                statusRequest.current = null;
+                setStatusChecking(false);
+            }
         }
-    }, [copy.sessionExpired, copy.statusRefreshFailed, token]);
+    }, [copy.sessionExpired, token, reviewMode]);
 
     useEffect(() => {
-        if (!token) return undefined;
-        let cancelled = false;
+        if (!token || busy || reviewMode) return;
         let timer;
-        const poll = async () => {
-            const next = await refreshSubscription({ silent: true });
-            if (cancelled || ['active', 'canceling', 'canceled', 'past_due'].includes(next?.status)) return;
-            timer = window.setTimeout(poll, 5_000);
+        let generation = 0;
+        let failures = 0;
+        let checks = 0;
+        let lastStatus;
+        const stop = () => {
+            generation++;
+            clearTimeout(timer);
+            statusRequest.current?.abort();
         };
-        const refreshWhenVisible = () => {
-            if (document.visibilityState === 'visible') refreshSubscription({ silent: true });
+        const poll = async () => {
+            stop();
+            if (document.hidden) return;
+            const current = generation;
+            const next = await refreshSubscription({ silent: true });
+            if (current !== generation) return;
+            if (next && next.status !== lastStatus) {
+                checks = 0;
+                lastStatus = next.status;
+            }
+            const delay = statusDelay(next, failures, checks, returning);
+            if (next) checks++;
+            failures = next ? 0 : Math.min(failures + 1, 4);
+            if (delay !== null) timer = setTimeout(poll, delay);
+        };
+        const resume = () => {
+            stop();
+            checks = 0;
+            if (!document.hidden) timer = setTimeout(poll, 120);
         };
         poll();
-        window.addEventListener('focus', refreshWhenVisible);
-        document.addEventListener('visibilitychange', refreshWhenVisible);
+        window.addEventListener('focus', resume);
+        window.addEventListener('online', resume);
+        document.addEventListener('visibilitychange', resume);
         return () => {
-            cancelled = true;
-            window.clearTimeout(timer);
-            window.removeEventListener('focus', refreshWhenVisible);
-            document.removeEventListener('visibilitychange', refreshWhenVisible);
+            stop();
+            window.removeEventListener('focus', resume);
+            window.removeEventListener('online', resume);
+            document.removeEventListener('visibilitychange', resume);
         };
-    }, [refreshSubscription, token]);
+    }, [busy, refreshSubscription, reviewMode, returning, token]);
 
     useEffect(() => {
         if (!subscription?.filters || editing) return;
@@ -1018,59 +1059,66 @@ function TravelAlerts({ copy, lang, originOptions, destinationOptions, defaultOr
         }));
     }, [editing, subscription?.filters]);
 
-    const submit = async () => {
+    const filters = () => ({
+        origin: filterPayload(form.origin),
+        destination: filterPayload(form.destination),
+        dealType: form.dealType,
+        maxPrice: form.maxPrice,
+        minDiscount: form.minDiscount,
+    });
+
+    const submit = async event => {
+        event.preventDefault();
+        if (busy || !form.privacyConsent || !form.email.trim()) return;
         setBusy(true);
         setError('');
         try {
-            const response = await fetch('/api/travel/subscriptions', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    email: form.email,
-                    consent: form.consent,
-                    privacyConsent: form.privacyConsent,
-                    filters: {
-                        origin: filterPayload(form.origin),
-                        destination: filterPayload(form.destination),
-                        dealType: form.dealType,
-                        maxPrice: form.maxPrice,
-                        minDiscount: form.minDiscount,
-                    },
-                }),
+            const data = await subscriptionRequest('', {
+                email: form.email.trim(), privacyConsent: form.privacyConsent, filters: filters(),
             });
-            const data = await response.json();
-            if (!response.ok) throw new Error(data.error);
-            localStorage.setItem('memora_travel_subscription_token', data.token);
-            setToken(data.token);
+            const storage = saveBrowserValue(TOKEN_KEY, data.token);
+            followStep.current = true;
+            if (storage === 'memory') setError(copy.storageRequired);
+            setSession({ value: data.token, area: storage });
             setSubscription(data.subscription);
-            setTelegramUrl(data.telegramUrl);
-        } catch (requestError) {
-            setError(requestError.message || 'Не удалось создать подписку');
+        } catch (err) {
+            setError(lang === 'ru' && err.code ? err.message : copy.createFailed);
         } finally {
             setBusy(false);
         }
     };
 
-    const checkout = async (paymentMethod) => {
+    const checkout = async paymentMethod => {
+        if (busy || (paymentMethod === 'recurring' && !form.consent)) return;
+        const area = saveBrowserValue(TOKEN_KEY, token);
+        if (area !== session?.area) setSession({ value: token, area });
+        setCheckoutError('');
+        if (area === 'memory') {
+            setError(copy.storageRequired);
+            return;
+        }
         setBusy(true);
         setError('');
         try {
-            const response = await fetch('/api/travel/subscriptions/checkout', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ token, paymentMethod }),
-            });
-            const data = await response.json();
-            if (!response.ok || !data.confirmationUrl) throw new Error(data.error || 'Платёж не создан');
-            window.location.assign(data.confirmationUrl);
-        } catch (requestError) {
-            setError(requestError.message || 'Не удалось перейти к оплате');
+            const data = await subscriptionRequest('/checkout', {
+                token, paymentMethod, consent: paymentMethod === 'recurring' && form.consent,
+            }, { timeoutMs: 45000 });
+            if (data.confirmationUrl) {
+                window.location.assign(data.confirmationUrl);
+                return;
+            }
+            followStep.current = true;
+            setReturning(true);
+        } catch (err) {
+            if (err.code === 'ALREADY_ACTIVE') setReturning(true);
+            else setCheckoutError(lang === 'ru' && err.code ? err.message : copy.paymentError);
+        } finally {
             setBusy(false);
         }
     };
 
     const cancel = async () => {
-        if (!window.confirm(copy.cancelRenewalConfirm)) return;
+        if (busy || !window.confirm(copy.cancelRenewalConfirm)) return;
         if (reviewMode) {
             setReviewAutoRenew(false);
             return;
@@ -1078,79 +1126,114 @@ function TravelAlerts({ copy, lang, originOptions, destinationOptions, defaultOr
         setBusy(true);
         setError('');
         try {
-            const response = await fetch('/api/travel/subscriptions/cancel', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ token }),
-            });
-            const data = await response.json();
-            if (!response.ok) throw new Error(data.error);
+            const data = await subscriptionRequest('/cancel', { token });
             setSubscription(data.subscription);
-        } catch (requestError) {
-            setError(requestError.message || 'Не удалось изменить подписку');
+        } catch (err) {
+            setError(lang === 'ru' && err.code ? err.message : copy.cancellationFailed);
         } finally {
             setBusy(false);
         }
     };
 
-    const saveSettings = async () => {
+    const saveSettings = async event => {
+        event.preventDefault();
+        if (busy) return;
         setBusy(true);
         setError('');
         try {
-            const response = await fetch('/api/travel/subscriptions/settings', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    token,
-                    filters: {
-                        origin: filterPayload(form.origin),
-                        destination: filterPayload(form.destination),
-                        dealType: form.dealType,
-                        maxPrice: form.maxPrice,
-                        minDiscount: form.minDiscount,
-                    },
-                }),
-            });
-            const data = await response.json();
-            if (!response.ok) throw new Error(data.error);
+            const data = await subscriptionRequest('/settings', { token, filters: filters() });
             setSubscription(data.subscription);
             setEditing(false);
-        } catch (requestError) {
-            setError(requestError.message || 'Не удалось сохранить фильтры');
+        } catch (err) {
+            setError(lang === 'ru' && err.code ? err.message : copy.settingsFailed);
         } finally {
             setBusy(false);
         }
     };
+
+    const filterFields = (
+        <>
+            {['origin', 'destination'].map(key => {
+                const options = key === 'origin' ? originOptions : destinationOptions;
+                const current = form[key];
+                const listed = current === 'all' || options.some(option => option.value === current);
+                return (
+                    <label key={key}><span>{copy[key]}</span>
+                        <select disabled={busy} value={current} onChange={event => {
+                            setTouchedRoute(true);
+                            setForm({ ...form, [key]: event.target.value });
+                        }}>
+                            <option value="all">{key === 'origin' ? copy.allOrigins : copy.allDestinations}</option>
+                            {!listed && <option value={current}>{filterPayload(current).value}</option>}
+                            {options.map(option => <option key={option.value} value={option.value}>{option.selectLabel}</option>)}
+                        </select>
+                    </label>
+                );
+            })}
+            <label><span>{copy.dealType}</span>
+                <select disabled={busy} value={form.dealType} onChange={event => {
+                    setTouchedRoute(true);
+                    setForm({ ...form, dealType: event.target.value });
+                }}>
+                    <option value="all">{copy.all}</option>
+                    <option value="flight">{copy.flights}</option>
+                    <option value="tour">{copy.tours}</option>
+                </select>
+            </label>
+            <label><span>{copy.maxPrice}</span>
+                <input type="number" disabled={busy} min="0" max="2000000" value={form.maxPrice}
+                    onChange={event => setForm({ ...form, maxPrice: event.target.value })} />
+            </label>
+            <label><span>{copy.minDiscount}</span>
+                <input type="number" disabled={busy} min="0" max="90" value={form.minDiscount}
+                    onChange={event => setForm({ ...form, minDiscount: event.target.value })} />
+            </label>
+        </>
+    );
 
     const displayedSubscription = reviewMode ? {
         status: 'active',
         autoRenew: reviewAutoRenew,
         currentPeriodEnd: reviewPeriodEnd,
     } : subscription;
-    const status = displayedSubscription?.status;
-    const isActive = ['active', 'canceling'].includes(status);
-    const connectTelegramUrl = telegramUrl || (capabilities?.telegramUsername && token
-        ? `https://t.me/${capabilities.telegramUsername}?start=radar_${token}`
-        : '');
+    const isActive = activeAccess(displayedSubscription);
+    const step = isActive ? 'active' : !subscription ? '' : subscription.telegramConnected ? 'payment' : 'telegram';
+    useEffect(() => {
+        const node = stepRef.current;
+        const previous = previousStep.current;
+        previousStep.current = step;
+        if (!node || !step || step === previous) return;
+        // After the long mobile form collapses, the next action can land above
+        // the viewport. Only follow the visitor's flow, never a distant poll.
+        const explicit = followStep.current;
+        followStep.current = false;
+        const bounds = node.getBoundingClientRect();
+        if (!explicit && (!previous || bounds.bottom < 0 || bounds.top > window.innerHeight)) return;
+        if (explicit) node.focus({ preventScroll: true });
+        if (bounds.top < 82 || bounds.bottom > window.innerHeight) {
+            node.scrollIntoView({ block: 'start', behavior: 'instant' });
+        }
+    }, [step]);
+    const connectTelegramUrl = telegramPairingUrl(subscription, capabilities?.telegramUsername);
     return (
-        <AnimatedSection delay={0.07}>
-            <section id="personal-radar" className="travel-alerts" aria-labelledby="travel-alerts-title">
+        <AnimatedSection delay={0.07} direction="fade">
+            <section id="personal-radar" data-anchor-pending={feedLoading} className={paymentReturn ? 'travel-alerts is-return' : 'travel-alerts'} aria-labelledby="travel-alerts-title">
                 <div className="travel-alerts__intro">
                     <span className="travel-feed__eyebrow"><Bell size={16} aria-hidden="true" />{copy.alertsEyebrow}</span>
                     <h2 id="travel-alerts-title">{copy.alertsTitle}</h2>
                     <p>{copy.alertsLead}</p>
-                    <div className="travel-alerts__price">300 ₽ <span>/ 30 дней</span></div>
+                    <div className="travel-alerts__tariff">
+                        <strong className="travel-alerts__price">300&nbsp;₽</strong>
+                        <span>{lang === 'ru' ? 'за 30 дней' : 'for 30 days'}</span>
+                    </div>
                     <p className="travel-alerts__note">{copy.paymentNote}</p>
                 </div>
 
-                {!reviewMode && capabilities === null ? (
-                    <div className="travel-alerts__unavailable">{copy.capabilitiesLoading}</div>
-                ) : !reviewMode && !capabilities.subscriptionsAvailable ? (
-                    <div className="travel-alerts__unavailable">{copy.alertsUnavailable}</div>
-                ) : isActive ? (
-                    <div className="travel-alerts__status">
+                {isActive ? (
+                    <div className="travel-alerts__status" ref={stepRef} tabIndex={-1} aria-label={copy.activeAlert} role="group">
                         <CheckCircle2 size={26} aria-hidden="true" />
                         <div>
+                            {reviewMode && <span>{lang === 'ru' ? 'Демонстрация управления подпиской' : 'Subscription controls demo'}</span>}
                             <strong>{copy.activeAlert}</strong>
                             <span>{copy.activeUntil}: {new Date(displayedSubscription.currentPeriodEnd).toLocaleDateString(lang)}</span>
                         </div>
@@ -1159,18 +1242,30 @@ function TravelAlerts({ copy, lang, originOptions, destinationOptions, defaultOr
                         ) : <span className="travel-alerts__canceled">{copy.cancellationScheduled}</span>}
                         {!reviewMode ? <button type="button" disabled={busy} onClick={() => setEditing(!editing)}>{copy.editAlerts}</button> : null}
                         {!reviewMode && editing ? (
-                            <div className="travel-alerts__form travel-alerts__form--settings">
-                                <label><span>{copy.origin}</span><select value={form.origin} onChange={(e) => setForm({ ...form, origin: e.target.value })}><option value="all">{copy.allOrigins}</option>{originOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
-                                <label><span>{copy.destination}</span><select value={form.destination} onChange={(e) => setForm({ ...form, destination: e.target.value })}><option value="all">{copy.allDestinations}</option>{destinationOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label>
-                                <label><span>{copy.dealType}</span><select value={form.dealType} onChange={(e) => setForm({ ...form, dealType: e.target.value })}><option value="all">{copy.all}</option><option value="flight">{copy.flights}</option><option value="tour">{copy.tours}</option></select></label>
-                                <label><span>{copy.maxPrice}</span><input type="number" min="0" max="2000000" value={form.maxPrice} onChange={(e) => setForm({ ...form, maxPrice: e.target.value })} /></label>
-                                <label><span>{copy.minDiscount}</span><input type="number" min="0" max="90" value={form.minDiscount} onChange={(e) => setForm({ ...form, minDiscount: e.target.value })} /></label>
-                                <button className="travel-alerts__primary" type="button" disabled={busy} onClick={saveSettings}>{copy.saveAlerts}</button>
-                            </div>
+                            <form className="travel-alerts__form travel-alerts__form--settings" onSubmit={saveSettings}>
+                                {filterFields}
+                                <button className="travel-alerts__primary" type="submit" disabled={busy}>{copy.saveAlerts}</button>
+                            </form>
                         ) : null}
                     </div>
+                ) : subscription?.paymentReviewRequired ? (
+                    <div className="travel-alerts__unavailable" role="alert">{copy.reviewRequired}</div>
+                ) : returning && !token ? (
+                    <div className="travel-alerts__unavailable" role="alert">{copy.paymentUnknown}</div>
+                ) : capabilities === null || (token && !subscription && !statusError) ? (
+                    <div className="travel-alerts__unavailable" role="status">{copy.capabilitiesLoading}</div>
+                ) : !capabilities.subscriptionsAvailable ? (
+                    <div className="travel-alerts__unavailable" role="alert">
+                        <p>{copy.alertsUnavailable}</p>
+                        <button className="travel-alerts__secondary" type="button" onClick={() => setCapabilityAttempt(n => n + 1)}>{copy.retry}</button>
+                    </div>
+                ) : token && !subscription ? (
+                    <div className="travel-alerts__unavailable">
+                        <button className="travel-alerts__secondary" type="button" disabled={statusChecking} onClick={() => refreshSubscription()}>{copy.checkPayment}</button>
+                    </div>
                 ) : token ? (
-                    <div className="travel-alerts__steps">
+                    <div className="travel-alerts__steps" ref={stepRef} tabIndex={-1} role="group"
+                        aria-label={subscription.telegramConnected ? (lang === 'ru' ? 'Способ оплаты' : 'Payment method') : copy.openTelegram}>
                         {!subscription?.telegramConnected ? (
                             <>
                                 <div className="travel-alerts__actions">
@@ -1183,12 +1278,22 @@ function TravelAlerts({ copy, lang, originOptions, destinationOptions, defaultOr
                                         <RefreshCw size={17} aria-hidden="true" />{statusChecking ? copy.checkingTelegram : copy.checkTelegram}
                                     </button>
                                 </div>
-                                <p>{copy.telegramHint}</p>
+                                <p>{connectTelegramUrl ? copy.telegramHint : copy.telegramRefresh}</p>
                             </>
                         ) : (
                             <>
+                                {checkoutError ? <p role="alert">{checkoutError}</p> : returning && (
+                                    subscription.lastPaymentError
+                                        ? <p role="alert">{copy.paymentError}</p>
+                                        : <p role="status">{copy.paymentReturn}</p>
+                                )}
+                                <label className="travel-alerts__consent">
+                                    <input type="checkbox" disabled={busy} checked={form.consent}
+                                        onChange={event => setForm({ ...form, consent: event.target.checked })} />
+                                    <span>{copy.consent}</span>
+                                </label>
                                 <div className="travel-alerts__payment-actions" aria-label={lang === 'ru' ? 'Способ оплаты' : 'Payment method'}>
-                                    <button className="travel-alerts__primary" type="button" disabled={busy} onClick={() => checkout('recurring')}>
+                                    <button className="travel-alerts__primary" type="button" disabled={busy || !form.consent} onClick={() => checkout('recurring')}>
                                         <CreditCard size={17} aria-hidden="true" />{copy.payRecurring}
                                     </button>
                                     <button className="travel-alerts__secondary" type="button" disabled={busy} onClick={() => checkout('sbp')}>
@@ -1196,22 +1301,30 @@ function TravelAlerts({ copy, lang, originOptions, destinationOptions, defaultOr
                                     </button>
                                 </div>
                                 <p>{copy.sbpNote}</p>
+                                {(returning || checkoutError || subscription.paymentPending) && <button className="travel-alerts__secondary" type="button" disabled={statusChecking || busy} onClick={() => refreshSubscription()}>{copy.checkPayment}</button>}
                             </>
                         )}
                     </div>
                 ) : (
-                    <div className="travel-alerts__form">
-                        <label><span>{copy.origin}</span><select value={form.origin} onChange={(e) => setForm({ ...form, origin: e.target.value })}><option value="all">{copy.allOrigins}</option>{originOptions.map((option) => <option key={option.value} value={option.value}>{option.selectLabel}</option>)}</select></label>
-                        <label><span>{copy.destination}</span><select value={form.destination} onChange={(e) => setForm({ ...form, destination: e.target.value })}><option value="all">{copy.allDestinations}</option>{destinationOptions.map((option) => <option key={option.value} value={option.value}>{option.selectLabel}</option>)}</select></label>
-                        <label><span>{copy.dealType}</span><select value={form.dealType} onChange={(e) => setForm({ ...form, dealType: e.target.value })}><option value="all">{copy.all}</option><option value="flight">{copy.flights}</option><option value="tour">{copy.tours}</option></select></label>
-                        <label><span>{copy.maxPrice}</span><input type="number" min="0" max="2000000" value={form.maxPrice} onChange={(e) => setForm({ ...form, maxPrice: e.target.value })} /></label>
-                        <label><span>{copy.minDiscount}</span><input type="number" min="0" max="90" value={form.minDiscount} onChange={(e) => setForm({ ...form, minDiscount: e.target.value })} /></label>
-                        <label><span>{copy.email}</span><input type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} /></label>
-                        <label className="travel-alerts__consent"><input type="checkbox" checked={form.consent} onChange={(e) => setForm({ ...form, consent: e.target.checked })} /><span>{copy.consent}</span></label>
-                        <label className="travel-alerts__consent"><input type="checkbox" checked={form.privacyConsent} onChange={(e) => setForm({ ...form, privacyConsent: e.target.checked })} /><span>{copy.privacyConsent} <a href="/privacy" target="_blank" rel="noopener noreferrer">{lang === 'ru' ? 'Открыть политику' : 'Open policy'}</a></span></label>
-                        <button className="travel-alerts__primary" type="button" disabled={busy || !form.consent || !form.privacyConsent || !form.email} onClick={submit}><Bell size={17} aria-hidden="true" />{copy.connect}</button>
-                    </div>
+                    <form className="travel-alerts__form" onSubmit={submit}>
+                        {filterFields}
+                        <label><span>{copy.email}</span>
+                            <input type="email" autoComplete="email" disabled={busy} required maxLength={254}
+                                value={form.email} onChange={event => setForm({ ...form, email: event.target.value })} />
+                        </label>
+                        <label className="travel-alerts__consent">
+                            <input type="checkbox" required disabled={busy} checked={form.privacyConsent}
+                                onChange={event => setForm({ ...form, privacyConsent: event.target.checked })} />
+                            <span>{copy.privacyConsent} <a href="/privacy" target="_blank" rel="noopener noreferrer">
+                                {lang === 'ru' ? 'Открыть политику' : 'Open policy'}</a></span>
+                        </label>
+                        <button className="travel-alerts__primary" type="submit" disabled={busy || !form.privacyConsent || !form.email.trim()}>
+                            <Bell size={17} aria-hidden="true" />{copy.connect}
+                        </button>
+                    </form>
                 )}
+                {sessionOnly && <p className="travel-alerts__storage">{copy.sessionOnly}</p>}
+                {statusError && !error && <p className="travel-alerts__error" role="alert">{copy.statusRefreshFailed}</p>}
                 {error ? <p className="travel-alerts__error" role="alert">{error}</p> : null}
             </section>
         </AnimatedSection>
@@ -1222,11 +1335,10 @@ export default function TravelRadar3Page() {
     const { i18n } = useTranslation();
     const lang = i18n.language === 'ru' ? 'ru' : 'en';
     const copy = COPY[lang];
-    const [feed, setFeed] = useState(() => ({
-        deals: bundledTravelFeed.deals || [],
-        updatedAt: bundledTravelFeed.updatedAt || '',
-    }));
-    const [loading, setLoading] = useState(() => !(bundledTravelFeed.deals?.length > 0));
+    const [paymentReturn] = useState(() => new URLSearchParams(window.location.search).get('subscription') === 'payment-return');
+    const [feed, setFeed] = useState({ deals: [], updatedAt: '' });
+    const [loading, setLoading] = useState(true);
+    const [feedAttempt, setFeedAttempt] = useState(0);
     const [type, setType] = useState('all');
     const [origin, setOrigin] = useState('all');
     const [destination, setDestination] = useState('all');
@@ -1237,20 +1349,22 @@ export default function TravelRadar3Page() {
     const mobileLayout = useMobileLayout();
 
     useEffect(() => {
-        let cancelled = false;
-        fetchTravelFeed()
+        const controller = new AbortController();
+        setLoading(true);
+        fetchTravelFeed(controller.signal)
             .then((data) => {
-                if (!cancelled) setFeed({ deals: data.deals || [], updatedAt: data.updatedAt || '' });
+                if (controller.signal.aborted) return;
+                // Keep identity tied to the source row through sorting and filtering.
+                setFeed({ ...data, deals: data.deals.map((deal, rowId) => ({ ...deal, rowId })) });
             })
             .catch(() => {
-                // The bundled snapshot is already visible. A stalled mobile
-                // request must never leave the offer list behind a spinner.
+                if (!controller.signal.aborted) setFeed({ deals: [], updatedAt: '', failed: true });
             })
             .finally(() => {
-                if (!cancelled) setLoading(false);
+                if (!controller.signal.aborted) setLoading(false);
             });
-        return () => { cancelled = true; };
-    }, []);
+        return () => controller.abort();
+    }, [feedAttempt]);
 
     const originOptions = useMemo(
         () => buildPlaceOptions(feed.deals, 'from', lang),
@@ -1304,16 +1418,33 @@ export default function TravelRadar3Page() {
         'arrival-asc': `${copy.arrival} ↑`,
         'arrival-desc': `${copy.arrival} ↓`,
         'savings-asc': `${copy.savings} ↑`,
-        'origin-desc': `${copy.origin} Я–А`,
-        'destination-desc': `${copy.destination} Я–А`,
+        'origin-desc': `${copy.origin} ${lang === 'ru' ? 'Я–А' : 'Z–A'}`,
+        'destination-desc': `${copy.destination} ${lang === 'ru' ? 'Я–А' : 'Z–A'}`,
     };
     if (!sortOptions.some(([value]) => value === sort) && headerSortLabels[sort]) {
         sortOptions.push([sort, headerSortLabels[sort]]);
     }
 
+    // On return from checkout the subscription is the destination. Its
+    // position and availability must be independent of the deals request.
+    const alerts = (
+        <TravelAlerts
+            paymentReturn={paymentReturn}
+            feedLoading={loading && !paymentReturn}
+            copy={copy}
+            lang={lang}
+            originOptions={originOptions}
+            destinationOptions={destinationOptions}
+            defaultOrigin={origin}
+            defaultDestination={destination}
+            dealType={type}
+        />
+    );
+
     return (
         <div className="travel-feed">
             <div className="container">
+                {paymentReturn && alerts}
                 <AnimatedSection>
                     <header className="travel-feed__hero">
                         <span className="travel-feed__eyebrow"><Flame size={16} aria-hidden="true" />{copy.eyebrow}</span>
@@ -1438,16 +1569,21 @@ export default function TravelRadar3Page() {
                         </div>
 
                         {loading ? (
-                            <div className="travel-feed__empty"><RefreshCw className="travel-feed__spinner" aria-hidden="true" /></div>
+                            <div className="travel-feed__empty" role="status"><RefreshCw className="travel-feed__spinner" aria-hidden="true" />
+                                {lang === 'ru' ? 'Загружаем предложения…' : 'Loading deals…'}</div>
+                        ) : feed.failed ? (
+                            <div className="travel-feed__empty" role="alert">{copy.feedError}{' '}
+                                <button className="travel-alerts__secondary" type="button" onClick={() => setFeedAttempt(n => n + 1)}>{copy.retry}</button>
+                            </div>
                         ) : visibleDeals.length > 0 ? (
                             effectiveView === 'table' ? (
                                 <DealTable deals={visibleDeals} lang={lang} copy={copy} sort={sort} onSort={setSort} />
                             ) : (
                                 <>
                                     <div className="travel-feed__grid">
-                                        {renderedDeals.map((deal, index) => (
+                                        {renderedDeals.map(deal => (
                                             <DealCard
-                                                key={`${deal.link || `${deal.type}-${deal.source}-${deal.from?.code}-${deal.to?.code}-${deal.date || ''}`}-${index}`}
+                                                key={deal.rowId}
                                                 deal={deal}
                                                 lang={lang}
                                                 copy={copy}
@@ -1466,22 +1602,14 @@ export default function TravelRadar3Page() {
                                 </>
                             )
                         ) : (
-                            <div className="travel-feed__empty">{copy.noDeals}</div>
+                            <div className="travel-feed__empty">{feed.deals.length ? copy.noDeals : copy.feedEmpty}</div>
                         )}
 
                         <p className="travel-feed__fresh-note">{copy.freshNote}</p>
                     </section>
                 </AnimatedSection>
 
-                <TravelAlerts
-                    copy={copy}
-                    lang={lang}
-                    originOptions={originOptions}
-                    destinationOptions={destinationOptions}
-                    defaultOrigin={origin}
-                    defaultDestination={destination}
-                    dealType={type}
-                />
+                {!paymentReturn && alerts}
 
                 <AnimatedSection delay={0.08}>
                     <section className="travel-feed__useful">

@@ -1,7 +1,1963 @@
 {
-  "updatedAt": "2026-12-22T07:53:58.839Z",
+  "updatedAt": "2026-12-22T15:45:51.783Z",
   "marker": "748397",
   "deals": [
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Египет",
+        "code": "HRG",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "country"
+      },
+      "price": 48000,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": "2027-01-06",
+      "returnDate": null,
+      "date": "2026-12-22T15:39:47+00:00",
+      "source": "luckywings",
+      "link": "https://www.turscanner.ru/?city=1&month[]=12",
+      "text": "🎄 в Египет на неделю с 6 января (Хургада) на неделю от 48 000/чел, все включено"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Шри-Ланка",
+        "code": "CMB",
+        "country": {
+          "ru": "Шри-Ланка",
+          "en": "Sri Lanka"
+        },
+        "kind": "country"
+      },
+      "price": 69100,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 9,
+      "departDate": "2027-01-14",
+      "returnDate": "2027-01-23",
+      "date": "2026-12-22T15:39:47+00:00",
+      "source": "luckywings",
+      "link": "https://www.turscanner.ru/?city=1&month[]=12",
+      "text": "🔥 на Шри-Ланку на 9 ночей с вылетом 14 января от 69 100/чел, бесплатная онлайн виза, прямые рейсы"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Хайнань",
+        "code": "SYX",
+        "country": {
+          "ru": "Китай",
+          "en": "China"
+        },
+        "kind": "city"
+      },
+      "price": 76200,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": "2026-12-26",
+      "returnDate": null,
+      "date": "2026-12-22T15:39:47+00:00",
+      "source": "luckywings",
+      "link": "https://www.turscanner.ru/?city=1&month[]=12",
+      "text": "🎄 на Хайнань (Китай) на неделю с 26 декабря от 76 200/чел, виза не нужна"
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Манила",
+        "code": "MNL",
+        "country": {
+          "ru": "Филиппины",
+          "en": "Philippines"
+        },
+        "kind": "city"
+      },
+      "price": 41800,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [
+        {
+          "name": "Китай",
+          "code": "PEK"
+        }
+      ],
+      "nights": null,
+      "departDate": "2027-01-21",
+      "returnDate": "2027-02-01",
+      "date": "2026-12-22T15:14:13+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/MOW2101MNL1?marker=748397&currency=rub",
+      "text": "✓ Манила 21.01-01.02 • 41800₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Тайбэй",
+        "code": "TPE",
+        "country": {
+          "ru": "Тайвань",
+          "en": "Taiwan"
+        },
+        "kind": "city"
+      },
+      "price": 42400,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [
+        {
+          "name": "Китай",
+          "code": "PEK"
+        }
+      ],
+      "nights": null,
+      "departDate": "2027-01-13",
+      "returnDate": "2027-01-28",
+      "date": "2026-12-22T15:14:13+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/MOW1301TPE1?marker=748397&currency=rub",
+      "text": "✓ Тайбэй 13.01-28.01 • 42400₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Джакарта",
+        "code": "CGK",
+        "country": {
+          "ru": "Индонезия",
+          "en": "Indonesia"
+        },
+        "kind": "city"
+      },
+      "price": 45700,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [
+        {
+          "name": "Китай",
+          "code": "PEK"
+        }
+      ],
+      "nights": null,
+      "departDate": "2027-01-17",
+      "returnDate": "2027-02-01",
+      "date": "2026-12-22T15:14:13+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/MOW1701CGK1?marker=748397&currency=rub",
+      "text": "✓ Джакарта 17.01-01.02 • 45700₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Куала-Лумпур",
+        "code": "KUL",
+        "country": {
+          "ru": "Малайзия",
+          "en": "Malaysia"
+        },
+        "kind": "city"
+      },
+      "price": 46800,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [
+        {
+          "name": "Китай",
+          "code": "PEK"
+        }
+      ],
+      "nights": null,
+      "departDate": "2027-01-17",
+      "returnDate": "2027-02-01",
+      "date": "2026-12-22T15:14:13+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/MOW1701KUL1?marker=748397&currency=rub",
+      "text": "✓ Куала-Лумпур 17.01-01.02 • 46800₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Сеул",
+        "code": "SEL",
+        "country": {
+          "ru": "Южная Корея",
+          "en": "South Korea"
+        },
+        "kind": "city"
+      },
+      "price": 42300,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": "2027-01-13",
+      "returnDate": "2027-01-21",
+      "date": "2026-12-22T14:50:55+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/MOW1301SEL1?marker=748397&currency=rub",
+      "text": "Москва — Сеул за 42300₽ туда-обратно.\nБилеты → 13.01-21.01 • 42300₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Таиланд",
+        "code": "BKK",
+        "country": {
+          "ru": "Таиланд",
+          "en": "Thailand"
+        },
+        "kind": "country"
+      },
+      "price": 41700,
+      "oldPrice": 41993,
+      "savings": 293,
+      "discount": 0.01,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": "2027-01",
+      "returnDate": null,
+      "date": "2026-12-22T14:38:45+00:00",
+      "source": "vandroukiru",
+      "link": "https://www.aviasales.ru/search/MOW0101BKK1?marker=748397&currency=rub",
+      "text": "Билеты из Москвы в Таиланд, Вьетнам, Южную Корею, на Филиппины и Тайвань от 41700 рублей туда-обратно!",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Город вылета уточняется",
+        "code": "ANY",
+        "country": {
+          "ru": "Город вылета уточняется",
+          "en": "Город вылета уточняется"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Пхукет",
+        "code": "HKT",
+        "country": {
+          "ru": "Таиланд",
+          "en": "Thailand"
+        },
+        "kind": "city"
+      },
+      "price": 77521,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 11,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-12-22T14:20:41+00:00",
+      "source": "travelata",
+      "link": "https://travelata.tpx.gr/eTmszJhk?erid=2VtzqusZCjx",
+      "text": "⚡️На ПХУКЕТ на 11 ночей за 77 521 ₽/чел.! В туре перелёт, проживание в отеле на 1-2 линии, медицинская страховка✅\nНаходка тут —",
+      "originalLink": "https://go.travelata.ru/Kai0X",
+      "isAffiliate": true,
+      "affiliateBrand": "Travelata",
+      "affiliateProgram": "travelata",
+      "affiliateErid": "2VtzqusZCjx"
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Филиппины",
+        "code": "MNL",
+        "country": {
+          "ru": "Филиппины",
+          "en": "Philippines"
+        },
+        "kind": "country"
+      },
+      "price": 41700,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [
+        {
+          "name": "Пекин",
+          "code": "PEK"
+        }
+      ],
+      "nights": null,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-12-22T13:39:57+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/MOW2101MNL1?marker=748397&currency=rub",
+      "text": "из Москвы на Филиппины 🇵🇭 за 41 700 р. RT (зимой)\nAir China, пересадки в Пекине - \n🗓 Все даты:",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Шарм-эль-Шейх",
+        "code": "SSH",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "city"
+      },
+      "price": 180929,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2027-01-14",
+      "returnDate": "2027-01-21",
+      "date": "2026-12-22T13:02:45+00:00",
+      "source": "tg_otpuskpro",
+      "link": "https://tourvisor.ru/t/8128929374",
+      "text": "☀️ Тур дня | отдых в самом центре Наама-Бей!\nПредставьте: днём вы наслаждаетесь Красным морем и солнцем, а вечером выходите из отеля и уже через несколько минут оказываетесь на оживлённом променаде с "
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Город вылета уточняется",
+        "code": "ANY",
+        "country": {
+          "ru": "Город вылета уточняется",
+          "en": "Город вылета уточняется"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Анталья",
+        "code": "AYT",
+        "country": {
+          "ru": "Турция",
+          "en": "Turkey"
+        },
+        "kind": "city"
+      },
+      "price": 44235,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-12-22T13:00:41+00:00",
+      "source": "travelata",
+      "link": "https://travelata.tpx.gr/iK7dWJxk?erid=2VtzqusZCjx",
+      "text": "- Анталья, «всё включено», отели с тёплыми бассейнами • 7 ночей, от 44 235 ₽/чел.",
+      "originalLink": "https://go.travelata.ru/t7Idc",
+      "isAffiliate": true,
+      "affiliateBrand": "Travelata",
+      "affiliateProgram": "travelata",
+      "affiliateErid": "2VtzqusZCjx"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Город вылета уточняется",
+        "code": "ANY",
+        "country": {
+          "ru": "Город вылета уточняется",
+          "en": "Город вылета уточняется"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Египет",
+        "code": "HRG",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "country"
+      },
+      "price": 44257,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 9,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-12-22T13:00:41+00:00",
+      "source": "travelata",
+      "link": "https://travelata.tpx.gr/iK7dWJxk?erid=2VtzqusZCjx",
+      "text": "- Египет, 4-5⭐️, «всё включено» • 9 ночей, от 44 257 ₽/чел.",
+      "originalLink": "https://go.travelata.ru/t7Idc",
+      "isAffiliate": true,
+      "affiliateBrand": "Travelata",
+      "affiliateProgram": "travelata",
+      "affiliateErid": "2VtzqusZCjx"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Город вылета уточняется",
+        "code": "ANY",
+        "country": {
+          "ru": "Город вылета уточняется",
+          "en": "Город вылета уточняется"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Хайнань",
+        "code": "SYX",
+        "country": {
+          "ru": "Китай",
+          "en": "China"
+        },
+        "kind": "city"
+      },
+      "price": 62941,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 12,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-12-22T13:00:41+00:00",
+      "source": "travelata",
+      "link": "https://travelata.tpx.gr/iK7dWJxk?erid=2VtzqusZCjx",
+      "text": "- Хайнань, завтраки включены, 1-2 линия • 12 ночей, от 62 941 ₽/чел.",
+      "originalLink": "https://go.travelata.ru/t7Idc",
+      "isAffiliate": true,
+      "affiliateBrand": "Travelata",
+      "affiliateProgram": "travelata",
+      "affiliateErid": "2VtzqusZCjx"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Город вылета уточняется",
+        "code": "ANY",
+        "country": {
+          "ru": "Город вылета уточняется",
+          "en": "Город вылета уточняется"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Вьетнам",
+        "code": "SGN",
+        "country": {
+          "ru": "Вьетнам",
+          "en": "Vietnam"
+        },
+        "kind": "country"
+      },
+      "price": 74033,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 12,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-12-22T13:00:41+00:00",
+      "source": "travelata",
+      "link": "https://travelata.tpx.gr/iK7dWJxk?erid=2VtzqusZCjx",
+      "text": "- Вьетнам, завтраки включены, 1-2 линия • 12 ночей, от 74 033 ₽/чел.",
+      "originalLink": "https://go.travelata.ru/t7Idc",
+      "isAffiliate": true,
+      "affiliateBrand": "Travelata",
+      "affiliateProgram": "travelata",
+      "affiliateErid": "2VtzqusZCjx"
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Казань",
+        "code": "KZN",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Шарм-эль-Шейх",
+        "code": "SSH",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "city"
+      },
+      "price": 5700,
+      "oldPrice": 19724,
+      "savings": 14024,
+      "discount": 0.71,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-12-22T12:49:44+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/KZN2101SSH1?marker=748397&currency=rub",
+      "text": "из Казани в Шарм-эш-Шейх 🇪🇬 за 5 700 р. OW (на этой неделе)\nAir Cairo, прямой рейс с багажом - \n🗓 Все даты:",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Абу-Даби",
+        "code": "AUH",
+        "country": {
+          "ru": "ОАЭ",
+          "en": "UAE"
+        },
+        "kind": "city"
+      },
+      "price": 18000,
+      "oldPrice": 21118,
+      "savings": 3118,
+      "discount": 0.15,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-12-22T12:49:44+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/MOW2101AUH1?marker=748397&currency=rub",
+      "text": "из Москвы в Абу-Даби 🇦🇪 за 18 000 р. RT (с захватом Нового года)\nПобеда, прямые рейсы - \n🗓 Все даты:",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Город вылета уточняется",
+        "code": "ANY",
+        "country": {
+          "ru": "Город вылета уточняется",
+          "en": "Город вылета уточняется"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Турция",
+        "code": "IST",
+        "country": {
+          "ru": "Турция",
+          "en": "Turkey"
+        },
+        "kind": "country"
+      },
+      "price": 34175,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2026-12-25",
+      "returnDate": "2027-01-01",
+      "date": "2026-12-22T12:45:44+00:00",
+      "source": "gorashietury",
+      "link": "https://tour.checkintime.ru/search/St.Petersburg-RU-to-Any-TR-departure-25.12.2026-for-7-nights-2-adults-0-kids-1..5-stars-package-type?filter_rating=8&sort_by=price,asc&aflt=CheckInTime",
+      "text": "🔥 Туры в Турцию 🇹🇷 из Санкт-Петербурга на 7 ночей от 34175 руб. на человека.\n✈️ Вылет 25 декабря - от 34175 руб/чел\n✈️ Вылет 25 декабря - от 35002 руб/чел\n✈️ Вылет 27 декабря - от 129664 руб/чел"
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Казань",
+        "code": "KZN",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Хургада",
+        "code": "HRG",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "city"
+      },
+      "price": 11100,
+      "oldPrice": 19430,
+      "savings": 8330,
+      "discount": 0.43,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": "2026-12-24",
+      "returnDate": null,
+      "date": "2026-12-22T12:37:43+00:00",
+      "source": "vandroukiru",
+      "link": "https://www.aviasales.ru/search/KZN2412HRG1?marker=748397&currency=rub",
+      "text": "2) Прямые из МинВод в Хургаду за 11100 рублей в обе стороны, вылет 24 декабря.",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Владивосток",
+        "code": "VVO",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Хайнань",
+        "code": "SYX",
+        "country": {
+          "ru": "Китай",
+          "en": "China"
+        },
+        "kind": "city"
+      },
+      "price": 37400,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2026-12-25",
+      "returnDate": "2027-01-01",
+      "date": "2026-12-22T12:26:04+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/9tEg",
+      "text": "Хайнань, 7 ночей\nВылет из: #Владивосток #Дальний_Восток #Новый_Год\nДаты: 25.12.26 - 01.01.27\nЦена: 37400P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/tur"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Казань",
+        "code": "KZN",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Хайнань",
+        "code": "SYX",
+        "country": {
+          "ru": "Китай",
+          "en": "China"
+        },
+        "kind": "city"
+      },
+      "price": 47300,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2026-12-25",
+      "returnDate": "2027-01-01",
+      "date": "2026-12-22T12:20:50+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/oNgK",
+      "text": "Хайнань, 7 ночей\nВылет из: #Казань #Новый_Год #Поволжье\nДаты: 25.12.26 - 01.01.27\nЦена: 47300P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиа"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Иркутск",
+        "code": "IKT",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Пхукет",
+        "code": "HKT",
+        "country": {
+          "ru": "Таиланд",
+          "en": "Thailand"
+        },
+        "kind": "city"
+      },
+      "price": 61400,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2026-12-26",
+      "returnDate": "2027-01-02",
+      "date": "2026-12-22T12:19:23+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/TcvT",
+      "text": "Пхукет, 7 ночей\nВылет из: #Иркутск #Новый_Год #Сибирь\nДаты: 26.12.26 - 02.01.27\nЦена: 61400P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиаби"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Город вылета уточняется",
+        "code": "ANY",
+        "country": {
+          "ru": "Город вылета уточняется",
+          "en": "Город вылета уточняется"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Хургада",
+        "code": "HRG",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "city"
+      },
+      "price": 28300,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2026-12-24",
+      "returnDate": "2026-12-31",
+      "date": "2026-12-22T12:16:14+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/S2Wv",
+      "text": "Хургада, 7 ночей\nВылет из: #МинВоды #ЮФО\nДаты: 24.12.26 - 31.12.26\nЦена: 28300P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max.ru/"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Екатеринбург",
+        "code": "SVX",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Хайнань",
+        "code": "SYX",
+        "country": {
+          "ru": "Китай",
+          "en": "China"
+        },
+        "kind": "city"
+      },
+      "price": 47300,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2026-12-25",
+      "returnDate": "2027-01-01",
+      "date": "2026-12-22T12:15:37+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/2tJO",
+      "text": "Хайнань, 7 ночей\nВылет из: #Екатеринбург #Новый_Год #Урал\nДаты: 25.12.26 - 01.01.27\nЦена: 47300P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАв"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Город вылета уточняется",
+        "code": "ANY",
+        "country": {
+          "ru": "Город вылета уточняется",
+          "en": "Город вылета уточняется"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Хайнань",
+        "code": "SYX",
+        "country": {
+          "ru": "Китай",
+          "en": "China"
+        },
+        "kind": "city"
+      },
+      "price": 58400,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 8,
+      "departDate": "2026-12-26",
+      "returnDate": "2027-01-03",
+      "date": "2026-12-22T12:14:07+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/dgwQ",
+      "text": "Хайнань, 8 ночей\nВылет из: #Дальний_Восток #Новый_Год #Хабаровск\nДаты: 26.12.26 - 03.01.27\nЦена: 58400P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Екатеринбург",
+        "code": "SVX",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Шарджа",
+        "code": "SHJ",
+        "country": {
+          "ru": "ОАЭ",
+          "en": "UAE"
+        },
+        "kind": "city"
+      },
+      "price": 43900,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2026-12-24",
+      "returnDate": "2026-12-31",
+      "date": "2026-12-22T12:10:55+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/Fj6s",
+      "text": "Шарджа, 7 ночей\nВылет из: #Екатеринбург #Урал\nДаты: 24.12.26 - 31.12.26\nЦена: 43900P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: ma"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Санкт-Петербург",
+        "code": "LED",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Хургада",
+        "code": "HRG",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "city"
+      },
+      "price": 43200,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 10,
+      "departDate": "2027-01-13",
+      "returnDate": "2027-01-23",
+      "date": "2026-12-22T12:10:21+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/ZUbe",
+      "text": "Хургада, 10 ночей\nВылет из: #СПб\nДаты: 13.01.27 - 23.01.27\nЦена: 43200P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max.ru/piratesr"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Шанхай",
+        "code": "PVG",
+        "country": {
+          "ru": "Китай",
+          "en": "China"
+        },
+        "kind": "city"
+      },
+      "price": 63600,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 6,
+      "departDate": "2026-12-27",
+      "returnDate": "2027-01-02",
+      "date": "2026-12-22T12:08:53+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/gF2Q",
+      "text": "Шанхай, 6 ночей\nВылет из: #Москва #Новый_Год\nДаты: 27.12.26 - 02.01.27\nЦена: 63600P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Шарджа",
+        "code": "SHJ",
+        "country": {
+          "ru": "ОАЭ",
+          "en": "UAE"
+        },
+        "kind": "city"
+      },
+      "price": 33200,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 6,
+      "departDate": "2026-12-25",
+      "returnDate": "2026-12-31",
+      "date": "2026-12-22T12:05:40+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/ddZB",
+      "text": "Шарджа, 6 ночей\nВылет из: #Москва #Новый_Год\nДаты: 25.12.26 - 31.12.26\nЦена: 33200P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max"
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Самарканд",
+        "code": "SKD",
+        "country": {
+          "ru": "Узбекистан",
+          "en": "Uzbekistan"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "price": 2800,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-12-22T12:04:00+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/SKD2101MOW1?marker=748397&currency=rub",
+      "text": "из Самарканда 🇺🇿 в Москву 🇷🇺 за 2 800 р. OW (каждый день до Нового года)\nПобеда, прямой рейс -",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Стамбул",
+        "code": "IST",
+        "country": {
+          "ru": "Турция",
+          "en": "Turkey"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "price": 3000,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-12-22T12:04:00+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/IST2101MOW1?marker=748397&currency=rub",
+      "text": "из Стамбула 🇹🇷 в Москву 🇷🇺 за 3 000 р. OW (декабрь)\nПобеда, прямой рейс -",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Анталья",
+        "code": "AYT",
+        "country": {
+          "ru": "Турция",
+          "en": "Turkey"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "price": 4900,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-12-22T12:04:00+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/AYT2101MOW1?marker=748397&currency=rub",
+      "text": "из Антальи 🇹🇷 в Москву 🇷🇺 за 4 900 р. OW (декабрь)\nPegasus, прямой рейс с багажом -",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Шарм-эль-Шейх",
+        "code": "SSH",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "city"
+      },
+      "price": 37600,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 6,
+      "departDate": "2026-12-24",
+      "returnDate": "2026-12-30",
+      "date": "2026-12-22T12:03:36+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/ktDs",
+      "text": "Шарм-эль-Шейх, 6 ночей\nВылет из: #Москва\nДаты: 24.12.26 - 30.12.26\nЦена: 37600P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max.ru/"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Новосибирск",
+        "code": "OVB",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Фукуок",
+        "code": "PQC",
+        "country": {
+          "ru": "Вьетнам",
+          "en": "Vietnam"
+        },
+        "kind": "city"
+      },
+      "price": 69500,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2026-12-25",
+      "returnDate": "2027-01-01",
+      "date": "2026-12-22T12:03:15+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/yk45",
+      "text": "Фукуок, 7 ночей\nВылет из: #Новосибирск #Новый_Год #Сибирь\nДаты: 25.12.26 - 01.01.27\nЦена: 69500P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАв"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Екатеринбург",
+        "code": "SVX",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Шри-Ланка",
+        "code": "CMB",
+        "country": {
+          "ru": "Шри-Ланка",
+          "en": "Sri Lanka"
+        },
+        "kind": "country"
+      },
+      "price": 76800,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 11,
+      "departDate": "2027-01-17",
+      "returnDate": "2027-01-28",
+      "date": "2026-12-22T11:58:16+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/n2Qh",
+      "text": "Шри-Ланка, 11 ночей\nВылет из: #Екатеринбург #Урал\nДаты: 17.01.27 - 28.01.27\nЦена: 76800P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Новосибирск",
+        "code": "OVB",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Пхукет",
+        "code": "HKT",
+        "country": {
+          "ru": "Таиланд",
+          "en": "Thailand"
+        },
+        "kind": "city"
+      },
+      "price": 91100,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 11,
+      "departDate": "2026-12-24",
+      "returnDate": "2027-01-04",
+      "date": "2026-12-22T11:57:36+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/daYQ",
+      "text": "Пхукет, 11 ночей\nВылет из: #Новосибирск #Новый_Год #Сибирь\nДаты: 24.12.26 - 04.01.27\nЦена: 91100P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nА"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Красноярск",
+        "code": "KJA",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Хайнань",
+        "code": "SYX",
+        "country": {
+          "ru": "Китай",
+          "en": "China"
+        },
+        "kind": "city"
+      },
+      "price": 60900,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 8,
+      "departDate": "2027-01-09",
+      "returnDate": "2027-01-17",
+      "date": "2026-12-22T11:57:10+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/Voxt",
+      "text": "Хайнань, 8 ночей\nВылет из: #Красноярск #Новый_Год #Сибирь\nДаты: 09.01.27 - 17.01.27\nЦена: 60900P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАв"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Санкт-Петербург",
+        "code": "LED",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Вьетнам",
+        "code": "SGN",
+        "country": {
+          "ru": "Вьетнам",
+          "en": "Vietnam"
+        },
+        "kind": "country"
+      },
+      "price": 78800,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 9,
+      "departDate": "2027-01",
+      "returnDate": null,
+      "date": "2026-12-22T11:55:47+00:00",
+      "source": "nachemodanahspb",
+      "link": "https://clc.wtf/bGVnN",
+      "text": "🏖Туры во Вьетнам на 9 ночей в январе от 78.800 руб/чел, виза не нужна"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Шри-Ланка",
+        "code": "CMB",
+        "country": {
+          "ru": "Шри-Ланка",
+          "en": "Sri Lanka"
+        },
+        "kind": "country"
+      },
+      "price": 71600,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 13,
+      "departDate": "2027-01-11",
+      "returnDate": "2027-01-24",
+      "date": "2026-12-22T11:55:38+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/VZR1",
+      "text": "Шри-Ланка, 13 ночей\nВылет из: #Москва\nДаты: 11.01.27 - 24.01.27\nЦена: 71600P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max.ru/pir"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Город вылета уточняется",
+        "code": "ANY",
+        "country": {
+          "ru": "Город вылета уточняется",
+          "en": "Город вылета уточняется"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Абу-Даби",
+        "code": "AUH",
+        "country": {
+          "ru": "ОАЭ",
+          "en": "UAE"
+        },
+        "kind": "city"
+      },
+      "price": 8000,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": "2026-12-31",
+      "returnDate": null,
+      "date": "2026-12-22T11:55:09+00:00",
+      "source": "leveltravel",
+      "link": "https://level.tpx.gr/9nd6MrHN?erid=2VtzqwsMKs9",
+      "text": "🔥 Дарим промокоды до 8 000 ₽ тем, кто едет в Абу-Даби.\n🏖Тем, кто будет отдыхать в тайских отелях сети Centara, мы предлагаем промокоды на 5000 ₽.\nБольше акций — по ссылке",
+      "originalLink": "https://promo.level.travel",
+      "isAffiliate": true,
+      "affiliateBrand": "Level.Travel",
+      "affiliateProgram": "leveltravel",
+      "affiliateErid": "2VtzqwsMKs9"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Шанхай",
+        "code": "PVG",
+        "country": {
+          "ru": "Китай",
+          "en": "China"
+        },
+        "kind": "city"
+      },
+      "price": 54400,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 6,
+      "departDate": "2027-01-10",
+      "returnDate": "2027-01-16",
+      "date": "2026-12-22T11:54:07+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/rKg8",
+      "text": "Шанхай, 6 ночей\nВылет из: #Москва #Новый_Год\nДаты: 10.01.27 - 16.01.27\nЦена: 54400P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Санкт-Петербург",
+        "code": "LED",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Хургада",
+        "code": "HRG",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "city"
+      },
+      "price": 36700,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 6,
+      "departDate": "2027-01-19",
+      "returnDate": "2027-01-25",
+      "date": "2026-12-22T11:53:37+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/965b",
+      "text": "Хургада, 6 ночей\nВылет из: #СПб\nДаты: 19.01.27 - 25.01.27\nЦена: 36700P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max.ru/piratesru"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Город вылета уточняется",
+        "code": "ANY",
+        "country": {
+          "ru": "Город вылета уточняется",
+          "en": "Город вылета уточняется"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Шарм-эль-Шейх",
+        "code": "SSH",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "city"
+      },
+      "price": 37200,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2027-01-14",
+      "returnDate": "2027-01-21",
+      "date": "2026-12-22T11:53:01+00:00",
+      "source": "turs_sale",
+      "link": "https://p.irat.es/wifh",
+      "text": "Шарм-эль-Шейх, 7 ночей\nВылет из: #Новый_Год #Сочи #ЮФО\nДаты: 14.01.27 - 21.01.27\nЦена: 37200P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиаб"
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Казань",
+        "code": "KZN",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Фукуок",
+        "code": "PQC",
+        "country": {
+          "ru": "Вьетнам",
+          "en": "Vietnam"
+        },
+        "kind": "city"
+      },
+      "price": 39900,
+      "oldPrice": 40052,
+      "savings": 152,
+      "discount": 0,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-12-22T10:52:23+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/KZN2101PQC1?marker=748397&currency=rub",
+      "text": "из Казани на Фукуок 🇻🇳 за 39 900 р. RT (зимой)\nVietjet, прямые рейсы с багажом - \n🗓 Все даты:",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Казань",
+        "code": "KZN",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Фукуок",
+        "code": "PQC",
+        "country": {
+          "ru": "Вьетнам",
+          "en": "Vietnam"
+        },
+        "kind": "city"
+      },
+      "price": 40000,
+      "oldPrice": 40052,
+      "savings": 52,
+      "discount": 0,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": "2026-12-24",
+      "returnDate": "2026-12-31",
+      "date": "2026-12-22T10:03:31+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/KZN2412PQC1?marker=748397&currency=rub",
+      "text": "Казань — Фукуок за 40000₽ туда-обратно.\nБилеты → 24.12-31.12 • 40000₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Иркутск",
+        "code": "IKT",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Хайнань",
+        "code": "SYX",
+        "country": {
+          "ru": "Китай",
+          "en": "China"
+        },
+        "kind": "city"
+      },
+      "price": 28800,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": "2026-12-24",
+      "returnDate": null,
+      "date": "2026-12-22T10:00:59+00:00",
+      "source": "vandroukiru",
+      "link": "https://vandrouki.ru/tury/nedelya-na-hajnane-s-vyletom-iz-irkutska",
+      "text": "Бесконечно можно смотреть на три вещи: как горит огонь, как течёт вода и как жители Иркутска думают, полететь ли на Хайнань за 28к с носа: \nЭто тур на неделю с 24 декабря за 28800 рублей с человека!\nВ"
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Шанхай",
+        "code": "PVG",
+        "country": {
+          "ru": "Китай",
+          "en": "China"
+        },
+        "kind": "city"
+      },
+      "price": 18200,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": true,
+      "roundTrip": false,
+      "connections": [
+        {
+          "name": "Шымкент",
+          "code": "CIT"
+        }
+      ],
+      "nights": null,
+      "departDate": "2027-01-28",
+      "returnDate": null,
+      "date": "2026-12-22T09:42:07+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/MOW2801PVG1?marker=748397&currency=rub",
+      "text": "Москва — Шанхай за 18200₽ в одну сторону.\nБилеты → 28.01 • 18200₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Город вылета уточняется",
+        "code": "ANY",
+        "country": {
+          "ru": "Город вылета уточняется",
+          "en": "Город вылета уточняется"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Египет",
+        "code": "HRG",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "country"
+      },
+      "price": 162103,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 6,
+      "departDate": "2026-12-30",
+      "returnDate": "2027-01-05",
+      "date": "2026-12-22T09:36:19+00:00",
+      "source": "leveltravel",
+      "link": "https://lvtv.me/BMR1V3d",
+      "text": "🔥Туры в Египет с перелетами и проживанием стоят от 162 103 ₽ за 6 ночей с 30 декабря по 5 января на двоих"
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Минск",
+        "code": "MSQ",
+        "country": {
+          "ru": "Беларусь",
+          "en": "Belarus"
+        },
+        "kind": "city"
+      },
+      "price": 6200,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": "2026-12-30",
+      "returnDate": "2027-01-05",
+      "date": "2026-12-22T09:24:02+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/MOW3012MSQ1?marker=748397&currency=rub",
+      "text": "из Москвы в Минск 🇧🇾 за 6 200 р. RT (30.12 – 5.01)\nБелавиа, прямые рейсы - \n🗓 Все даты:",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Новосибирск",
+        "code": "OVB",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Хургада",
+        "code": "HRG",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "city"
+      },
+      "price": 17000,
+      "oldPrice": 40044,
+      "savings": 23044,
+      "discount": 0.58,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": "2027-01",
+      "returnDate": null,
+      "date": "2026-12-22T08:33:41+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/OVB0101HRG1?marker=748397&currency=rub",
+      "text": "из Минеральных Вод в Хургаду 🇪🇬 за 17 000 р. RT (зимой)\nFlyplus, прямые рейсы с багажом - \n🗓 Все даты:",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Сейшелы",
+        "code": "SEZ",
+        "country": {
+          "ru": "Сейшелы",
+          "en": "Seychelles"
+        },
+        "kind": "country"
+      },
+      "price": 40800,
+      "oldPrice": 41036,
+      "savings": 236,
+      "discount": 0.01,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-12-22T07:55:54+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/MOW2101SEZ1?marker=748397&currency=rub",
+      "text": "из Москвы на Сейшелы 🇸🇨 за 40 800 р. RT (зимой)\nАэрофлот, прямые рейсы - \n🗓 Все даты:",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
     {
       "type": "flight",
       "from": {
@@ -62,9 +2018,9 @@
         "kind": "city"
       },
       "price": 34000,
-      "oldPrice": 45751,
-      "savings": 11751,
-      "discount": 0.26,
+      "oldPrice": 41036,
+      "savings": 7036,
+      "discount": 0.17,
       "oneway": false,
       "roundTrip": true,
       "connections": [],
@@ -74,7 +2030,7 @@
       "date": "2026-12-22T06:47:36+00:00",
       "source": "travelradar",
       "link": "https://www.aviasales.ru/search/MOW2312SEZ1?marker=748397&currency=rub",
-      "text": "Москва — Маэ (Сейшелы) за 34000₽ туда-обратно или за 12500₽ только обратно.\n✓ туда 23.12 • 12500₽\n✓ обратно 30.12 • 21500₽\n✓ 23.12-30.12 • 40400₽ - слитно дороже.",
+      "text": "Москва — Маэ (Сейшелы) за 34000₽ туда-обратно или за 12500₽ только обратно.\n✓ туда 23.12 • 21500₽\n✓ обратно 30.12 • 12500₽\n✓ 23.12-30.12 • 40400₽ - слитно дороже.",
       "isAffiliate": true,
       "affiliateBrand": "Aviasales",
       "affiliateProgram": "aviasales",
@@ -192,41 +2148,6 @@
     {
       "type": "tour",
       "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Шарм-эль-Шейх",
-        "code": "SSH",
-        "country": {
-          "ru": "Египет",
-          "en": "Egypt"
-        },
-        "kind": "city"
-      },
-      "price": 33300,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 6,
-      "departDate": "2026-12-23",
-      "returnDate": "2026-12-29",
-      "date": "2026-12-22T06:03:18+00:00",
-      "source": "turs_sale",
-      "link": "https://p.irat.es/SJ9n",
-      "text": "Шарм-эль-Шейх, 6 ночей\nВылет из: #Москва\nДаты: 23.12.26 - 29.12.26\nЦена: 33300P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max.ru/"
-    },
-    {
-      "type": "tour",
-      "from": {
         "name": "Город вылета уточняется",
         "code": "ANY",
         "country": {
@@ -285,9 +2206,9 @@
         "kind": "city"
       },
       "price": 38700,
-      "oldPrice": 39542,
-      "savings": 842,
-      "discount": 0.02,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
       "oneway": false,
       "roundTrip": true,
       "connections": [],
@@ -324,8 +2245,8 @@
         "kind": "country"
       },
       "price": 18000,
-      "oldPrice": 51783,
-      "savings": 33783,
+      "oldPrice": 51652,
+      "savings": 33652,
       "discount": 0.65,
       "oneway": false,
       "roundTrip": false,
@@ -522,216 +2443,6 @@
       "text": "🔥 Туры с детьми в Турцию 🇹🇷 из Москвы на 7 ночей от 32552 руб. на человека.\n✈️ Вылет 24 декабря - от 32552 руб/чел\n✈️ Вылет 24 декабря - от 33439 руб/чел\n✈️ Вылет 24 декабря - от 64022 руб/чел"
     },
     {
-      "type": "tour",
-      "from": {
-        "name": "Екатеринбург",
-        "code": "SVX",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Хайнань",
-        "code": "SYX",
-        "country": {
-          "ru": "Китай",
-          "en": "China"
-        },
-        "kind": "city"
-      },
-      "price": 56400,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2026-12-25",
-      "returnDate": "2027-01-01",
-      "date": "2026-12-21T17:14:13+00:00",
-      "source": "turs_sale",
-      "link": "https://p.irat.es/2tJO",
-      "text": "Хайнань, 7 ночей\nВылет из: #Екатеринбург #Новый_Год #Урал\nДаты: 25.12.26 - 01.01.27\nЦена: 56400P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАв"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Казань",
-        "code": "KZN",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Хайнань",
-        "code": "SYX",
-        "country": {
-          "ru": "Китай",
-          "en": "China"
-        },
-        "kind": "city"
-      },
-      "price": 57300,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2026-12-25",
-      "returnDate": "2027-01-01",
-      "date": "2026-12-21T17:10:52+00:00",
-      "source": "turs_sale",
-      "link": "https://p.irat.es/oNgK",
-      "text": "Хайнань, 7 ночей\nВылет из: #Казань #Новый_Год #Поволжье\nДаты: 25.12.26 - 01.01.27\nЦена: 57300P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиа"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Город вылета уточняется",
-        "code": "ANY",
-        "country": {
-          "ru": "Город вылета уточняется",
-          "en": "Город вылета уточняется"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Хайнань",
-        "code": "SYX",
-        "country": {
-          "ru": "Китай",
-          "en": "China"
-        },
-        "kind": "city"
-      },
-      "price": 73700,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2027-01-12",
-      "returnDate": "2027-01-19",
-      "date": "2026-12-21T17:10:49+00:00",
-      "source": "turs_sale",
-      "link": "https://p.irat.es/bjnw",
-      "text": "Хайнань, 7 ночей\nВылет из: #Новый_Год #СПб\nДаты: 12.01.27 - 19.01.27\nЦена: 73700P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max.r"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Санкт-Петербург",
-        "code": "LED",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Хургада",
-        "code": "HRG",
-        "country": {
-          "ru": "Египет",
-          "en": "Egypt"
-        },
-        "kind": "city"
-      },
-      "price": 46200,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 10,
-      "departDate": "2027-01-13",
-      "returnDate": "2027-01-23",
-      "date": "2026-12-21T17:09:02+00:00",
-      "source": "turs_sale",
-      "link": "https://p.irat.es/ZUbe",
-      "text": "Хургада, 10 ночей\nВылет из: #СПб\nДаты: 13.01.27 - 23.01.27\nЦена: 46200P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max.ru/piratesr"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Город вылета уточняется",
-        "code": "ANY",
-        "country": {
-          "ru": "Город вылета уточняется",
-          "en": "Город вылета уточняется"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Хургада",
-        "code": "HRG",
-        "country": {
-          "ru": "Египет",
-          "en": "Egypt"
-        },
-        "kind": "city"
-      },
-      "price": 33600,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2026-12-24",
-      "returnDate": "2026-12-31",
-      "date": "2026-12-21T17:04:35+00:00",
-      "source": "turs_sale",
-      "link": "https://p.irat.es/S2Wv",
-      "text": "Хургада, 7 ночей\nВылет из: #МинВоды #ЮФО\nДаты: 24.12.26 - 31.12.26\nЦена: 33600P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max.ru/"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Иркутск",
-        "code": "IKT",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Пхукет",
-        "code": "HKT",
-        "country": {
-          "ru": "Таиланд",
-          "en": "Thailand"
-        },
-        "kind": "city"
-      },
-      "price": 51200,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 11,
-      "departDate": "2026-12-23",
-      "returnDate": "2027-01-03",
-      "date": "2026-12-21T17:03:25+00:00",
-      "source": "turs_sale",
-      "link": "https://p.irat.es/uBD0",
-      "text": "Пхукет, 11 ночей\nВылет из: #Иркутск #Новый_Год #Сибирь\nДаты: 23.12.26 - 03.01.27\nЦена: 51200P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиаб"
-    },
-    {
       "type": "flight",
       "from": {
         "name": "Москва",
@@ -752,9 +2463,9 @@
         "kind": "city"
       },
       "price": 12400,
-      "oldPrice": 13066,
-      "savings": 666,
-      "discount": 0.05,
+      "oldPrice": 15101,
+      "savings": 2701,
+      "discount": 0.18,
       "oneway": false,
       "roundTrip": true,
       "connections": [],
@@ -982,9 +2693,9 @@
         "kind": "country"
       },
       "price": 14100,
-      "oldPrice": 39542,
-      "savings": 25442,
-      "discount": 0.64,
+      "oldPrice": 38346,
+      "savings": 24246,
+      "discount": 0.63,
       "oneway": false,
       "roundTrip": false,
       "connections": [],
@@ -1021,8 +2732,8 @@
         "kind": "city"
       },
       "price": 5700,
-      "oldPrice": 11889,
-      "savings": 6189,
+      "oldPrice": 11914,
+      "savings": 6214,
       "discount": 0.52,
       "oneway": true,
       "roundTrip": false,
@@ -1060,9 +2771,9 @@
         "kind": "city"
       },
       "price": 12700,
-      "oldPrice": 12712,
-      "savings": 12,
-      "discount": 0,
+      "oldPrice": 14297,
+      "savings": 1597,
+      "discount": 0.11,
       "oneway": false,
       "roundTrip": true,
       "connections": [],
@@ -1073,45 +2784,6 @@
       "source": "travelradar",
       "link": "https://www.aviasales.ru/search/MOW0303AYT1?marker=748397&currency=rub",
       "text": "Москва — Анталья за 12700₽ туда-обратно.\nБилеты → 03.03-10.03 • 12700₽",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Шарм-эль-Шейх",
-        "code": "SSH",
-        "country": {
-          "ru": "Египет",
-          "en": "Egypt"
-        },
-        "kind": "city"
-      },
-      "price": 26300,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [],
-      "nights": null,
-      "departDate": "2026-12-24",
-      "returnDate": "2027-01-02",
-      "date": "2026-12-21T13:54:20+00:00",
-      "source": "travelradar",
-      "link": "https://www.aviasales.ru/search/MOW2412SSH1?marker=748397&currency=rub",
-      "text": "Москва — Шарм-эш-Шейх за 26300₽ туда-обратно на Новый год.\nБилеты → 24.12-02.01 • 26300₽",
       "isAffiliate": true,
       "affiliateBrand": "Aviasales",
       "affiliateProgram": "aviasales",
@@ -1255,8 +2927,8 @@
         "kind": "city"
       },
       "price": 6400,
-      "oldPrice": 10374,
-      "savings": 3974,
+      "oldPrice": 10396,
+      "savings": 3996,
       "discount": 0.38,
       "oneway": false,
       "roundTrip": true,
@@ -1542,41 +3214,6 @@
       "text": "🔥 Туры во Вьетнам 🇻🇳 из Санкт-Петербурга на 7 ночей от 108517 руб. на человека.\n✈️ Вылет 5 января - от 108517 руб/чел\n✈️ Вылет 5 января - от 108910 руб/чел\n✈️ Вылет 5 января - от 115422 руб/чел"
     },
     {
-      "type": "tour",
-      "from": {
-        "name": "Владивосток",
-        "code": "VVO",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Хайнань",
-        "code": "SYX",
-        "country": {
-          "ru": "Китай",
-          "en": "China"
-        },
-        "kind": "city"
-      },
-      "price": 47400,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2026-12-25",
-      "returnDate": "2027-01-01",
-      "date": "2026-12-21T12:17:11+00:00",
-      "source": "turs_sale",
-      "link": "https://p.irat.es/9tEg",
-      "text": "Хайнань, 7 ночей\nВылет из: #Владивосток #Дальний_Восток #Новый_Год\nДаты: 25.12.26 - 01.01.27\nЦена: 47400P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/tur"
-    },
-    {
       "type": "flight",
       "from": {
         "name": "Москва",
@@ -1597,9 +3234,9 @@
         "kind": "country"
       },
       "price": 35700,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
+      "oldPrice": 36164,
+      "savings": 464,
+      "discount": 0.01,
       "oneway": false,
       "roundTrip": true,
       "connections": [
@@ -1615,228 +3252,6 @@
       "source": "samokatus",
       "link": "https://www.aviasales.ru/search/MOW2101MCT1?marker=748397&currency=rub",
       "text": "из Москвы в Оман 🇴🇲 за 35 700 р. RT (весной)\nGulf Air, пересадки в Бахрейне -",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Новосибирск",
-        "code": "OVB",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Пхукет",
-        "code": "HKT",
-        "country": {
-          "ru": "Таиланд",
-          "en": "Thailand"
-        },
-        "kind": "city"
-      },
-      "price": 62200,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 8,
-      "departDate": "2026-12-26",
-      "returnDate": "2027-01-03",
-      "date": "2026-12-21T12:11:50+00:00",
-      "source": "turs_sale",
-      "link": "https://p.irat.es/Cfrm",
-      "text": "Пхукет, 8 ночей\nВылет из: #Новосибирск #Новый_Год #Сибирь\nДаты: 26.12.26 - 03.01.27\nЦена: 62200P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАв"
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Ереван",
-        "code": "EVN",
-        "country": {
-          "ru": "Армения",
-          "en": "Armenia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "price": 3900,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": true,
-      "roundTrip": false,
-      "connections": [],
-      "nights": null,
-      "departDate": "2026-12-22",
-      "returnDate": null,
-      "date": "2026-12-21T12:10:08+00:00",
-      "source": "travelradar",
-      "link": "https://www.aviasales.ru/search/EVN2212MOW1?marker=748397&currency=rub",
-      "text": "Ереван — Москва за 3900₽ в одну сторону.\n✓ 22.12 • 3900₽\n✓ 23.12 • 3900₽",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Хургада",
-        "code": "HRG",
-        "country": {
-          "ru": "Египет",
-          "en": "Egypt"
-        },
-        "kind": "city"
-      },
-      "price": 33400,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 6,
-      "departDate": "2026-12-23",
-      "returnDate": "2026-12-29",
-      "date": "2026-12-21T12:05:22+00:00",
-      "source": "turs_sale",
-      "link": "https://p.irat.es/gTvL",
-      "text": "Хургада, 6 ночей\nВылет из: #Москва\nДаты: 23.12.26 - 29.12.26\nЦена: 33400P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max.ru/pirate"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Город вылета уточняется",
-        "code": "ANY",
-        "country": {
-          "ru": "Город вылета уточняется",
-          "en": "Город вылета уточняется"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Хайнань",
-        "code": "SYX",
-        "country": {
-          "ru": "Китай",
-          "en": "China"
-        },
-        "kind": "city"
-      },
-      "price": 71500,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 8,
-      "departDate": "2026-12-26",
-      "returnDate": "2027-01-03",
-      "date": "2026-12-21T12:03:03+00:00",
-      "source": "turs_sale",
-      "link": "https://p.irat.es/dgwQ",
-      "text": "Хайнань, 8 ночей\nВылет из: #Дальний_Восток #Новый_Год #Хабаровск\nДаты: 26.12.26 - 03.01.27\nЦена: 71500P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_"
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Белград",
-        "code": "BEG",
-        "country": {
-          "ru": "Сербия",
-          "en": "Serbia"
-        },
-        "kind": "city"
-      },
-      "price": 31800,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [],
-      "nights": null,
-      "departDate": "2027-01-20",
-      "returnDate": "2027-01-29",
-      "date": "2026-12-21T12:01:46+00:00",
-      "source": "travelradar",
-      "link": "https://www.aviasales.ru/search/MOW2001BEG1?marker=748397&currency=rub",
-      "text": "Москва — Белград за 31800₽ туда-обратно.\nБилеты → 20.01-29.01 • 31800₽",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Екатеринбург",
-        "code": "SVX",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Пхукет",
-        "code": "HKT",
-        "country": {
-          "ru": "Таиланд",
-          "en": "Thailand"
-        },
-        "kind": "city"
-      },
-      "price": 56200,
-      "oldPrice": 60479,
-      "savings": 4279,
-      "discount": 0.07,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [],
-      "nights": null,
-      "departDate": "2026-12-22",
-      "returnDate": "2027-01-02",
-      "date": "2026-12-21T11:47:47+00:00",
-      "source": "travelradar",
-      "link": "https://www.aviasales.ru/search/SVX2212HKT1?marker=748397&currency=rub",
-      "text": "Екатеринбург — Пхукет за 56200₽ туда-обратно на Новый год.\nБилеты → 22.12-02.01 • 56200₽",
       "isAffiliate": true,
       "affiliateBrand": "Aviasales",
       "affiliateProgram": "aviasales",
@@ -2042,41 +3457,6 @@
         "kind": "city"
       },
       "to": {
-        "name": "Шри-Ланка",
-        "code": "CMB",
-        "country": {
-          "ru": "Шри-Ланка",
-          "en": "Sri Lanka"
-        },
-        "kind": "country"
-      },
-      "price": 70000,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2027-01-16",
-      "returnDate": "2027-01-23",
-      "date": "2026-12-21T09:48:50+00:00",
-      "source": "turs_sale",
-      "link": "https://p.irat.es/ktVX",
-      "text": "Шри-Ланка, 7 ночей\nВылет из: #Москва\nДаты: 16.01.27 - 23.01.27\nЦена: 70000P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max.ru/pira"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
         "name": "Шанхай",
         "code": "PVG",
         "country": {
@@ -2121,8 +3501,8 @@
         "kind": "city"
       },
       "price": 8900,
-      "oldPrice": 10374,
-      "savings": 1474,
+      "oldPrice": 10396,
+      "savings": 1496,
       "discount": 0.14,
       "oneway": false,
       "roundTrip": false,
@@ -2267,111 +3647,6 @@
       "affiliateErid": null
     },
     {
-      "type": "tour",
-      "from": {
-        "name": "Екатеринбург",
-        "code": "SVX",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Хайнань",
-        "code": "SYX",
-        "country": {
-          "ru": "Китай",
-          "en": "China"
-        },
-        "kind": "city"
-      },
-      "price": 66200,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2026-12-25",
-      "returnDate": "2027-01-01",
-      "date": "2026-12-21T08:31:02+00:00",
-      "source": "turs_sale",
-      "link": "https://p.irat.es/2tJO",
-      "text": "Хайнань, 7 ночей\nВылет из: #Екатеринбург #Новый_Год #Урал\nДаты: 25.12.26 - 01.01.27\nЦена: 66200P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАв"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Казань",
-        "code": "KZN",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Шарджа",
-        "code": "SHJ",
-        "country": {
-          "ru": "ОАЭ",
-          "en": "UAE"
-        },
-        "kind": "city"
-      },
-      "price": 37400,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 6,
-      "departDate": "2027-01-10",
-      "returnDate": "2027-01-16",
-      "date": "2026-12-21T08:25:45+00:00",
-      "source": "turs_sale",
-      "link": "https://p.irat.es/hYe8",
-      "text": "Шарджа, 6 ночей\nВылет из: #Казань #Новый_Год #Поволжье\nДаты: 10.01.27 - 16.01.27\nЦена: 37400P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиаб"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Нячанг",
-        "code": "CXR",
-        "country": {
-          "ru": "Вьетнам",
-          "en": "Vietnam"
-        },
-        "kind": "city"
-      },
-      "price": 78600,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 11,
-      "departDate": "2027-01-18",
-      "returnDate": "2027-01-29",
-      "date": "2026-12-21T08:24:30+00:00",
-      "source": "turs_sale",
-      "link": "https://p.irat.es/hjLx",
-      "text": "Нячанг, 11 ночей\nВылет из: #Москва\nДаты: 18.01.27 - 29.01.27\nЦена: 78600P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАвиабилеты: max.ru/pirate"
-    },
-    {
       "type": "flight",
       "from": {
         "name": "Москва",
@@ -2431,8 +3706,8 @@
         "kind": "city"
       },
       "price": 14500,
-      "oldPrice": 25064,
-      "savings": 10564,
+      "oldPrice": 25076,
+      "savings": 10576,
       "discount": 0.42,
       "oneway": false,
       "roundTrip": true,
@@ -2470,9 +3745,9 @@
         "kind": "city"
       },
       "price": 18800,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
+      "oldPrice": 18881,
+      "savings": 81,
+      "discount": 0,
       "oneway": false,
       "roundTrip": true,
       "connections": [],
@@ -2548,9 +3823,9 @@
         "kind": "country"
       },
       "price": 38600,
-      "oldPrice": 39542,
-      "savings": 942,
-      "discount": 0.02,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
       "oneway": false,
       "roundTrip": true,
       "connections": [],
@@ -2906,8 +4181,8 @@
         "kind": "city"
       },
       "price": 8212,
-      "oldPrice": 18282,
-      "savings": 10070,
+      "oldPrice": 18328,
+      "savings": 10116,
       "discount": 0.55,
       "oneway": false,
       "roundTrip": false,
@@ -3063,840 +4338,53 @@
       "source": "luckywings",
       "link": "https://www.turscanner.ru/?city=2",
       "text": "🔥 во Вьетнам на 9 ночей в январе от 79 000/чел"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Хайнань",
-        "code": "SYX",
-        "country": {
-          "ru": "Китай",
-          "en": "China"
-        },
-        "kind": "city"
-      },
-      "price": 63100,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": null,
-      "departDate": "2027-02-04",
-      "returnDate": null,
-      "date": "2026-12-20T15:21:18+00:00",
-      "source": "luckywings",
-      "link": "https://luckywings.ru/blog/prjamye-rejsy-i-tury-na-hajnan-poslednie-novosti-i-pravila-vezda/",
-      "text": "🔥 на Хайнань (Китай) на неделю и дольше в феврале от 63 100/чел, виза не нужна (вылеты 3 или 4 февраля)\n👀 про отели, погоду и способы расплачиваться на острове"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Сеул",
-        "code": "SEL",
-        "country": {
-          "ru": "Южная Корея",
-          "en": "South Korea"
-        },
-        "kind": "city"
-      },
-      "price": 38000,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [
-        {
-          "name": "Шымкент",
-          "code": "CIT"
-        }
-      ],
-      "nights": null,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-12-20T13:50:10+00:00",
-      "source": "samokatus",
-      "link": "https://l.samokatus.ru/wE9h",
-      "text": "из Москвы в Сеул 🇰🇷 за 38 000 р. RT (зимой-весной)\nSCAT, пересадки в Шымкенте - \n🗓 Все даты: \n📌 Наш путеводитель по Сеулу: \n🏨 Отели в Сеуле:"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Город вылета уточняется",
-        "code": "ANY",
-        "country": {
-          "ru": "Город вылета уточняется",
-          "en": "Город вылета уточняется"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Абхазия",
-        "code": "SUI",
-        "country": {
-          "ru": "Абхазия",
-          "en": "Abkhazia"
-        },
-        "kind": "country"
-      },
-      "price": 23447,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2026-12-24",
-      "returnDate": "2026-12-31",
-      "date": "2026-12-20T12:45:41+00:00",
-      "source": "gorashietury",
-      "link": "https://tour.checkintime.ru/search/St.Petersburg-RU-to-Gagra-AB-departure-24.12.2026-for-7-nights-2-adults-0-kids-1..5-stars-package-type?filter_rating=8&sort_by=price,asc&aflt=CheckInTime",
-      "text": "🔥 Туры в Абхазию 🇦🇧 из Санкт-Петербурга на 7 ночей от 23447 руб. на человека.\n✈️ Вылет 24 декабря - от 23447 руб/чел\n✈️ Вылет 24 декабря - от 26927 руб/чел\n✈️ Вылет 24 декабря - от 37936 руб/чел"
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Екатеринбург",
-        "code": "SVX",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Шарм-эль-Шейх",
-        "code": "SSH",
-        "country": {
-          "ru": "Египет",
-          "en": "Egypt"
-        },
-        "kind": "city"
-      },
-      "price": 7600,
-      "oldPrice": 25652,
-      "savings": 18052,
-      "discount": 0.7,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": null,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-12-20T12:20:57+00:00",
-      "source": "samokatus",
-      "link": "https://www.aviasales.ru/search/SVX2101SSH1?marker=748397&currency=rub",
-      "text": "из Екатеринбурга в Шарм-эш-Шейх 🇪🇬 за 7 600 р. OW (декабрь)\nAlmasria, прямой рейс с багажом - \n🗓 Все даты:",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Краснодар",
-        "code": "KRR",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Стамбул",
-        "code": "IST",
-        "country": {
-          "ru": "Турция",
-          "en": "Turkey"
-        },
-        "kind": "city"
-      },
-      "price": 4700,
-      "oldPrice": 10029,
-      "savings": 5329,
-      "discount": 0.53,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": null,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-12-20T12:20:57+00:00",
-      "source": "samokatus",
-      "link": "https://www.aviasales.ru/search/KRR2101IST1?marker=748397&currency=rub",
-      "text": "из Краснодара в Стамбул 🇹🇷 за 4 700 р. OW (январь)\nАзимут, прямой рейс - \n🗓 Все даты:",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Санкт-Петербург",
-        "code": "LED",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Египет",
-        "code": "HRG",
-        "country": {
-          "ru": "Египет",
-          "en": "Egypt"
-        },
-        "kind": "country"
-      },
-      "price": 43200,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 9,
-      "departDate": "2027-01-01",
-      "returnDate": "2027-01-10",
-      "date": "2026-12-20T11:09:11+00:00",
-      "source": "nachemodanahspb",
-      "link": "https://level.tpx.gr/aSBJGNSi?erid=2VtzqwsMKs9",
-      "text": "🎄Туры в Египет \"все включено \"на 9 ночей с возвратом 1 января от 43.200 руб/чел",
-      "originalLink": "https://level.tpx.lu/gHAValp2",
-      "isAffiliate": true,
-      "affiliateBrand": "Level.Travel",
-      "affiliateProgram": "leveltravel",
-      "affiliateErid": "2VtzqwsMKs9"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Город вылета уточняется",
-        "code": "ANY",
-        "country": {
-          "ru": "Город вылета уточняется",
-          "en": "Город вылета уточняется"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Турция",
-        "code": "IST",
-        "country": {
-          "ru": "Турция",
-          "en": "Turkey"
-        },
-        "kind": "country"
-      },
-      "price": 39970,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-12-20T10:59:58+00:00",
-      "source": "tg_otpuskpro",
-      "link": "https://otpusk.pro/?tvsearch=45cdju",
-      "text": "🇹🇷 Турция от 7 ночей от 39 970 ₽ за двоих"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Город вылета уточняется",
-        "code": "ANY",
-        "country": {
-          "ru": "Город вылета уточняется",
-          "en": "Город вылета уточняется"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Египет",
-        "code": "HRG",
-        "country": {
-          "ru": "Египет",
-          "en": "Egypt"
-        },
-        "kind": "country"
-      },
-      "price": 57313,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 8,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-12-20T10:59:58+00:00",
-      "source": "tg_otpuskpro",
-      "link": "https://otpusk.pro/?tvsearch=45cdju",
-      "text": "🇪🇬 Египет от 8 ночей от 57 313 ₽ за двоих, завтрак"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Город вылета уточняется",
-        "code": "ANY",
-        "country": {
-          "ru": "Город вылета уточняется",
-          "en": "Город вылета уточняется"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "ОАЭ",
-        "code": "DXB",
-        "country": {
-          "ru": "ОАЭ",
-          "en": "UAE"
-        },
-        "kind": "country"
-      },
-      "price": 60958,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 6,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-12-20T10:59:58+00:00",
-      "source": "tg_otpuskpro",
-      "link": "https://otpusk.pro/?tvsearch=45cdju",
-      "text": "🇦🇪 ОАЭ от 6 ночей от 60 958 ₽ за двоих, завтрак"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Город вылета уточняется",
-        "code": "ANY",
-        "country": {
-          "ru": "Город вылета уточняется",
-          "en": "Город вылета уточняется"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Таиланд",
-        "code": "BKK",
-        "country": {
-          "ru": "Таиланд",
-          "en": "Thailand"
-        },
-        "kind": "country"
-      },
-      "price": 128140,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 8,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-12-20T10:59:58+00:00",
-      "source": "tg_otpuskpro",
-      "link": "https://otpusk.pro/?tvsearch=45cdju",
-      "text": "🇹🇭 Таиланд от 8 ночей от 128 140 ₽ за двоих"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Город вылета уточняется",
-        "code": "ANY",
-        "country": {
-          "ru": "Город вылета уточняется",
-          "en": "Город вылета уточняется"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Индия",
-        "code": "DEL",
-        "country": {
-          "ru": "Индия",
-          "en": "India"
-        },
-        "kind": "country"
-      },
-      "price": 152240,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 8,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-12-20T10:59:58+00:00",
-      "source": "tg_otpuskpro",
-      "link": "https://otpusk.pro/?tvsearch=45cdju",
-      "text": "🇮🇳 Индия от 8 ночей от 152 240 ₽ за двоих, завтрак"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Город вылета уточняется",
-        "code": "ANY",
-        "country": {
-          "ru": "Город вылета уточняется",
-          "en": "Город вылета уточняется"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Мальдивы",
-        "code": "MLE",
-        "country": {
-          "ru": "Мальдивы",
-          "en": "Maldives"
-        },
-        "kind": "country"
-      },
-      "price": 157776,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 1,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-12-20T10:59:58+00:00",
-      "source": "tg_otpuskpro",
-      "link": "https://otpusk.pro/?tvsearch=45cdju",
-      "text": "🇲🇻 Мальдивы от 4+1 ночей от 157 776 ₽ за двоих, завтраки"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Город вылета уточняется",
-        "code": "ANY",
-        "country": {
-          "ru": "Город вылета уточняется",
-          "en": "Город вылета уточняется"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Китай",
-        "code": "PEK",
-        "country": {
-          "ru": "Китай",
-          "en": "China"
-        },
-        "kind": "country"
-      },
-      "price": 161794,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 8,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-12-20T10:59:58+00:00",
-      "source": "tg_otpuskpro",
-      "link": "https://otpusk.pro/?tvsearch=45cdju",
-      "text": "🇨🇳 Китай (Хайнань)  от 8 ночей от 161 794 ₽ за двоих, завтрак"
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Сейшелы",
-        "code": "SEZ",
-        "country": {
-          "ru": "Сейшелы",
-          "en": "Seychelles"
-        },
-        "kind": "country"
-      },
-      "price": 36700,
-      "oldPrice": 45751,
-      "savings": 9051,
-      "discount": 0.2,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [],
-      "nights": null,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-12-20T10:31:06+00:00",
-      "source": "samokatus",
-      "link": "https://www.aviasales.ru/search/MOW2101SEZ1?marker=748397&currency=rub",
-      "text": "Может, все же на Сейшелы 🇸🇨, а? Летим из Москвы за 36 700 р. RT (декабрь)\nАэрофлот, прямые рейсы - \n🗓 Все даты: \neSIM на Сейшелы:",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Екатеринбург",
-        "code": "SVX",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Санкт-Петербург",
-        "code": "LED",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "price": 1500,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": null,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-12-20T09:17:01+00:00",
-      "source": "samokatus",
-      "link": "https://www.aviasales.ru/search/SVX2101LED1?marker=748397&currency=rub",
-      "text": "из Екатеринбурга в Петербург 🇷🇺 за 1 500 р. OW (декабрь)\nАэрофлот, прямой рейс с багажом - \n🗓 Все даты:",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Уфа",
-        "code": "UFA",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Сочи",
-        "code": "AER",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "price": 3600,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": null,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-12-20T09:17:01+00:00",
-      "source": "samokatus",
-      "link": "https://www.aviasales.ru/search/UFA2101AER1?marker=748397&currency=rub",
-      "text": "из Уфы в Сочи 🇷🇺 за 3 600 р. OW (зимой)\nПобеда, прямой рейс - \n🗓 Все даты:",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Египет",
-        "code": "HRG",
-        "country": {
-          "ru": "Египет",
-          "en": "Egypt"
-        },
-        "kind": "country"
-      },
-      "price": 34300,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": null,
-      "departDate": "2026-12",
-      "returnDate": null,
-      "date": "2026-12-20T09:07:59+00:00",
-      "source": "luckywings",
-      "link": "https://www.turscanner.ru/?city=1&month[]=12",
-      "text": "🔥 в Египет на неделю в декабре от 34 300/чел, все включено (вылеты 22, 23, 24-го)"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Хургада",
-        "code": "HRG",
-        "country": {
-          "ru": "Египет",
-          "en": "Egypt"
-        },
-        "kind": "city"
-      },
-      "price": 47100,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 9,
-      "departDate": "2026-12-26",
-      "returnDate": "2027-01-04",
-      "date": "2026-12-20T09:07:59+00:00",
-      "source": "luckywings",
-      "link": "https://www.turscanner.ru/?city=1&month[]=12",
-      "text": "🎄 с 26 декабря (Шарм) или 6 января (Хургада) на 7-9 ночей от 47 100/чел, все включено (финальные цены с учетом обязательных новогодних или рождественских ужинов отобразятся после выбора отеля и номер"
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Иркутск",
-        "code": "IKT",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Филиппины",
-        "code": "MNL",
-        "country": {
-          "ru": "Филиппины",
-          "en": "Philippines"
-        },
-        "kind": "country"
-      },
-      "price": 29900,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [
-        {
-          "name": "Пекин",
-          "code": "PEK"
-        }
-      ],
-      "nights": null,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-12-20T08:35:06+00:00",
-      "source": "samokatus",
-      "link": "https://www.aviasales.ru/search/IKT2101MNL1?marker=748397&currency=rub",
-      "text": "из Иркутска на Филиппины 🇵🇭 за 29 900 р. RT (весной)\nAir China, через Пекин - \n🗓 Все даты:",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Новосибирск",
-        "code": "OVB",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Пхукет",
-        "code": "HKT",
-        "country": {
-          "ru": "Таиланд",
-          "en": "Thailand"
-        },
-        "kind": "city"
-      },
-      "price": 39300,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [
-        {
-          "name": "Пекин",
-          "code": "PEK"
-        }
-      ],
-      "nights": null,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-12-20T08:35:06+00:00",
-      "source": "samokatus",
-      "link": "https://www.aviasales.ru/search/OVB2101HKT1?marker=748397&currency=rub",
-      "text": "из Новосибирска на Пхукет 🇹🇭 за 39 300 р. RT (с захватом Нового года)\nSiam Wings, прямые рейсы с багажом - \n🗓 Все даты:",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Алматы",
-        "code": "ALA",
-        "country": {
-          "ru": "Казахстан",
-          "en": "Kazakhstan"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Мальдивы",
-        "code": "MLE",
-        "country": {
-          "ru": "Мальдивы",
-          "en": "Maldives"
-        },
-        "kind": "country"
-      },
-      "price": 27300,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [],
-      "nights": null,
-      "departDate": "2026-12-22",
-      "returnDate": "2026-12-30",
-      "date": "2026-12-20T08:15:26+00:00",
-      "source": "samokatus",
-      "link": "https://www.aviasales.ru/search/ALA2212MLE1?marker=748397&currency=rub",
-      "text": "из Алматы на Мальдивы 🇲🇻 за 27 300 р. RT (22 декабря — 30 декабря)\nВсе даты (есть даже с обратным вылетом 1 января):",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
     }
   ],
   "health": [
     {
       "channel": "vandroukiru",
       "status": "ok",
-      "checkedAt": "2026-12-22T07:53:57.732Z",
-      "fetchedPosts": 12,
-      "freshPosts": 12,
-      "latestPostAt": "2026-12-22T07:10:23+00:00",
+      "checkedAt": "2026-12-22T15:45:50.881Z",
+      "fetchedPosts": 14,
+      "freshPosts": 14,
+      "latestPostAt": "2026-12-22T14:38:45+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "samokatus",
       "status": "ok",
-      "checkedAt": "2026-12-22T07:53:57.732Z",
+      "checkedAt": "2026-12-22T15:45:50.881Z",
       "fetchedPosts": 20,
       "freshPosts": 20,
-      "latestPostAt": "2026-12-21T18:21:01+00:00",
+      "latestPostAt": "2026-12-22T15:06:25+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "travelradar",
       "status": "ok",
-      "checkedAt": "2026-12-22T07:53:57.732Z",
+      "checkedAt": "2026-12-22T15:45:50.881Z",
       "fetchedPosts": 20,
       "freshPosts": 20,
-      "latestPostAt": "2026-12-22T06:47:36+00:00",
+      "latestPostAt": "2026-12-22T15:14:13+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "nachemodanahspb",
       "status": "ok",
-      "checkedAt": "2026-12-22T07:53:57.732Z",
+      "checkedAt": "2026-12-22T15:45:50.881Z",
       "fetchedPosts": 20,
       "freshPosts": 9,
-      "latestPostAt": "2026-12-22T06:36:07+00:00",
+      "latestPostAt": "2026-12-22T11:55:47+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "toursmsk",
       "status": "degraded",
-      "checkedAt": "2026-12-22T07:53:57.732Z",
+      "checkedAt": "2026-12-22T15:45:50.881Z",
       "fetchedPosts": 0,
       "freshPosts": 0,
       "latestPostAt": null,
@@ -3906,7 +4394,7 @@
     {
       "channel": "toursspb",
       "status": "degraded",
-      "checkedAt": "2026-12-22T07:53:57.732Z",
+      "checkedAt": "2026-12-22T15:45:50.881Z",
       "fetchedPosts": 0,
       "freshPosts": 0,
       "latestPostAt": null,
@@ -3916,17 +4404,17 @@
     {
       "channel": "luckywings",
       "status": "ok",
-      "checkedAt": "2026-12-22T07:53:57.732Z",
+      "checkedAt": "2026-12-22T15:45:50.881Z",
       "fetchedPosts": 19,
-      "freshPosts": 8,
-      "latestPostAt": "2026-12-21T19:13:20+00:00",
+      "freshPosts": 6,
+      "latestPostAt": "2026-12-22T15:39:47+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "onlinetours",
       "status": "ok",
-      "checkedAt": "2026-12-22T07:53:57.732Z",
+      "checkedAt": "2026-12-22T15:45:50.881Z",
       "fetchedPosts": 13,
       "freshPosts": 1,
       "latestPostAt": "2026-12-21T13:47:29+00:00",
@@ -3936,50 +4424,50 @@
     {
       "channel": "travelata",
       "status": "ok",
-      "checkedAt": "2026-12-22T07:53:57.732Z",
-      "fetchedPosts": 11,
-      "freshPosts": 8,
-      "latestPostAt": "2026-12-22T05:31:31+00:00",
+      "checkedAt": "2026-12-22T15:45:50.881Z",
+      "fetchedPosts": 13,
+      "freshPosts": 10,
+      "latestPostAt": "2026-12-22T14:20:41+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "leveltravel",
       "status": "ok",
-      "checkedAt": "2026-12-22T07:53:57.732Z",
-      "fetchedPosts": 6,
-      "freshPosts": 5,
-      "latestPostAt": "2026-12-22T06:46:11+00:00",
+      "checkedAt": "2026-12-22T15:45:50.881Z",
+      "fetchedPosts": 9,
+      "freshPosts": 8,
+      "latestPostAt": "2026-12-22T13:13:14+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "gorashietury",
       "status": "ok",
-      "checkedAt": "2026-12-22T07:53:57.732Z",
+      "checkedAt": "2026-12-22T15:45:50.881Z",
       "fetchedPosts": 20,
       "freshPosts": 14,
-      "latestPostAt": "2026-12-22T06:35:40+00:00",
+      "latestPostAt": "2026-12-22T12:45:44+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "tg_otpuskpro",
       "status": "ok",
-      "checkedAt": "2026-12-22T07:53:57.732Z",
+      "checkedAt": "2026-12-22T15:45:50.881Z",
       "fetchedPosts": 19,
       "freshPosts": 2,
-      "latestPostAt": "2026-12-21T11:59:57+00:00",
+      "latestPostAt": "2026-12-22T13:02:45+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "turs_sale",
       "status": "ok",
-      "checkedAt": "2026-12-22T07:53:57.732Z",
+      "checkedAt": "2026-12-22T15:45:50.882Z",
       "fetchedPosts": 20,
       "freshPosts": 20,
-      "latestPostAt": "2026-12-22T06:03:18+00:00",
+      "latestPostAt": "2026-12-22T12:26:04+00:00",
       "reusedPrevious": false,
       "error": null
     }

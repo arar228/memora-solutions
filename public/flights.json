@@ -1,12 +1,83 @@
 {
-  "updatedAt": "2026-12-26T01:15:51.239Z",
+  "updatedAt": "2026-12-26T10:09:49.895Z",
   "source": "travelpayouts",
   "market": "ru",
   "currency": "rub",
   "coverage": {
     "requested": 30,
     "candidates": 30,
-    "checked": 30
+    "checked": 29
   },
-  "items": []
+  "items": [
+    {
+      "origin": "MOW",
+      "destination": "SKX",
+      "depart_date": "2027-01-03",
+      "return_date": "2027-01-04",
+      "price": 2701,
+      "median": 5584,
+      "discount": 0.5162965616045845,
+      "samples": 30,
+      "number_of_changes": 0,
+      "found_at": "2026-12-26T09:40:11",
+      "link": "https://www.aviasales.ru/search/MOW0301SKX04011?marker=748397&currency=rub",
+      "key": "MOW-SKX-2027-01-03-2701"
+    },
+    {
+      "origin": "KUN",
+      "destination": "CPH",
+      "depart_date": "2027-01-20",
+      "return_date": "2027-01-25",
+      "price": 2587,
+      "median": 5091,
+      "discount": 0.49184835985071695,
+      "samples": 20,
+      "number_of_changes": 0,
+      "found_at": "2026-12-26T09:48:18",
+      "link": "https://www.aviasales.ru/search/KUN2001CPH25011?marker=748397&currency=rub",
+      "key": "KUN-CPH-2027-01-20-2587"
+    },
+    {
+      "origin": "PKV",
+      "destination": "MOW",
+      "depart_date": "2026-12-30",
+      "return_date": "2027-01-08",
+      "price": 3540,
+      "median": 5580,
+      "discount": 0.3655913978494624,
+      "samples": 30,
+      "number_of_changes": 0,
+      "found_at": "2026-12-26T09:42:03",
+      "link": "https://www.aviasales.ru/search/PKV3012MOW08011?marker=748397&currency=rub",
+      "key": "PKV-MOW-2026-12-30-3540"
+    },
+    {
+      "origin": "NMA",
+      "destination": "TAS",
+      "depart_date": "2027-01-23",
+      "return_date": "2027-01-24",
+      "price": 2414,
+      "median": 3329.5,
+      "discount": 0.2749662111428142,
+      "samples": 30,
+      "number_of_changes": 0,
+      "found_at": "2026-12-26T09:38:37",
+      "link": "https://www.aviasales.ru/search/NMA2301TAS24011?marker=748397&currency=rub",
+      "key": "NMA-TAS-2027-01-23-2414"
+    },
+    {
+      "origin": "KUF",
+      "destination": "KZN",
+      "depart_date": "2027-01-08",
+      "return_date": "2027-01-11",
+      "price": 3329,
+      "median": 4589.5,
+      "discount": 0.27464865453753134,
+      "samples": 30,
+      "number_of_changes": 0,
+      "found_at": "2026-12-26T09:37:53",
+      "link": "https://www.aviasales.ru/search/KUF0801KZN11011?marker=748397&currency=rub",
+      "key": "KUF-KZN-2027-01-08-3329"
+    }
+  ]
 }

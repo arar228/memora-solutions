@@ -1,55 +1,41 @@
 {
-  "updatedAt": "2026-12-27T05:53:14.334Z",
+  "updatedAt": "2026-12-27T13:27:54.150Z",
   "source": "travelpayouts",
   "market": "ru",
   "currency": "rub",
   "coverage": {
     "requested": 30,
     "candidates": 30,
-    "checked": 28
+    "checked": 29
   },
   "items": [
-    {
-      "origin": "BUS",
-      "destination": "AER",
-      "depart_date": "2027-01-01",
-      "return_date": "2027-01-08",
-      "price": 3583,
-      "median": 10643,
-      "discount": 0.6633468007140844,
-      "samples": 30,
-      "number_of_changes": 0,
-      "found_at": "2026-12-27T05:28:19",
-      "link": "https://www.aviasales.ru/search/BUS0101AER08011?marker=748397&currency=rub",
-      "key": "BUS-AER-2027-01-01-3583"
-    },
     {
       "origin": "AGP",
       "destination": "PMI",
       "depart_date": "2027-01-01",
       "return_date": "2027-01-04",
-      "price": 2700,
+      "price": 2714,
       "median": 4240,
-      "discount": 0.3632075471698113,
+      "discount": 0.3599056603773585,
       "samples": 4,
       "number_of_changes": 0,
-      "found_at": "2026-12-27T05:24:23",
+      "found_at": "2026-12-27T13:19:01",
       "link": "https://www.aviasales.ru/search/AGP0101PMI04011?marker=748397&currency=rub",
-      "key": "AGP-PMI-2027-01-01-2700"
+      "key": "AGP-PMI-2027-01-01-2714"
     },
     {
-      "origin": "MOW",
-      "destination": "SKX",
-      "depart_date": "2027-01-03",
-      "return_date": "2027-01-11",
-      "price": 3825,
-      "median": 5584,
-      "discount": 0.31500716332378226,
+      "origin": "GOJ",
+      "destination": "MOW",
+      "depart_date": "2026-12-27",
+      "return_date": "2026-12-28",
+      "price": 3078,
+      "median": 4748,
+      "discount": 0.35172704296545915,
       "samples": 30,
       "number_of_changes": 0,
-      "found_at": "2026-12-27T05:33:23",
-      "link": "https://www.aviasales.ru/search/MOW0301SKX11011?marker=748397&currency=rub",
-      "key": "MOW-SKX-2027-01-03-3825"
+      "found_at": "2026-12-27T13:14:46",
+      "link": "https://www.aviasales.ru/search/GOJ2712MOW28121?marker=748397&currency=rub",
+      "key": "GOJ-MOW-2026-12-27-3078"
     }
   ]
 }

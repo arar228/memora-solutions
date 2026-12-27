@@ -1,69 +1,55 @@
 {
-  "updatedAt": "2026-12-26T21:57:18.847Z",
+  "updatedAt": "2026-12-27T05:53:14.334Z",
   "source": "travelpayouts",
   "market": "ru",
   "currency": "rub",
   "coverage": {
     "requested": 30,
     "candidates": 30,
-    "checked": 30
+    "checked": 28
   },
   "items": [
     {
-      "origin": "NAP",
-      "destination": "LON",
-      "depart_date": "2027-01-22",
-      "return_date": "2027-01-24",
-      "price": 2754,
-      "median": 10916,
-      "discount": 0.7477097838035911,
-      "samples": 21,
-      "number_of_changes": 0,
-      "found_at": "2026-12-26T21:28:41",
-      "link": "https://www.aviasales.ru/search/NAP2201LON24011?marker=748397&currency=rub",
-      "key": "NAP-LON-2027-01-22-2754"
-    },
-    {
-      "origin": "GDN",
-      "destination": "GOT",
-      "depart_date": "2027-01-16",
-      "return_date": "2027-01-19",
-      "price": 2127,
-      "median": 5110,
-      "discount": 0.5837573385518591,
-      "samples": 27,
-      "number_of_changes": 0,
-      "found_at": "2026-12-26T21:26:00",
-      "link": "https://www.aviasales.ru/search/GDN1601GOT19011?marker=748397&currency=rub",
-      "key": "GDN-GOT-2027-01-16-2127"
-    },
-    {
-      "origin": "SKX",
-      "destination": "MOW",
-      "depart_date": "2027-01-04",
-      "return_date": "2027-01-10",
-      "price": 2684,
-      "median": 5584,
-      "discount": 0.5193409742120344,
+      "origin": "BUS",
+      "destination": "AER",
+      "depart_date": "2027-01-01",
+      "return_date": "2027-01-08",
+      "price": 3583,
+      "median": 10643,
+      "discount": 0.6633468007140844,
       "samples": 30,
       "number_of_changes": 0,
-      "found_at": "2026-12-26T21:29:17",
-      "link": "https://www.aviasales.ru/search/SKX0401MOW10011?marker=748397&currency=rub",
-      "key": "SKX-MOW-2027-01-04-2684"
+      "found_at": "2026-12-27T05:28:19",
+      "link": "https://www.aviasales.ru/search/BUS0101AER08011?marker=748397&currency=rub",
+      "key": "BUS-AER-2027-01-01-3583"
+    },
+    {
+      "origin": "AGP",
+      "destination": "PMI",
+      "depart_date": "2027-01-01",
+      "return_date": "2027-01-04",
+      "price": 2700,
+      "median": 4240,
+      "discount": 0.3632075471698113,
+      "samples": 4,
+      "number_of_changes": 0,
+      "found_at": "2026-12-27T05:24:23",
+      "link": "https://www.aviasales.ru/search/AGP0101PMI04011?marker=748397&currency=rub",
+      "key": "AGP-PMI-2027-01-01-2700"
     },
     {
       "origin": "MOW",
       "destination": "SKX",
-      "depart_date": "2027-01-10",
+      "depart_date": "2027-01-03",
       "return_date": "2027-01-11",
-      "price": 3161,
+      "price": 3825,
       "median": 5584,
-      "discount": 0.43391833810888253,
+      "discount": 0.31500716332378226,
       "samples": 30,
       "number_of_changes": 0,
-      "found_at": "2026-12-26T21:25:43",
-      "link": "https://www.aviasales.ru/search/MOW1001SKX11011?marker=748397&currency=rub",
-      "key": "MOW-SKX-2027-01-10-3161"
+      "found_at": "2026-12-27T05:33:23",
+      "link": "https://www.aviasales.ru/search/MOW0301SKX11011?marker=748397&currency=rub",
+      "key": "MOW-SKX-2027-01-03-3825"
     }
   ]
 }

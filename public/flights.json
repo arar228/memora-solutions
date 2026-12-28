@@ -1,41 +1,55 @@
 {
-  "updatedAt": "2026-12-28T11:41:11.504Z",
+  "updatedAt": "2026-12-28T22:34:44.137Z",
   "source": "travelpayouts",
   "market": "ru",
   "currency": "rub",
   "coverage": {
     "requested": 30,
     "candidates": 30,
-    "checked": 29
+    "checked": 30
   },
   "items": [
     {
-      "origin": "LON",
-      "destination": "VRN",
-      "depart_date": "2027-01-16",
-      "return_date": "2027-01-22",
-      "price": 2844,
-      "median": 4786,
-      "discount": 0.4057668198913498,
-      "samples": 12,
+      "origin": "MOW",
+      "destination": "SKX",
+      "depart_date": "2027-01-10",
+      "return_date": "2027-01-11",
+      "price": 3179,
+      "median": 5575.5,
+      "discount": 0.42982692135234507,
+      "samples": 30,
       "number_of_changes": 0,
-      "found_at": "2026-12-28T11:18:24",
-      "link": "https://www.aviasales.ru/search/LON1601VRN22011?marker=748397&currency=rub",
-      "key": "LON-VRN-2027-01-16-2844"
+      "found_at": "2026-12-28T22:10:45",
+      "link": "https://www.aviasales.ru/search/MOW1001SKX11011?marker=748397&currency=rub",
+      "key": "MOW-SKX-2027-01-10-3179"
     },
     {
-      "origin": "AGP",
-      "destination": "PMI",
-      "depart_date": "2027-01-01",
-      "return_date": "2027-01-04",
-      "price": 2781,
-      "median": 4266.5,
-      "discount": 0.34817766318996834,
-      "samples": 4,
+      "origin": "HSA",
+      "destination": "ALA",
+      "depart_date": "2027-01-21",
+      "return_date": "2027-01-23",
+      "price": 5765,
+      "median": 9097.5,
+      "discount": 0.36630942566639185,
+      "samples": 28,
       "number_of_changes": 0,
-      "found_at": "2026-12-28T11:19:49",
-      "link": "https://www.aviasales.ru/search/AGP0101PMI04011?marker=748397&currency=rub",
-      "key": "AGP-PMI-2027-01-01-2781"
+      "found_at": "2026-12-28T22:00:20",
+      "link": "https://www.aviasales.ru/search/HSA2101ALA23011?marker=748397&currency=rub",
+      "key": "HSA-ALA-2027-01-21-5765"
+    },
+    {
+      "origin": "KZN",
+      "destination": "KUF",
+      "depart_date": "2027-01-08",
+      "return_date": "2027-01-11",
+      "price": 3295,
+      "median": 4395.5,
+      "discount": 0.25036969628028666,
+      "samples": 30,
+      "number_of_changes": 0,
+      "found_at": "2026-12-28T22:03:26",
+      "link": "https://www.aviasales.ru/search/KZN0801KUF11011?marker=748397&currency=rub",
+      "key": "KZN-KUF-2027-01-08-3295"
     }
   ]
 }

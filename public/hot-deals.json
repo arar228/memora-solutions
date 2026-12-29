@@ -1,7 +1,801 @@
 {
-  "updatedAt": "2026-12-29T02:18:04.680Z",
+  "updatedAt": "2026-12-29T09:56:21.198Z",
   "marker": "748397",
   "deals": [
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Австралия",
+        "code": "SYD",
+        "country": {
+          "ru": "Австралия",
+          "en": "Australia"
+        },
+        "kind": "country"
+      },
+      "price": 71200,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": "2027-02",
+      "returnDate": null,
+      "date": "2026-12-29T09:41:13+00:00",
+      "source": "vandroukiru",
+      "link": "https://www.aviasales.ru/search/MOW0102SYD1?marker=748397&currency=rub",
+      "text": "Полёты из Москвы в Австралию в феврале-июне за 71200 рублей туда-обратно!",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Шри-Ланка",
+        "code": "CMB",
+        "country": {
+          "ru": "Шри-Ланка",
+          "en": "Sri Lanka"
+        },
+        "kind": "country"
+      },
+      "price": 47600,
+      "oldPrice": 50853,
+      "savings": 3253,
+      "discount": 0.06,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [
+        {
+          "name": "Бахрейн",
+          "code": "BAH"
+        }
+      ],
+      "nights": null,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-12-29T09:29:08+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/MOW2801CMB1?marker=748397&currency=rub",
+      "text": "из Москвы на Шри-Ланку 🇱🇰 за 47 600 р. RT (зимой-весной)\nGulf Air, пересадки в Бахрейне - \nВсе даты:",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Гуанчжоу",
+        "code": "CAN",
+        "country": {
+          "ru": "Китай",
+          "en": "China"
+        },
+        "kind": "city"
+      },
+      "price": 21412,
+      "oldPrice": 24256,
+      "savings": 2844,
+      "discount": 0.12,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": "2027-01-08",
+      "returnDate": null,
+      "date": "2026-12-29T09:10:42+00:00",
+      "source": "gorashietury",
+      "link": "https://www.aviasales.ru/search/MOW0801CAN1?marker=748397&currency=rub",
+      "text": "✈️ Москва - Гуанчжоу, от 21412 рублей",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Казань",
+        "code": "KZN",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Стамбул",
+        "code": "IST",
+        "country": {
+          "ru": "Турция",
+          "en": "Turkey"
+        },
+        "kind": "city"
+      },
+      "price": 12300,
+      "oldPrice": 13530,
+      "savings": 1230,
+      "discount": 0.09,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-12-29T09:08:39+00:00",
+      "source": "vandroukiru",
+      "link": "https://www.aviasales.ru/search/KZN2801IST1?marker=748397&currency=rub",
+      "text": "Стамбул + Москва в одной январской поездке из Казани за 12300 рублей!",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Казань",
+        "code": "KZN",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "price": 13600,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-12-29T09:08:39+00:00",
+      "source": "vandroukiru",
+      "link": "https://www.aviasales.ru/search/KZN2801MOW1?marker=748397&currency=rub",
+      "text": "Если вы из тех людей, что готовы доплатить, лишь бы не видеть Москву (не осуждаем), то вот: просто Стамбул за 13600 рублей в обе стороны.",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Владивосток",
+        "code": "VVO",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Пекин",
+        "code": "PEK",
+        "country": {
+          "ru": "Китай",
+          "en": "China"
+        },
+        "kind": "city"
+      },
+      "price": 8700,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": null,
+      "returnDate": null,
+      "date": "2026-12-29T08:38:08+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/VVO2801PEK1?marker=748397&currency=rub",
+      "text": "из Владивостока в Пекин 🇨🇳 за 8 700 р. RT (зимой)\nS7, прямые рейсы - \nВсе даты:",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Танжер",
+        "code": "TNG",
+        "country": {
+          "ru": "Марокко",
+          "en": "Morocco"
+        },
+        "kind": "city"
+      },
+      "price": 28100,
+      "oldPrice": 32628,
+      "savings": 4528,
+      "discount": 0.14,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [
+        {
+          "name": "Касабланка",
+          "code": "CMN"
+        }
+      ],
+      "nights": null,
+      "departDate": "2027-03",
+      "returnDate": null,
+      "date": "2026-12-29T07:56:04+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/MOW0103TNG1?marker=748397&currency=rub",
+      "text": "из Москвы в Танжер 🇲🇦 за 28 100 р. RT (весной-осенью)\nRoyal Air Maroc, пересадки в Касабланке -",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Касабланка",
+        "code": "CMN",
+        "country": {
+          "ru": "Марокко",
+          "en": "Morocco"
+        },
+        "kind": "city"
+      },
+      "price": 24200,
+      "oldPrice": 25156,
+      "savings": 956,
+      "discount": 0.04,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [
+        {
+          "name": "Касабланка",
+          "code": "CMN"
+        }
+      ],
+      "nights": null,
+      "departDate": "2027-03",
+      "returnDate": null,
+      "date": "2026-12-29T07:56:04+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/MOW0103CMN1?marker=748397&currency=rub",
+      "text": "из Москвы в Эссуэйру 🇲🇦 за 24 200 р. RT (весь 2027 год)\nRoyal Air Maroc, через Касабланку -",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Касабланка",
+        "code": "CMN",
+        "country": {
+          "ru": "Марокко",
+          "en": "Morocco"
+        },
+        "kind": "city"
+      },
+      "price": 31900,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [
+        {
+          "name": "Касабланка",
+          "code": "CMN"
+        }
+      ],
+      "nights": null,
+      "departDate": "2027-03",
+      "returnDate": null,
+      "date": "2026-12-29T07:56:04+00:00",
+      "source": "samokatus",
+      "link": "https://www.aviasales.ru/search/MOW0103CMN1?marker=748397&currency=rub",
+      "text": "из Москвы в Западную Сахару 🇲🇦 за 31 900 р. RT (весной-осенью)\nRoyal Air Maroc, стыковки в Касабланке -",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Санкт-Петербург",
+        "code": "LED",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Маэ",
+        "code": "SEZ",
+        "country": {
+          "ru": "Сейшелы",
+          "en": "Seychelles"
+        },
+        "kind": "city"
+      },
+      "price": 45300,
+      "oldPrice": 49565,
+      "savings": 4265,
+      "discount": 0.09,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": "2027-03-12",
+      "returnDate": "2027-03-22",
+      "date": "2026-12-29T07:13:24+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/LED1203SEZ1?marker=748397&currency=rub",
+      "text": "Санкт-Петербург — Маэ (Сейшелы) за 45300₽ туда-обратно.\nБилеты → 12.03-22.03 • 45300₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Пекин",
+        "code": "PEK",
+        "country": {
+          "ru": "Китай",
+          "en": "China"
+        },
+        "kind": "city"
+      },
+      "price": 16200,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": "2027-02-05",
+      "returnDate": "2027-02-12",
+      "date": "2026-12-29T07:02:10+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/MOW0502PEK1?marker=748397&currency=rub",
+      "text": "Москва — Пекин за 16200₽ туда-обратно.\nБилеты → 05.02-12.02 • 16200₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Турция",
+        "code": "IST",
+        "country": {
+          "ru": "Турция",
+          "en": "Turkey"
+        },
+        "kind": "country"
+      },
+      "price": 22038,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2027-01-12",
+      "returnDate": "2027-01-19",
+      "date": "2026-12-29T06:35:39+00:00",
+      "source": "gorashietury",
+      "link": "https://tour.checkintime.ru/search/Moscow-RU-to-Kemer-TR-departure-12.01.2027-for-7-nights-2-adults-0-kids-1..5-stars-package-type?filter_rating=8&sort_by=price,asc&aflt=CheckInTime",
+      "text": "🔥 Туры в Турцию 🇹🇷 из Москвы на 7 ночей от 22038 руб. на человека.\n✈️ Вылет 12 января - от 22038 руб/чел\n✈️ Вылет 14 января - от 22057 руб/чел\n✈️ Вылет 12 января - от 46361 руб/чел"
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Египет",
+        "code": "HRG",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "country"
+      },
+      "to": {
+        "name": "Город вылета уточняется",
+        "code": "ANY",
+        "country": {
+          "ru": "Город вылета уточняется",
+          "en": "Город вылета уточняется"
+        },
+        "kind": "city"
+      },
+      "price": 153854,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2027-01-10",
+      "returnDate": "2027-01-17",
+      "date": "2026-12-29T06:30:37+00:00",
+      "source": "leveltravel",
+      "link": "https://lvtv.me/vjxWoD7",
+      "text": "🐥Какие сувениры привезти из Египта, чтобы точно пригодились дома?\nТуры туда стоят от 🔥 153 854 ₽ за 7 ночей с 10 по 17 января на 2 взрослых \n📍Вы сами можете подобрать себе отличный вариант: просто "
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Санкт-Петербург",
+        "code": "LED",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Марракеш",
+        "code": "RAK",
+        "country": {
+          "ru": "Марокко",
+          "en": "Morocco"
+        },
+        "kind": "city"
+      },
+      "price": 25300,
+      "oldPrice": 27134,
+      "savings": 1834,
+      "discount": 0.07,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": "2027-05-12",
+      "returnDate": "2027-05-21",
+      "date": "2026-12-29T06:09:09+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/LED1205RAK1?marker=748397&currency=rub",
+      "text": "Санкт-Петербург — Марракеш за 25300₽ туда-обратно в мае.\nБилеты → 12.05-21.05 • 25300₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Город вылета уточняется",
+        "code": "ANY",
+        "country": {
+          "ru": "Город вылета уточняется",
+          "en": "Город вылета уточняется"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "ОАЭ",
+        "code": "DXB",
+        "country": {
+          "ru": "ОАЭ",
+          "en": "UAE"
+        },
+        "kind": "country"
+      },
+      "price": 34080,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2027-01",
+      "returnDate": null,
+      "date": "2026-12-29T05:30:36+00:00",
+      "source": "travelata",
+      "link": "https://travelata.tpx.gr/iL9QKZkJ?erid=2VtzqusZCjx",
+      "text": "⚡️ЭМИРАТЫ в январе по приятной цене • 7 НОЧЕЙ С ЗАВТРАКАМИ, туры от 34 080 ₽ с человека. Прямой рейс + багаж + групповой трансфер + проживание + завтраки + медицинская страховка✅",
+      "originalLink": "https://go.travelata.ru/RdrMT",
+      "isAffiliate": true,
+      "affiliateBrand": "Travelata",
+      "affiliateProgram": "travelata",
+      "affiliateErid": "2VtzqusZCjx"
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Шанхай",
+        "code": "PVG",
+        "country": {
+          "ru": "Китай",
+          "en": "China"
+        },
+        "kind": "city"
+      },
+      "price": 22800,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [
+        {
+          "name": "Китай",
+          "code": "PEK"
+        }
+      ],
+      "nights": null,
+      "departDate": "2027-01-18",
+      "returnDate": "2027-01-24",
+      "date": "2026-12-29T04:43:36+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/MOW1801PVG1?marker=748397&currency=rub",
+      "text": "Москва — Шанхай за 22800₽ туда-обратно.\nБилеты → 18.01-24.01 • 22800₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "tour",
+      "from": {
+        "name": "Город вылета уточняется",
+        "code": "ANY",
+        "country": {
+          "ru": "Город вылета уточняется",
+          "en": "Город вылета уточняется"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Абхазия",
+        "code": "SUI",
+        "country": {
+          "ru": "Абхазия",
+          "en": "Abkhazia"
+        },
+        "kind": "country"
+      },
+      "price": 26373,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2027-01-08",
+      "returnDate": "2027-01-15",
+      "date": "2026-12-29T04:35:40+00:00",
+      "source": "gorashietury",
+      "link": "https://tour.checkintime.ru/search/St.Petersburg-RU-to-Gagra-AB-departure-08.01.2027-for-7-nights-2-adults-1(6)-kids-1..5-stars-package-type?filter_rating=8&sort_by=price,asc&aflt=CheckInTime",
+      "text": "🔥 Туры с детьми в Абхазию 🇦🇧 из Санкт-Петербурга на 7 ночей от 26373 руб. на человека.\n✈️ Вылет 8 января - от 26373 руб/чел\n✈️ Вылет 8 января - от 29318 руб/чел\n✈️ Вылет 14 января - от 31282 руб/че"
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Краснодар",
+        "code": "KRR",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Батуми",
+        "code": "BUS",
+        "country": {
+          "ru": "Грузия",
+          "en": "Georgia"
+        },
+        "kind": "city"
+      },
+      "price": 10500,
+      "oldPrice": 13533,
+      "savings": 3033,
+      "discount": 0.22,
+      "oneway": true,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": "2027-01-12",
+      "returnDate": "2027-01-17",
+      "date": "2026-12-29T04:30:08+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/KRR1201BUS1?marker=748397&currency=rub",
+      "text": "Краснодар — Батуми за 10500₽ туда-обратно или 4500₽ в одну сторону.\n✓ OW 12.01 • 4500₽\n✓ RT 12.01-17.01 • 10500₽\n✓ RT 14.01-04.02 • 10500₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Бангкок",
+        "code": "BKK",
+        "country": {
+          "ru": "Таиланд",
+          "en": "Thailand"
+        },
+        "kind": "city"
+      },
+      "price": 25100,
+      "oldPrice": 29597,
+      "savings": 4497,
+      "discount": 0.15,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": "2027-03-17",
+      "returnDate": "2027-03-30",
+      "date": "2026-12-29T03:55:49+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/MOW1703BKK1?marker=748397&currency=rub",
+      "text": "Москва — Бангкок за 25100₽ туда-обратно.\nБилеты → 17.03-30.03 • 25100₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Екатеринбург",
+        "code": "SVX",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Новосибирск",
+        "code": "OVB",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "price": 13200,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": true,
+      "connections": [],
+      "nights": null,
+      "departDate": "2027-01-01",
+      "returnDate": "2027-01-07",
+      "date": "2026-12-29T03:37:01+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/SVX0101OVB1?marker=748397&currency=rub",
+      "text": "Екатеринбург — Новосибирск за 13200₽ туда-обратно.\nБилеты → 01.01-07.01 • 13200₽",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
     {
       "type": "flight",
       "from": {
@@ -23,8 +817,8 @@
         "kind": "city"
       },
       "price": 10500,
-      "oldPrice": 27887,
-      "savings": 17387,
+      "oldPrice": 27975,
+      "savings": 17475,
       "discount": 0.62,
       "oneway": false,
       "roundTrip": false,
@@ -281,8 +1075,8 @@
         "kind": "country"
       },
       "price": 45200,
-      "oldPrice": 49409,
-      "savings": 4209,
+      "oldPrice": 49565,
+      "savings": 4365,
       "discount": 0.09,
       "oneway": false,
       "roundTrip": true,
@@ -325,8 +1119,8 @@
         "kind": "country"
       },
       "price": 45000,
-      "oldPrice": 49002,
-      "savings": 4002,
+      "oldPrice": 49157,
+      "savings": 4157,
       "discount": 0.08,
       "oneway": false,
       "roundTrip": true,
@@ -408,8 +1202,8 @@
         "kind": "city"
       },
       "price": 7600,
-      "oldPrice": 19027,
-      "savings": 11427,
+      "oldPrice": 19139,
+      "savings": 11539,
       "discount": 0.6,
       "oneway": true,
       "roundTrip": false,
@@ -447,8 +1241,8 @@
         "kind": "city"
       },
       "price": 25400,
-      "oldPrice": 27049,
-      "savings": 1649,
+      "oldPrice": 27134,
+      "savings": 1734,
       "discount": 0.06,
       "oneway": false,
       "roundTrip": true,
@@ -729,8 +1523,8 @@
         "kind": "city"
       },
       "price": 2100,
-      "oldPrice": 4228,
-      "savings": 2128,
+      "oldPrice": 4226,
+      "savings": 2126,
       "discount": 0.5,
       "oneway": true,
       "roundTrip": false,
@@ -856,9 +1650,9 @@
         "kind": "city"
       },
       "price": 3900,
-      "oldPrice": 9859,
-      "savings": 5959,
-      "discount": 0.6,
+      "oldPrice": 9891,
+      "savings": 5991,
+      "discount": 0.61,
       "oneway": true,
       "roundTrip": false,
       "connections": [],
@@ -1000,9 +1794,9 @@
         "kind": "city"
       },
       "price": 7900,
-      "oldPrice": 18451,
-      "savings": 10551,
-      "discount": 0.57,
+      "oldPrice": 18884,
+      "savings": 10984,
+      "discount": 0.58,
       "oneway": false,
       "roundTrip": false,
       "connections": [],
@@ -1039,8 +1833,8 @@
         "kind": "country"
       },
       "price": 48200,
-      "oldPrice": 48237,
-      "savings": 37,
+      "oldPrice": 48271,
+      "savings": 71,
       "discount": 0,
       "oneway": false,
       "roundTrip": true,
@@ -1677,8 +2471,8 @@
         "kind": "city"
       },
       "price": 53200,
-      "oldPrice": 55882,
-      "savings": 2682,
+      "oldPrice": 56111,
+      "savings": 2911,
       "discount": 0.05,
       "oneway": false,
       "roundTrip": true,
@@ -2165,8 +2959,8 @@
         "kind": "city"
       },
       "price": 4600,
-      "oldPrice": 33027,
-      "savings": 28427,
+      "oldPrice": 33132,
+      "savings": 28532,
       "discount": 0.86,
       "oneway": false,
       "roundTrip": false,
@@ -2204,8 +2998,8 @@
         "kind": "city"
       },
       "price": 8300,
-      "oldPrice": 13524,
-      "savings": 5224,
+      "oldPrice": 13530,
+      "savings": 5230,
       "discount": 0.39,
       "oneway": false,
       "roundTrip": false,
@@ -2256,41 +3050,6 @@
       "source": "turs_sale",
       "link": "https://p.irat.es/Voxt",
       "text": "Хайнань, 8 ночей\nВылет из: #Красноярск #Новый_Год #Сибирь\nДаты: 09.01.27 - 17.01.27\nЦена: 58800P\n🎁 Промокод PIRATES — ваша дополнительная скидка на Onlinetours!\nБронировать: \nMAX: max.ru/turs_sale\nАв"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Танзания",
-        "code": "ZNZ",
-        "country": {
-          "ru": "Танзания",
-          "en": "Tanzania"
-        },
-        "kind": "country"
-      },
-      "price": 64200,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 13,
-      "departDate": "2027-01",
-      "returnDate": null,
-      "date": "2026-12-27T11:09:24+00:00",
-      "source": "vandroukiru",
-      "link": "https://vandrouki.ru/iz-msk/gotovye-puteshestviya-iz-moskvy-na-ostrov-zanzibar/",
-      "text": "Готовые путешествия из Москвы в Танзанию на 13 ночей от 64200 рублей с человека!\nГоу:"
     },
     {
       "type": "tour",
@@ -2558,9 +3317,9 @@
         "kind": "country"
       },
       "price": 21200,
-      "oldPrice": 49195,
-      "savings": 27995,
-      "discount": 0.57,
+      "oldPrice": 47815,
+      "savings": 26615,
+      "discount": 0.56,
       "oneway": false,
       "roundTrip": false,
       "connections": [],
@@ -2575,493 +3334,43 @@
       "affiliateBrand": "Aviasales",
       "affiliateProgram": "aviasales",
       "affiliateErid": null
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Бильбао",
-        "code": "BIO",
-        "country": {
-          "ru": "Испания",
-          "en": "Spain"
-        },
-        "kind": "city"
-      },
-      "price": 16754,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": null,
-      "departDate": "2027-02-09",
-      "returnDate": null,
-      "date": "2026-12-27T09:10:22+00:00",
-      "source": "gorashietury",
-      "link": "https://www.aviasales.ru/search/MOW0902BIO1?marker=748397&currency=rub",
-      "text": "✈️ Москва - Бильбао, от 16754 рублей",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Бильбао",
-        "code": "BIO",
-        "country": {
-          "ru": "Испания",
-          "en": "Spain"
-        },
-        "kind": "city"
-      },
-      "price": 13600,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [
-        {
-          "name": "Стамбул",
-          "code": "IST"
-        }
-      ],
-      "nights": null,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-12-27T09:00:57+00:00",
-      "source": "samokatus",
-      "link": "https://www.aviasales.ru/search/MOW2801BIO1?marker=748397&currency=rub",
-      "text": "💥 из Москвы в Бильбао 🇪🇸 за 13 600 р. RT (февраль-март)\nPegasus, через Стамбул -",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Стамбул",
-        "code": "IST",
-        "country": {
-          "ru": "Турция",
-          "en": "Turkey"
-        },
-        "kind": "city"
-      },
-      "price": 16900,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [
-        {
-          "name": "Стамбул",
-          "code": "IST"
-        }
-      ],
-      "nights": null,
-      "departDate": null,
-      "returnDate": null,
-      "date": "2026-12-27T09:00:57+00:00",
-      "source": "samokatus",
-      "link": "https://www.aviasales.ru/search/MOW2801IST1?marker=748397&currency=rub",
-      "text": "из Москвы в Севилью 🇪🇸 за 16 900 р. RT (февраль-март)\nPegasus, стыковки в Стамбуле - \nВсе даты:",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Испания",
-        "code": "BCN",
-        "country": {
-          "ru": "Испания",
-          "en": "Spain"
-        },
-        "kind": "country"
-      },
-      "price": 13500,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": true,
-      "connections": [],
-      "nights": null,
-      "departDate": "2027-02",
-      "returnDate": null,
-      "date": "2026-12-27T08:35:33+00:00",
-      "source": "vandroukiru",
-      "link": "https://www.aviasales.ru/search/MOW0102BCN1?marker=748397&currency=rub",
-      "text": "из Москвы в Испанию в феврале (и не куда-то там, а в Андалусию или Страну Басков) от 13500 рублей в обе стороны!!!",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Турция",
-        "code": "IST",
-        "country": {
-          "ru": "Турция",
-          "en": "Turkey"
-        },
-        "kind": "country"
-      },
-      "price": 33500,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2027-01",
-      "returnDate": null,
-      "date": "2026-12-27T08:11:38+00:00",
-      "source": "luckywings",
-      "link": "https://www.turscanner.ru/",
-      "text": "🔥 из Москвы в Турцию на 5-7 ночей в январе в 4-5* от 33 500/чел, все включено, с топливными сборами, можно с захватом выходных или если питание и звездность не важны - на неделю от 26 100/чел"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Шри-Ланка",
-        "code": "CMB",
-        "country": {
-          "ru": "Шри-Ланка",
-          "en": "Sri Lanka"
-        },
-        "kind": "country"
-      },
-      "price": 65900,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 6,
-      "departDate": "2027-01",
-      "returnDate": null,
-      "date": "2026-12-27T08:11:38+00:00",
-      "source": "luckywings",
-      "link": "https://www.turscanner.ru/",
-      "text": "🔥 из Москвы на Шри-Ланку на 6 ночей в январе от 65 900/чел, бесплатная онлайн виза, есть варианты на 7 ночей"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Санкт-Петербург",
-        "code": "LED",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Вьетнам",
-        "code": "SGN",
-        "country": {
-          "ru": "Вьетнам",
-          "en": "Vietnam"
-        },
-        "kind": "country"
-      },
-      "price": 77200,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 9,
-      "departDate": "2027-01",
-      "returnDate": null,
-      "date": "2026-12-27T08:11:38+00:00",
-      "source": "luckywings",
-      "link": "https://www.turscanner.ru/",
-      "text": "🔥 из Петербурга во Вьетнам на 9 ночей в январе от 77 200/чел"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Санкт-Петербург",
-        "code": "LED",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Нячанг",
-        "code": "CXR",
-        "country": {
-          "ru": "Вьетнам",
-          "en": "Vietnam"
-        },
-        "kind": "city"
-      },
-      "price": 168000,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 10,
-      "departDate": "2027-01-21",
-      "returnDate": "2027-01-31",
-      "date": "2026-12-27T07:49:17+00:00",
-      "source": "travelradar",
-      "link": "https://level.tpo.lv/7G8ACueI?erid=2VtzqxXsbY8",
-      "text": "🇻🇳 Нячанг, Areca Hotel Nha Trang 4★ из Петербурга\nСтоимость за двоих: ~168.000₽\nВылет: 21.01.2027\nВ цену включено:\n• проживание — 10 ночей\n• питание — завтраки\n• перелёт: VietjetAir, прямой, багаж 2"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Вьетнам",
-        "code": "SGN",
-        "country": {
-          "ru": "Вьетнам",
-          "en": "Vietnam"
-        },
-        "kind": "country"
-      },
-      "price": 78236,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2027-01-13",
-      "returnDate": "2027-01-20",
-      "date": "2026-12-27T06:35:39+00:00",
-      "source": "gorashietury",
-      "link": "https://tour.checkintime.ru/search/Moscow-RU-to-Nha.Trang-VN-departure-13.01.2027-for-7-nights-2-adults-0-kids-1..5-stars-package-type?filter_rating=8&sort_by=price,asc&aflt=CheckInTime",
-      "text": "🔥 Туры во Вьетнам 🇻🇳 из Москвы на 7 ночей от 78236 руб. на человека.\n✈️ Вылет 13 января - от 78236 руб/чел\n✈️ Вылет 13 января - от 79882 руб/чел\n✈️ Вылет 13 января - от 85085 руб/чел"
-    },
-    {
-      "type": "flight",
-      "from": {
-        "name": "Нячанг",
-        "code": "CXR",
-        "country": {
-          "ru": "Вьетнам",
-          "en": "Vietnam"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Санкт-Петербург",
-        "code": "LED",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "price": 14300,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": true,
-      "roundTrip": false,
-      "connections": [],
-      "nights": null,
-      "departDate": "2026-12-30",
-      "returnDate": null,
-      "date": "2026-12-27T05:18:32+00:00",
-      "source": "travelradar",
-      "link": "https://www.aviasales.ru/search/CXR3012LED1?marker=748397&currency=rub",
-      "text": "Нячанг — Санкт-Петербург за 14300₽ в одну сторону.\nБилеты → 30.12 • 14300₽",
-      "isAffiliate": true,
-      "affiliateBrand": "Aviasales",
-      "affiliateProgram": "aviasales",
-      "affiliateErid": null
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Город вылета уточняется",
-        "code": "ANY",
-        "country": {
-          "ru": "Город вылета уточняется",
-          "en": "Город вылета уточняется"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Абхазия",
-        "code": "SUI",
-        "country": {
-          "ru": "Абхазия",
-          "en": "Abkhazia"
-        },
-        "kind": "country"
-      },
-      "price": 26998,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2027-01-13",
-      "returnDate": "2027-01-20",
-      "date": "2026-12-27T04:35:44+00:00",
-      "source": "gorashietury",
-      "link": "https://tour.checkintime.ru/search/St.Petersburg-RU-to-Gagra-AB-departure-13.01.2027-for-7-nights-2-adults-1(6)-kids-1..5-stars-package-type?filter_rating=8&sort_by=price,asc&aflt=CheckInTime",
-      "text": "🔥 Туры с детьми в Абхазию 🇦🇧 из Санкт-Петербурга на 7 ночей от 26998 руб. на человека.\n✈️ Вылет 13 января - от 26998 руб/чел\n✈️ Вылет 13 января - от 29864 руб/чел\n✈️ Вылет 13 января - от 31370 руб/"
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Москва",
-        "code": "MOW",
-        "country": {
-          "ru": "Россия",
-          "en": "Russia"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Маэ",
-        "code": "SEZ",
-        "country": {
-          "ru": "Сейшелы",
-          "en": "Seychelles"
-        },
-        "kind": "city"
-      },
-      "price": 219000,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 9,
-      "departDate": "2027-01-11",
-      "returnDate": "2027-01-20",
-      "date": "2026-12-27T03:50:40+00:00",
-      "source": "travelradar",
-      "link": "https://level.tpo.lv/tzWLpWCh?erid=2VtzqxXsbY8",
-      "text": "🇸🇨 о. Маэ, Villa Koket 3★ из Москвы\nСтоимость за двоих: ~219.000₽\nВылет: 11.01.2027\nВ цену включено:\n• проживание — 9 ночей\n• перелёт: Аэрофлот, прямой, багаж 23 кг\n• медицинская страховка\n• трансфе"
     }
   ],
   "health": [
     {
       "channel": "vandroukiru",
       "status": "ok",
-      "checkedAt": "2026-12-29T02:18:04.188Z",
-      "fetchedPosts": 12,
-      "freshPosts": 12,
-      "latestPostAt": "2026-12-28T18:50:08+00:00",
+      "checkedAt": "2026-12-29T09:56:20.771Z",
+      "fetchedPosts": 13,
+      "freshPosts": 13,
+      "latestPostAt": "2026-12-29T09:46:54+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "samokatus",
       "status": "ok",
-      "checkedAt": "2026-12-29T02:18:04.188Z",
+      "checkedAt": "2026-12-29T09:56:20.771Z",
       "fetchedPosts": 20,
-      "freshPosts": 14,
-      "latestPostAt": "2026-12-28T18:21:01+00:00",
+      "freshPosts": 16,
+      "latestPostAt": "2026-12-29T09:29:08+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "travelradar",
       "status": "ok",
-      "checkedAt": "2026-12-29T02:18:04.188Z",
+      "checkedAt": "2026-12-29T09:56:20.771Z",
       "fetchedPosts": 20,
-      "freshPosts": 19,
-      "latestPostAt": "2026-12-28T14:16:40+00:00",
+      "freshPosts": 20,
+      "latestPostAt": "2026-12-29T07:13:24+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "nachemodanahspb",
       "status": "ok",
-      "checkedAt": "2026-12-29T02:18:04.188Z",
+      "checkedAt": "2026-12-29T09:56:20.771Z",
       "fetchedPosts": 20,
       "freshPosts": 1,
       "latestPostAt": "2026-12-28T07:08:20+00:00",
@@ -3071,7 +3380,7 @@
     {
       "channel": "toursmsk",
       "status": "degraded",
-      "checkedAt": "2026-12-29T02:18:04.188Z",
+      "checkedAt": "2026-12-29T09:56:20.771Z",
       "fetchedPosts": 0,
       "freshPosts": 0,
       "latestPostAt": null,
@@ -3081,7 +3390,7 @@
     {
       "channel": "toursspb",
       "status": "degraded",
-      "checkedAt": "2026-12-29T02:18:04.188Z",
+      "checkedAt": "2026-12-29T09:56:20.771Z",
       "fetchedPosts": 0,
       "freshPosts": 0,
       "latestPostAt": null,
@@ -3091,9 +3400,9 @@
     {
       "channel": "luckywings",
       "status": "ok",
-      "checkedAt": "2026-12-29T02:18:04.188Z",
+      "checkedAt": "2026-12-29T09:56:20.771Z",
       "fetchedPosts": 20,
-      "freshPosts": 2,
+      "freshPosts": 1,
       "latestPostAt": "2026-12-28T11:41:39+00:00",
       "reusedPrevious": false,
       "error": null
@@ -3101,7 +3410,7 @@
     {
       "channel": "onlinetours",
       "status": "ok",
-      "checkedAt": "2026-12-29T02:18:04.188Z",
+      "checkedAt": "2026-12-29T09:56:20.771Z",
       "fetchedPosts": 16,
       "freshPosts": 3,
       "latestPostAt": "2026-12-28T16:15:24+00:00",
@@ -3111,37 +3420,37 @@
     {
       "channel": "travelata",
       "status": "ok",
-      "checkedAt": "2026-12-29T02:18:04.188Z",
-      "fetchedPosts": 9,
-      "freshPosts": 8,
-      "latestPostAt": "2026-12-28T14:33:43+00:00",
+      "checkedAt": "2026-12-29T09:56:20.771Z",
+      "fetchedPosts": 11,
+      "freshPosts": 9,
+      "latestPostAt": "2026-12-29T08:16:13+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "leveltravel",
       "status": "ok",
-      "checkedAt": "2026-12-29T02:18:04.188Z",
-      "fetchedPosts": 9,
-      "freshPosts": 4,
-      "latestPostAt": "2026-12-28T12:52:57+00:00",
+      "checkedAt": "2026-12-29T09:56:20.771Z",
+      "fetchedPosts": 10,
+      "freshPosts": 6,
+      "latestPostAt": "2026-12-29T07:35:28+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "gorashietury",
       "status": "ok",
-      "checkedAt": "2026-12-29T02:18:04.188Z",
+      "checkedAt": "2026-12-29T09:56:20.771Z",
       "fetchedPosts": 20,
       "freshPosts": 14,
-      "latestPostAt": "2026-12-28T18:10:39+00:00",
+      "latestPostAt": "2026-12-29T09:10:42+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "tg_otpuskpro",
       "status": "ok",
-      "checkedAt": "2026-12-29T02:18:04.188Z",
+      "checkedAt": "2026-12-29T09:56:20.771Z",
       "fetchedPosts": 19,
       "freshPosts": 3,
       "latestPostAt": "2026-12-28T17:00:54+00:00",
@@ -3151,7 +3460,7 @@
     {
       "channel": "turs_sale",
       "status": "ok",
-      "checkedAt": "2026-12-29T02:18:04.188Z",
+      "checkedAt": "2026-12-29T09:56:20.771Z",
       "fetchedPosts": 20,
       "freshPosts": 20,
       "latestPostAt": "2026-12-28T17:19:39+00:00",

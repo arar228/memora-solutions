@@ -1,12 +1,125 @@
 {
-  "updatedAt": "2026-12-29T07:16:18.251Z",
+  "updatedAt": "2026-12-29T17:20:39.006Z",
   "source": "travelpayouts",
   "market": "ru",
   "currency": "rub",
   "coverage": {
     "requested": 30,
     "candidates": 30,
-    "checked": 30
+    "checked": 28
   },
-  "items": []
+  "items": [
+    {
+      "origin": "PRN",
+      "destination": "EAP",
+      "depart_date": "2027-01-20",
+      "return_date": "2027-01-24",
+      "price": 3449,
+      "median": 12388,
+      "discount": 0.7215854052308686,
+      "samples": 20,
+      "number_of_changes": 0,
+      "found_at": "2026-12-29T16:12:36",
+      "link": "https://www.aviasales.ru/search/PRN2001EAP24011?marker=748397&currency=rub",
+      "key": "PRN-EAP-2027-01-20-3449"
+    },
+    {
+      "origin": "TIA",
+      "destination": "AOI",
+      "depart_date": "2027-01-22",
+      "return_date": "2027-02-04",
+      "price": 2104,
+      "median": 5179,
+      "discount": 0.5937439660166055,
+      "samples": 18,
+      "number_of_changes": 0,
+      "found_at": "2026-12-29T16:10:42",
+      "link": "https://www.aviasales.ru/search/TIA2201AOI04021?marker=748397&currency=rub",
+      "key": "TIA-AOI-2027-01-22-2104"
+    },
+    {
+      "origin": "TIA",
+      "destination": "TRS",
+      "depart_date": "2027-01-21",
+      "return_date": "2027-01-28",
+      "price": 2104,
+      "median": 4545,
+      "discount": 0.5370737073707371,
+      "samples": 16,
+      "number_of_changes": 0,
+      "found_at": "2026-12-29T16:08:17",
+      "link": "https://www.aviasales.ru/search/TIA2101TRS28011?marker=748397&currency=rub",
+      "key": "TIA-TRS-2027-01-21-2104"
+    },
+    {
+      "origin": "TIA",
+      "destination": "CTA",
+      "depart_date": "2027-01-24",
+      "return_date": "2027-01-31",
+      "price": 2019,
+      "median": 3930,
+      "discount": 0.4862595419847328,
+      "samples": 7,
+      "number_of_changes": 0,
+      "found_at": "2026-12-29T16:11:35",
+      "link": "https://www.aviasales.ru/search/TIA2401CTA31011?marker=748397&currency=rub",
+      "key": "TIA-CTA-2027-01-24-2019"
+    },
+    {
+      "origin": "TIA",
+      "destination": "PMO",
+      "depart_date": "2027-01-12",
+      "return_date": "2027-01-16",
+      "price": 2440,
+      "median": 4467,
+      "discount": 0.453772106559212,
+      "samples": 13,
+      "number_of_changes": 0,
+      "found_at": "2026-12-29T16:12:24",
+      "link": "https://www.aviasales.ru/search/TIA1201PMO16011?marker=748397&currency=rub",
+      "key": "TIA-PMO-2027-01-12-2440"
+    },
+    {
+      "origin": "WAW",
+      "destination": "VCE",
+      "depart_date": "2027-01-11",
+      "return_date": "2027-01-13",
+      "price": 2725,
+      "median": 4281,
+      "discount": 0.3634664797944406,
+      "samples": 25,
+      "number_of_changes": 0,
+      "found_at": "2026-12-29T16:09:24",
+      "link": "https://www.aviasales.ru/search/WAW1101VCE13011?marker=748397&currency=rub",
+      "key": "WAW-VCE-2027-01-11-2725"
+    },
+    {
+      "origin": "TIA",
+      "destination": "CGN",
+      "depart_date": "2027-01-22",
+      "return_date": "2027-01-23",
+      "price": 3956,
+      "median": 5862,
+      "discount": 0.32514500170590244,
+      "samples": 22,
+      "number_of_changes": 0,
+      "found_at": "2026-12-29T16:09:24",
+      "link": "https://www.aviasales.ru/search/TIA2201CGN23011?marker=748397&currency=rub",
+      "key": "TIA-CGN-2027-01-22-3956"
+    },
+    {
+      "origin": "TIA",
+      "destination": "BUD",
+      "depart_date": "2027-01-16",
+      "return_date": "2027-01-23",
+      "price": 2722,
+      "median": 3951,
+      "discount": 0.31106049101493294,
+      "samples": 14,
+      "number_of_changes": 0,
+      "found_at": "2026-12-29T16:15:37",
+      "link": "https://www.aviasales.ru/search/TIA1601BUD23011?marker=748397&currency=rub",
+      "key": "TIA-BUD-2027-01-16-2722"
+    }
+  ]
 }

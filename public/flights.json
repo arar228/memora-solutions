@@ -1,12 +1,41 @@
 {
-  "updatedAt": "2026-12-31T17:17:13.913Z",
+  "updatedAt": "2026-12-31T23:41:34.791Z",
   "source": "travelpayouts",
   "market": "ru",
   "currency": "rub",
   "coverage": {
     "requested": 30,
     "candidates": 30,
-    "checked": 29
+    "checked": 30
   },
-  "items": []
+  "items": [
+    {
+      "origin": "IWA",
+      "destination": "MRV",
+      "depart_date": "2027-01-15",
+      "return_date": "2027-01-18",
+      "price": 5376,
+      "median": 11740,
+      "discount": 0.5420783645655878,
+      "samples": 30,
+      "number_of_changes": 0,
+      "found_at": "2026-12-31T23:00:30",
+      "link": "https://www.aviasales.ru/search/IWA1501MRV18011?marker=748397&currency=rub",
+      "key": "IWA-MRV-2027-01-15-5376"
+    },
+    {
+      "origin": "PMO",
+      "destination": "BLQ",
+      "depart_date": "2027-01-22",
+      "return_date": "2027-01-24",
+      "price": 3539,
+      "median": 5016,
+      "discount": 0.2944577352472089,
+      "samples": 23,
+      "number_of_changes": 0,
+      "found_at": "2026-12-31T22:55:25",
+      "link": "https://www.aviasales.ru/search/PMO2201BLQ24011?marker=748397&currency=rub",
+      "key": "PMO-BLQ-2027-01-22-3539"
+    }
+  ]
 }

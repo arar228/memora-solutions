@@ -1,7 +1,81 @@
 {
-  "updatedAt": "2027-01-02T00:01:26.994Z",
+  "updatedAt": "2027-01-02T05:51:25.492Z",
   "marker": "748397",
   "deals": [
+    {
+      "type": "tour",
+      "from": {
+        "name": "Город вылета уточняется",
+        "code": "ANY",
+        "country": {
+          "ru": "Город вылета уточняется",
+          "en": "Город вылета уточняется"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Египет",
+        "code": "HRG",
+        "country": {
+          "ru": "Египет",
+          "en": "Egypt"
+        },
+        "kind": "country"
+      },
+      "price": 62417,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": false,
+      "roundTrip": false,
+      "connections": [],
+      "nights": 7,
+      "departDate": "2027-01-19",
+      "returnDate": "2027-01-26",
+      "date": "2027-01-02T04:35:50+00:00",
+      "source": "gorashietury",
+      "link": "https://tour.checkintime.ru/search/St.Petersburg-RU-to-Sharm.el.Sheikh-EG-departure-19.01.2027-for-7-nights-2-adults-1(6)-kids-1..5-stars-package-type?filter_rating=8&sort_by=price,asc&aflt=CheckInTime",
+      "text": "🔥 Туры с детьми в Египет 🇪🇬 из Санкт-Петербурга на 7 ночей от 62417 руб. на человека.\n✈️ Вылет 19 января - от 62417 руб/чел\n✈️ Вылет 10 января - от 65668 руб/чел\n✈️ Вылет 16 января - от 88672 руб/ч"
+    },
+    {
+      "type": "flight",
+      "from": {
+        "name": "Москва",
+        "code": "MOW",
+        "country": {
+          "ru": "Россия",
+          "en": "Russia"
+        },
+        "kind": "city"
+      },
+      "to": {
+        "name": "Гонконг",
+        "code": "HKG",
+        "country": {
+          "ru": "Гонконг",
+          "en": "Hong Kong"
+        },
+        "kind": "country"
+      },
+      "price": 22000,
+      "oldPrice": null,
+      "savings": null,
+      "discount": null,
+      "oneway": true,
+      "roundTrip": false,
+      "connections": [],
+      "nights": null,
+      "departDate": "2027-02",
+      "returnDate": null,
+      "date": "2027-01-02T04:23:46+00:00",
+      "source": "travelradar",
+      "link": "https://www.aviasales.ru/search/MOW0102HKG1?marker=748397&currency=rub",
+      "text": "Из Москвы в Гонконг (с пересадкой) или Хайкоу (прямой) за 22000₽ в одну сторону. Вылеты в начале февраля.",
+      "isAffiliate": true,
+      "affiliateBrand": "Aviasales",
+      "affiliateProgram": "aviasales",
+      "affiliateErid": null
+    },
     {
       "type": "flight",
       "from": {
@@ -1022,58 +1096,23 @@
       "affiliateBrand": "Aviasales",
       "affiliateProgram": "aviasales",
       "affiliateErid": null
-    },
-    {
-      "type": "tour",
-      "from": {
-        "name": "Город вылета уточняется",
-        "code": "ANY",
-        "country": {
-          "ru": "Город вылета уточняется",
-          "en": "Город вылета уточняется"
-        },
-        "kind": "city"
-      },
-      "to": {
-        "name": "Абхазия",
-        "code": "SUI",
-        "country": {
-          "ru": "Абхазия",
-          "en": "Abkhazia"
-        },
-        "kind": "country"
-      },
-      "price": 23309,
-      "oldPrice": null,
-      "savings": null,
-      "discount": null,
-      "oneway": false,
-      "roundTrip": false,
-      "connections": [],
-      "nights": 7,
-      "departDate": "2027-01-08",
-      "returnDate": "2027-01-15",
-      "date": "2026-12-31T04:35:39+00:00",
-      "source": "gorashietury",
-      "link": "https://tour.checkintime.ru/search/St.Petersburg-RU-to-Gagra-AB-departure-08.01.2027-for-7-nights-2-adults-1(6)-kids-1..5-stars-package-type?filter_rating=8&sort_by=price,asc&aflt=CheckInTime",
-      "text": "🔥 Туры с детьми в Абхазию 🇦🇧 из Санкт-Петербурга на 7 ночей от 23309 руб. на человека.\n✈️ Вылет 8 января - от 23309 руб/чел\n✈️ Вылет 8 января - от 27365 руб/чел\n✈️ Вылет 14 января - от 31272 руб/че"
     }
   ],
   "health": [
     {
       "channel": "vandroukiru",
       "status": "ok",
-      "checkedAt": "2027-01-02T00:01:26.787Z",
-      "fetchedPosts": 20,
-      "freshPosts": 9,
-      "latestPostAt": "2027-01-01T10:26:09+00:00",
+      "checkedAt": "2027-01-02T05:51:25.361Z",
+      "fetchedPosts": 19,
+      "freshPosts": 10,
+      "latestPostAt": "2027-01-02T04:14:42+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "samokatus",
       "status": "stale",
-      "checkedAt": "2027-01-02T00:01:26.788Z",
+      "checkedAt": "2027-01-02T05:51:25.362Z",
       "fetchedPosts": 0,
       "freshPosts": 1,
       "latestPostAt": "2026-12-31T10:12:23+00:00",
@@ -1083,17 +1122,17 @@
     {
       "channel": "travelradar",
       "status": "ok",
-      "checkedAt": "2027-01-02T00:01:26.788Z",
+      "checkedAt": "2027-01-02T05:51:25.362Z",
       "fetchedPosts": 20,
       "freshPosts": 20,
-      "latestPostAt": "2027-01-01T12:00:01+00:00",
+      "latestPostAt": "2027-01-02T05:27:03+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "nachemodanahspb",
       "status": "ok",
-      "checkedAt": "2027-01-02T00:01:26.788Z",
+      "checkedAt": "2027-01-02T05:51:25.362Z",
       "fetchedPosts": 20,
       "freshPosts": 1,
       "latestPostAt": "2027-01-01T15:46:58+00:00",
@@ -1103,7 +1142,7 @@
     {
       "channel": "toursmsk",
       "status": "degraded",
-      "checkedAt": "2027-01-02T00:01:26.788Z",
+      "checkedAt": "2027-01-02T05:51:25.362Z",
       "fetchedPosts": 0,
       "freshPosts": 0,
       "latestPostAt": null,
@@ -1113,7 +1152,7 @@
     {
       "channel": "toursspb",
       "status": "degraded",
-      "checkedAt": "2027-01-02T00:01:26.788Z",
+      "checkedAt": "2027-01-02T05:51:25.362Z",
       "fetchedPosts": 0,
       "freshPosts": 0,
       "latestPostAt": null,
@@ -1123,7 +1162,7 @@
     {
       "channel": "luckywings",
       "status": "ok",
-      "checkedAt": "2027-01-02T00:01:26.788Z",
+      "checkedAt": "2027-01-02T05:51:25.362Z",
       "fetchedPosts": 9,
       "freshPosts": 4,
       "latestPostAt": "2027-01-01T15:39:42+00:00",
@@ -1133,7 +1172,7 @@
     {
       "channel": "onlinetours",
       "status": "ok",
-      "checkedAt": "2027-01-02T00:01:26.788Z",
+      "checkedAt": "2027-01-02T05:51:25.362Z",
       "fetchedPosts": 7,
       "freshPosts": 1,
       "latestPostAt": "2026-12-31T15:07:02+00:00",
@@ -1143,7 +1182,7 @@
     {
       "channel": "travelata",
       "status": "ok",
-      "checkedAt": "2027-01-02T00:01:26.788Z",
+      "checkedAt": "2027-01-02T05:51:25.362Z",
       "fetchedPosts": 13,
       "freshPosts": 1,
       "latestPostAt": "2026-12-31T10:15:37+00:00",
@@ -1153,7 +1192,7 @@
     {
       "channel": "leveltravel",
       "status": "ok",
-      "checkedAt": "2027-01-02T00:01:26.788Z",
+      "checkedAt": "2027-01-02T05:51:25.362Z",
       "fetchedPosts": 8,
       "freshPosts": 1,
       "latestPostAt": "2026-12-31T14:23:33+00:00",
@@ -1163,17 +1202,17 @@
     {
       "channel": "gorashietury",
       "status": "ok",
-      "checkedAt": "2027-01-02T00:01:26.788Z",
+      "checkedAt": "2027-01-02T05:51:25.362Z",
       "fetchedPosts": 20,
       "freshPosts": 13,
-      "latestPostAt": "2027-01-01T18:10:51+00:00",
+      "latestPostAt": "2027-01-02T04:35:50+00:00",
       "reusedPrevious": false,
       "error": null
     },
     {
       "channel": "tg_otpuskpro",
       "status": "ok",
-      "checkedAt": "2027-01-02T00:01:26.788Z",
+      "checkedAt": "2027-01-02T05:51:25.362Z",
       "fetchedPosts": 19,
       "freshPosts": 1,
       "latestPostAt": "2027-01-01T17:01:06+00:00",
@@ -1183,7 +1222,7 @@
     {
       "channel": "turs_sale",
       "status": "ok",
-      "checkedAt": "2027-01-02T00:01:26.788Z",
+      "checkedAt": "2027-01-02T05:51:25.362Z",
       "fetchedPosts": 20,
       "freshPosts": 10,
       "latestPostAt": "2027-01-01T12:16:43+00:00",
